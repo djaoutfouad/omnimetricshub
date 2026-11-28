@@ -9,7 +9,6 @@ import { getAllStaticRoutes, getRouteMetadata, TOOL_ALIAS_MAP } from './utils/ro
 import { getAbsoluteUrl, SITE_URL, SITE_CONFIG } from './config/site';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
-const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 const TEMPLATE_PATH = path.join(DIST_DIR, 'index.html');
 
 async function prerender() {
@@ -160,9 +159,6 @@ ${indexableRoutes
 </urlset>
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml.trim() + '\n', 'utf-8');
-  if (fs.existsSync(PUBLIC_DIR)) {
-    fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml.trim() + '\n', 'utf-8');
-  }
 
   // 7. Generate dynamic robots.txt in dist/ referencing active SITE_URL
   const robotsTxt = `User-agent: *
@@ -171,9 +167,6 @@ Allow: /
 Sitemap: ${getAbsoluteUrl('/sitemap.xml')}
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
-  if (fs.existsSync(PUBLIC_DIR)) {
-    fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf-8');
-  }
 
   console.log(`✅ Successfully pre-rendered ${renderedCount} pages into dist/`);
   console.log(`✅ Synchronized sitemap.xml and robots.txt with ${SITE_URL}`);

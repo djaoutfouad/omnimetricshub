@@ -146,7 +146,7 @@ export function buildShareableCalculatorUrl(
   const origin =
     typeof window !== 'undefined' && window.location?.origin
       ? window.location.origin
-      : 'https://omnimetricshub.pages.dev';
+      : 'https://omnimetricshub.com';
 
   let pathname = `/tools/${toolSlug}/`;
   if (typeof window !== 'undefined' && window.location?.pathname) {

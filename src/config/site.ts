@@ -7,7 +7,7 @@ const rawEnvSiteUrl =
   (typeof import.meta !== 'undefined' &&
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SITE_URL) ||
   (typeof process !== 'undefined' && process.env?.VITE_SITE_URL) ||
-  'https://omnimetricshub.pages.dev';
+  'https://omnimetricshub.com';
 
 export const SITE_URL: string = rawEnvSiteUrl.trim().replace(/\/+$/, '');
 
@@ -26,8 +26,8 @@ export const SITE_CONFIG = {
 
 /**
  * Generates an absolute URL from a given relative path using the centralized site URL.
- * Policy: Root path returns trailing slash ('https://omnimetricshub.pages.dev/'),
- * and all subpaths strictly include trailing slash ('https://omnimetricshub.pages.dev/tools/slug/'),
+ * Policy: Root path returns trailing slash ('https://omnimetricshub.com/'),
+ * and all subpaths strictly include trailing slash ('https://omnimetricshub.com/tools/slug/'),
  * while static asset files (.xml, .txt, .svg, .png) preserve standard file endings without slash.
  */
 export function getAbsoluteUrl(path: string = ''): string {
