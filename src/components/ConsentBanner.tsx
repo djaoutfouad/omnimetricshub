@@ -46,22 +46,25 @@ export const ConsentBanner: React.FC = () => {
   useEffect(() => {
     if (hasStoredConsent()) return;
 
-    const handleFirstInteraction = () => {
+    const showBanner = () => {
       if (!hasStoredConsent()) {
         setIsVisible(true);
       }
       cleanup();
     };
 
+    const timer = window.setTimeout(showBanner, 1200);
+
     const cleanup = () => {
-      window.removeEventListener('scroll', handleFirstInteraction);
-      window.removeEventListener('pointerdown', handleFirstInteraction);
-      window.removeEventListener('keydown', handleFirstInteraction);
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', showBanner);
+      window.removeEventListener('pointerdown', showBanner);
+      window.removeEventListener('keydown', showBanner);
     };
 
-    window.addEventListener('scroll', handleFirstInteraction, { passive: true, once: true });
-    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true, once: true });
-    window.addEventListener('keydown', handleFirstInteraction, { passive: true, once: true });
+    window.addEventListener('scroll', showBanner, { passive: true, once: true });
+    window.addEventListener('pointerdown', showBanner, { passive: true, once: true });
+    window.addEventListener('keydown', showBanner, { passive: true, once: true });
 
     return cleanup;
   }, []);

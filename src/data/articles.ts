@@ -1,16 +1,29 @@
 import { ArticleItem } from '../types';
 
-export const ARTICLES_DATA: ArticleItem[] = [
+export const ARTICLE_CATEGORY_BADGE_CLASSES: Record<string, string> = {
+  PAYMENTS: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+  PRICING: 'bg-blue-50 text-blue-800 border border-blue-200',
+  MARKETING: 'bg-rose-50 text-rose-800 border border-rose-200',
+  FINANCE: 'bg-amber-50 text-amber-800 border border-amber-200',
+  FREELANCE: 'bg-indigo-50 text-indigo-800 border border-indigo-200',
+  INVESTING: 'bg-teal-50 text-teal-800 border border-teal-200',
+  'E-COMMERCE': 'bg-cyan-50 text-cyan-800 border border-cyan-200',
+  PAYROLL: 'bg-purple-50 text-purple-800 border border-purple-200',
+};
+
+const RAW_ARTICLES_DATA: ArticleItem[] = [
   {
     id: 'article-1',
     slug: 'payment-gateway-fees-breakdown',
     title: 'How Payment Processing Fees Work: Stripe vs. PayPal & Gross-Up Math',
     category: 'PAYMENTS',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Every card payment accepted online passes through acquiring processors and card networks that deduct interchange, assessment, and gateway fees before funds settle into your bank account. Learn the gross-up formula to protect your margins.',
-    tagColorClass: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PAYMENTS,
+    heroImageUrl: 'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Online card payment checkout terminal representing merchant processing fees and settlement math',
     relatedToolIds: ['calc-fees', 'calc-margin', 'calc-freelance'],
-    relatedArticleSlugs: ['margin-vs-markup-guide', 'freelancer-pricing-formula'],
+    relatedArticleSlugs: ['payment-gateway-fees-compared', 'margin-vs-markup-guide'],
     faqs: [
       {
         q: 'Why does passing on payment processing fees require a special formula?',
@@ -24,11 +37,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
     sections: [
       {
         heading: '1. The Anatomy of Modern Card Processing Fees',
-        content: 'When a customer checks out on your digital storefront or settles an invoice online, three distinct entities claim a portion of the transaction value:\n• Card Issuing Bank: Collects the interchange fee (typically 1.5% - 2.5% based on card type, rewards tier, and consumer vs. corporate classification).\n• Card Networks (Visa, Mastercard, Amex, Discover): Collect card network assessment and brand network fees (typically 0.13% - 0.15%).\n• Payment Gateway / Aggregator (Stripe, PayPal, Adyen, Square): Packages the technology, compliance, fraud prevention, and merchant account into a simplified, blended rate structure.',
+        content: 'When a customer checks out on your digital storefront or settles an invoice online, three distinct entities claim a portion of the transaction value (estimates vary by card type, region, and merchant agreement):\n• Card Issuing Bank: Collects the interchange fee (commonly around 1.5% – 2.5% in the US based on card type, rewards tier, and consumer vs. corporate classification; regulated regions such as the EEA/UK have lower consumer caps).\n• Card Networks (Visa, Mastercard, Amex, Discover): Collect network assessment and brand fees (often roughly 0.13% – 0.15%; exact schedules vary by network).\n• Payment Gateway / Aggregator (Stripe, PayPal, Adyen, Square): Packages the technology, compliance, fraud prevention, and merchant account into a simplified, blended rate structure.',
       },
       {
         heading: '2. Standard Schedule Comparison (Domestic Rates)',
-        content: 'Here is how standard domestic transaction rates compare across major tier-1 payment gateways for typical transaction sizes:',
+        content: 'Here is how standard published US domestic online transaction rates compare across two major tier-1 payment gateways for typical transaction sizes (illustrative examples in USD; check each provider\'s official pricing page for current schedules):',
         table: {
           headers: ['Transaction Tier', 'Stripe Standard (2.9% + $0.30)', 'PayPal Standard (3.49% + $0.49)', 'Difference (Merchant Savings)'],
           rows: [
@@ -46,11 +59,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. Step-by-Step Mathematical Walkthrough',
-        content: 'Suppose you wish to receive an exact net sum of $1,000.00 via standard Stripe (2.9% + $0.30):\n\nStep 1: Identify variables: Target = $1,000.00, Fixed Fee = $0.30, Rate = 0.029\nStep 2: Add numerator: $1,000.00 + $0.30 = $1,000.30\nStep 3: Calculate denominator: 1 - 0.029 = 0.971\nStep 4: Divide: $1,000.30 / 0.971 = $1,030.18\n\nVerification Check:\nStripe fee on $1,030.18 = ($1,030.18 × 0.029) + $0.30 = $29.88 + $0.30 = $30.18.\nNet Payout to Merchant = $1,030.18 - $30.18 = $1,000.00 exactly.',
+        content: 'Suppose you wish to receive an exact net sum of $1,000.00 via standard US Stripe (2.9% + $0.30, worked example in USD):\n\nStep 1: Identify variables: Target = $1,000.00, Fixed Fee = $0.30, Rate = 0.029\nStep 2: Add numerator: $1,000.00 + $0.30 = $1,000.30\nStep 3: Calculate denominator: 1 - 0.029 = 0.971\nStep 4: Divide: $1,000.30 / 0.971 = $1,030.18\n\nVerification Check:\nStripe fee on $1,030.18 = ($1,030.18 × 0.029) + $0.30 = $29.88 + $0.30 = $30.18.\nNet Payout to Merchant = $1,030.18 - $30.18 = $1,000.00 exactly.',
         bulletPoints: [
-          'Specify gross-up payment terms in consulting contracts or enterprise sales agreements when clients pay via credit card.',
-          'For international clients, factor in an extra 1.0% - 1.5% cross-border assessment fee.',
-          'Encourage ACH direct debit or bank wire transfers for transactions above $2,000 to cap processing fees.',
+          'Specify gross-up payment terms in consulting contracts or enterprise sales agreements when clients pay via credit card (where permitted by local surcharge rules).',
+          'For international clients, factor in cross-border assessment fees (often around 1.0% – 1.5%, though exact fees vary by processor).',
+          'Encourage ACH direct debit or bank wire transfers for large transactions (e.g., above $2,000) to keep processing costs predictable.',
         ],
       },
     ],
@@ -60,11 +73,13 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'margin-vs-markup-guide',
     title: 'Margin vs. Markup: The Comprehensive Guide to Pricing for Profit',
     category: 'PRICING',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Margin and markup both describe profitability, but are calculated from completely different baselines. Mixing them up causes major pricing errors that erode business cash flow and unit economics.',
-    tagColorClass: 'bg-blue-50 text-blue-800 border border-blue-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PRICING,
+    heroImageUrl: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Financial spreadsheets and calculator illustrating retail profit margin and product markup calculations',
     relatedToolIds: ['calc-margin', 'calc-breakeven', 'calc-landed-cost'],
-    relatedArticleSlugs: ['how-to-calculate-break-even', 'landed-cost-and-tariffs-guide'],
+    relatedArticleSlugs: ['how-to-price-a-product', 'how-to-calculate-break-even'],
     faqs: [
       {
         q: 'Can profit margin ever exceed 100%?',
@@ -105,8 +120,8 @@ export const ARTICLES_DATA: ArticleItem[] = [
         content: 'The most frequent mistake made by new e-commerce store owners is wanting a 50% profit margin and multiplying product cost by 1.5. If an item costs $50 to manufacture and is sold for $75, your markup is 50%, but your actual margin is only 33.3% ($25 profit / $75 revenue). To attain a true 50% margin, you must double the cost to $100.\n\nWorked example in USD.',
         bulletPoints: [
           'Keystone pricing in retail refers to a 100% markup (Cost × 2), yielding an exact 50% gross profit margin.',
-          'Digital products and SaaS can sustain 80%+ margins, whereas physical consumer goods typically average 40% - 60% gross margins.',
-          'Factor in payment gateway fees (approx. 3%) and return allowances (approx. 5%) on top of baseline manufacturing costs.',
+          'Typical gross margins vary widely by industry and business model: digital products and SaaS often sustain 70%–85%+ margins, while physical consumer goods commonly fall around 40%–60% (estimates vary by category).',
+          'Factor in variable selling costs such as payment gateway fees (often around 2.9%–3.5%) and return allowances (which vary by category) on top of baseline product costs.',
         ],
       },
     ],
@@ -116,11 +131,13 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'how-to-calculate-roas',
     title: 'How to Calculate ROAS: Understanding Return on Ad Spend & Break-Even ROAS',
     category: 'MARKETING',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Learn how to calculate Return on Ad Spend (ROAS), find your campaign Break-Even ROAS threshold, and measure true bottom-line profitability after product COGS and fulfillment expenses.',
-    tagColorClass: 'bg-rose-50 text-rose-800 border border-rose-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+    heroImageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Digital marketing analytics dashboard showing advertising revenue and Return on Ad Spend metrics',
     relatedToolIds: ['calc-roas', 'calc-cr-cpa', 'calc-ltv'],
-    relatedArticleSlugs: ['customer-ltv-guide', 'how-to-calculate-break-even'],
+    relatedArticleSlugs: ['what-is-a-good-roas', 'customer-ltv-guide'],
     faqs: [
       {
         q: 'Is a 3.0x ROAS always profitable?',
@@ -128,7 +145,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         q: 'What is the difference between ROAS and MER (Marketing Efficiency Ratio)?',
-        a: 'ROAS measures platform-attributed ad revenue divided by ad spend on that specific platform. MER (or Blended ROAS) measures total store-wide revenue divided by total paid ad spend across all channels, capturing organic brand lift and dark social conversions.',
+        a: 'ROAS measures platform-attributed ad revenue divided by ad spend on that specific platform. MER (or Blended ROAS) measures total store-wide revenue divided by total paid ad spend across all channels, capturing organic brand lift and cross-channel conversions.',
       },
     ],
     sections: [
@@ -143,7 +160,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '3. Margin vs. Break-Even ROAS Benchmark Table',
-        content: 'Here is the minimum ROAS required to avoid losing money across various gross margin profiles:',
+        content: 'Here is the mathematical minimum Return on Ad Spend (ROAS) required to avoid losing money across illustrative gross margin profiles:',
         table: {
           headers: ['Product Gross Margin (%)', 'Cost of Goods Sold (COGS)', 'Break-Even ROAS Required', 'Outcome at 2.5x ROAS'],
           rows: [
@@ -157,11 +174,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. True Net Profit After Product COGS',
-        content: 'To find true bottom-line campaign profit, you must subtract both advertising spend and product manufacturing costs (COGS) from attributed revenue:\n\nExample:\n• Ad Spend: $2,000\n• Revenue Generated: $8,000 (4.0x ROAS)\n• Product COGS (40%): $3,200\n• True Net Profit = $8,000 - $2,000 - $3,200 = $2,800.\n• True Campaign ROI = ($2,800 / $5,200 total costs) × 100 = 53.8%.',
+        content: 'To find true bottom-line campaign profit, you must subtract both advertising spend and product manufacturing costs (COGS) from attributed revenue:\n\nExample (in USD):\n• Ad Spend: $2,000\n• Revenue Generated: $8,000 (4.0x ROAS)\n• Product COGS (40%): $3,200\n• True Net Profit = $8,000 - $2,000 - $3,200 = $2,800.\n• True Campaign ROI = ($2,800 / $5,200 total costs) × 100 = 53.8%.',
         bulletPoints: [
           'Never evaluate advertising performance on top-line ROAS alone without verifying your product gross margin.',
           'Track blended Marketing Efficiency Ratio (MER = Total Store Revenue / Total Ad Spend) to capture cross-channel organic lift.',
-          'Consider customer lifetime value (LTV): brands with high repeat purchase rates can sustain lower first-order ROAS.',
+          'Consider customer lifetime value (LTV): brands with high repeat purchase rates can often sustain lower first-order ROAS.',
         ],
       },
     ],
@@ -171,9 +188,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'how-to-calculate-break-even',
     title: 'How to Calculate Your Business Break-Even Point in Units and Revenue',
     category: 'FINANCE',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Determine the operational milestone where total business revenues equal total operating overhead and variable expenses. Master unit contribution margins and safety buffer planning.',
-    tagColorClass: 'bg-amber-50 text-amber-800 border border-amber-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
+    heroImageUrl: 'https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Business growth chart and financial planning documents illustrating break-even point analysis',
     relatedToolIds: ['calc-breakeven', 'calc-margin', 'calc-roas'],
     relatedArticleSlugs: ['margin-vs-markup-guide', 'how-to-calculate-roas'],
     faqs: [
@@ -202,10 +221,10 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. Practical Step-by-Step Example',
-        content: 'Suppose an online retail business has $4,000.00 in monthly fixed overhead (warehouse lease, marketing tools, software). It sells a product for $50.00 with $20.00 in variable production and packaging costs:\n\n1. Unit Contribution Margin = $50.00 - $20.00 = $30.00 per unit.\n2. Contribution Margin Ratio = ($30.00 / $50.00) × 100 = 60.0%.\n3. Break-Even Units = $4,000.00 / $30.00 = 133.33 → 134 units per month.\n4. Break-Even Revenue = 134 units × $50.00 = $6,700.00 per month.',
+        content: 'Suppose an online retail business has $4,000.00 in monthly fixed overhead (warehouse lease, marketing tools, software). It sells a product for $50.00 with $20.00 in variable production and packaging costs (worked example in USD):\n\n1. Unit Contribution Margin = $50.00 - $20.00 = $30.00 per unit.\n2. Contribution Margin Ratio = ($30.00 / $50.00) × 100 = 60.0%.\n3. Exact Break-Even Units = $4,000.00 / $30.00 = 133.33 units (exact break-even revenue: $6,666.67). Since you cannot sell a fraction of a unit, round up to 134 whole units per month.\n4. Revenue at 134 Units = 134 units × $50.00 = $6,700.00 per month (yielding $20.00 in operating profit after $4,000.00 fixed costs and $2,680.00 variable costs).',
         bulletPoints: [
-          'Always round break-even unit calculations up to the nearest whole integer.',
-          'Build a 20% to 30% safety buffer into monthly sales targets to withstand seasonal demand fluctuations.',
+          'Always round physical break-even unit targets up to the nearest whole integer so fixed costs are fully covered.',
+          'Build a safety buffer (often 20% to 30%, depending on seasonality and demand stability) into monthly sales targets.',
           'Lower your break-even hurdle by converting fixed overhead into variable costs where possible.',
         ],
       },
@@ -216,9 +235,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'freelancer-pricing-formula',
     title: 'The Freelancer\'s Pricing Formula: Setting Sustainable Hourly & Daily Rates',
     category: 'FREELANCE',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Salaried employees switching to freelancing frequently underprice themselves by dividing annual salary by 2,080 hours. Learn how factoring non-billable overhead, self-employment taxes, and health coverage stabilizes cash flow.',
-    tagColorClass: 'bg-indigo-50 text-indigo-800 border border-indigo-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FREELANCE,
+    heroImageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Independent consultants working on laptops to plan freelance billing rates and annual overhead',
     relatedToolIds: ['calc-freelance', 'calc-fees', 'calc-salary'],
     relatedArticleSlugs: ['payment-gateway-fees-breakdown', 'salary-to-hourly-and-take-home-pay'],
     faqs: [
@@ -228,7 +249,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         q: 'How much should freelancers set aside for taxes?',
-        a: 'In the United States, freelancers should typically set aside 25% to 35% of gross income to cover self-employment tax (FICA 15.3%) plus federal and state income taxes. In other countries, local self-employment tax schedules apply.',
+        a: 'In the United States, freelancers commonly set aside roughly 25% to 35% of gross income (estimates vary by income bracket, filing status, deductions, and state) to cover self-employment tax (15.3% FICA) plus federal and state income taxes. In other countries, local self-employment tax schedules apply.',
       },
     ],
     sections: [
@@ -238,29 +259,29 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '2. Accounting for Hidden Solopreneur Overhead',
-        content: 'A sustainable freelance rate must factor in four critical cost layers:',
+        content: 'A sustainable freelance rate must factor in four critical cost layers (illustrative US ranges; actual figures vary widely by country, tax bracket, and personal circumstances):',
         table: {
-          headers: ['Expense Category', 'Typical Annual Cost (USD)', 'Percentage of Gross Income', 'Why It Matters'],
+          headers: ['Expense Category', 'Illustrative Annual Cost (USD)', 'Typical Share of Gross Income (Estimates Vary)', 'Why It Matters'],
           rows: [
-            ['Self-Employment & Income Tax', '$20,000 - $30,000', '25% - 30%', 'Covers federal, state, and FICA/SE taxes'],
-            ['Healthcare & Disability', '$6,000 - $12,000', '8% - 12%', 'Zero employer healthcare subsidies'],
-            ['Software, Gear & Office', '$4,000 - $8,000', '5% - 8%', 'Adobe, Figma, web hosting, accounting'],
-            ['Unpaid Time Off & Sickness', 'Equivalent to 4-6 weeks', '10%', 'Must be pre-funded across billable weeks'],
+            ['Self-Employment & Income Tax', '$20,000 – $35,000', '25% – 35%', 'Covers federal, state, and FICA/SE taxes'],
+            ['Healthcare & Disability', '$6,000 – $12,000', '8% – 12%', 'Zero employer healthcare subsidies'],
+            ['Software, Gear & Office', '$4,000 – $8,000', '5% – 8%', 'Design tools, web hosting, equipment, accounting'],
+            ['Unpaid Time Off & Sickness', 'Equivalent to 4 – 6 weeks', '8% – 12%', 'Must be pre-funded across billable weeks'],
           ],
         },
       },
       {
-        heading: '3. The 1,000 Billable Hours Golden Rule',
-        content: 'Full-time consultants realistically spend only 50% to 60% of their weekly hours on billable client work. The remainder is devoted to business development, proposals, invoicing, administrative tasks, and skills learning. Therefore, a full-time freelancer works approximately 1,000 billable hours per year (20-25 hrs/week across 46 active weeks).',
+        heading: '3. The 1,000 Billable Hours Planning Rule',
+        content: 'Full-time consultants often spend only about 50% to 60% of their weekly working hours on billable client work (estimates vary by specialty and sales pipeline). The remainder is devoted to business development, proposals, invoicing, administrative tasks, and ongoing learning. As a practical planning baseline, many full-time freelancers budget around 1,000 billable hours per year (roughly 20–25 billable hrs/week across 46 active weeks).',
         formula: 'Minimum Hourly Rate = (Target Take-Home + Taxes & Health + Overheads & Buffer) / 1,000 Billable Hours',
       },
       {
         heading: '4. Sample Worked Calculation',
-        content: 'Suppose you desire a comfortable $70,000 net take-home salary:\n\n1. Target Take-Home: $70,000\n2. Estimated Taxes & Healthcare: $20,000\n3. Software, Hardware & Accounting: $10,000\nTotal Required Gross Revenue = $100,000 per year.\n\nMinimum Hourly Rate: $100,000 / 1,000 hours = $100.00 / hour.\nStandard Day Rate (8 hours): $800.00 / day.\nWeekly Rate (25 billable hrs): $2,500.00 / week.',
+        content: 'Suppose you desire a comfortable $70,000 net take-home salary (worked example in USD):\n\n1. Target Take-Home: $70,000\n2. Estimated Taxes & Healthcare: $20,000\n3. Software, Hardware & Accounting: $10,000\nTotal Required Gross Revenue = $100,000 per year.\n\nMinimum Hourly Rate: $100,000 / 1,000 hours = $100.00 / hour.\nStandard Day Rate (8 hours): $800.00 / day.\nWeekly Rate (25 billable hrs): $2,500.00 / week.',
         bulletPoints: [
           'Quote project or value-based fixed fees derived from your daily rate baseline.',
-          'Require a 50% upfront deposit before commencing work on any milestone.',
-          'Review and increase your rates by 10-15% annually to adjust for inflation and reflect deepened expertise.',
+          'Require an upfront deposit (commonly 30%–50%) before commencing work on any milestone.',
+          'Review your rates annually to reflect inflation, overhead changes, and deepened expertise.',
         ],
       },
     ],
@@ -270,9 +291,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'customer-ltv-guide',
     title: 'Understanding Customer LTV & The 3:1 LTV:CAC Ratio',
     category: 'MARKETING',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Customer LTV is the core metric for subscription and e-commerce growth. Learn how to calculate Profit LTV and benchmark Customer Acquisition Cost (CAC) for sustainable scaling.',
-    tagColorClass: 'bg-purple-50 text-purple-800 border border-purple-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+    heroImageUrl: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Business strategy team reviewing customer retention curves and LTV to CAC benchmarks',
     relatedToolIds: ['calc-ltv', 'calc-roas', 'calc-cr-cpa'],
     relatedArticleSlugs: ['how-to-calculate-roas', 'margin-vs-markup-guide'],
     faqs: [
@@ -282,7 +305,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         q: 'What is payback period and how does it relate to LTV?',
-        a: 'Payback period is the number of months required for gross profit from a customer to equal the CAC spent to acquire them. In high-growth SaaS, an optimal CAC payback period is under 12 months.',
+        a: 'Payback period is the number of months required for gross profit from a customer to equal the CAC spent to acquire them. In high-growth SaaS, many operators target a CAC payback period under 12 months, though targets vary by funding and retention profile.',
       },
     ],
     sections: [
@@ -296,25 +319,27 @@ export const ARTICLES_DATA: ArticleItem[] = [
         formula: 'Annual Customer Revenue = Average Order Value (AOV) × Annual Purchase Frequency\nGross LTV = Annual Customer Revenue × Customer Lifespan (Years)\nNet Profit LTV = Gross LTV × (Gross Profit Margin % / 100)\nRecommended Max CAC (3:1 Target) = Net Profit LTV / 3',
       },
       {
-        heading: '3. The 3:1 LTV:CAC Golden Benchmark',
-        content: 'Comparing Customer LTV against Customer Acquisition Cost (CAC) provides immediate insight into unit economics health:',
+        heading: '3. The LTV:CAC Ratio Benchmark Table',
+        content: 'Comparing Profit LTV against Customer Acquisition Cost (CAC) provides immediate insight into unit economics health (indicative ranges; ideal thresholds vary by industry and payback horizon):',
         table: {
           headers: ['LTV : CAC Ratio', 'Business Health Status', 'Strategic Interpretation', 'Recommended Action'],
           rows: [
-            ['Less than 1:1', 'Critical Cash Drain', 'Losing money on every acquired customer', 'Halt paid acquisition; fix onboarding and retention'],
-            ['2:1 Ratio', 'Marginal Viability', 'Thin operating profit; vulnerable to cash flow crunch', 'Improve gross margin or increase purchase frequency'],
-            ['3:1 to 4:1 Ratio', 'Optimal Benchmark', 'Healthy, highly sustainable growth engine', 'Maintain marketing efficiency while scaling ad spend'],
-            ['5:1+ Ratio', 'Under-Invested', 'Growth is bottlenecked by underspending on ads', 'Aggressively increase acquisition budget to capture share'],
+            ['Below 1:1', 'Critical Cash Drain', 'Losing money on every acquired customer', 'Pause paid acquisition; fix retention and pricing'],
+            ['1:1 to 2:1', 'Fragile Economics', 'Minimal contribution after acquisition costs', 'Lower CAC, raise AOV, or improve gross margin'],
+            ['2:1 to 3:1', 'Developing Viability', 'Profitable unit economics, but tighter buffer for overhead', 'Optimize funnel conversion and repeat purchase rate'],
+            ['3:1 to 4:1', 'Healthy Target Benchmark', 'Balanced, sustainable growth engine for most models', 'Maintain acquisition efficiency while scaling steadily'],
+            ['4:1 to 5:1', 'Strong Efficiency', 'High return per acquired customer with room to expand', 'Test higher-volume channels while monitoring payback'],
+            ['Above 5:1', 'Potentially Under-Invested', 'Growth may be constrained by under-spending on acquisition', 'Carefully increase marketing budget to capture market share'],
           ],
         },
       },
       {
         heading: '4. Practical Example & Strategies to Lift LTV',
-        content: 'Example: An e-commerce brand has an AOV of $60.00, purchase frequency of 4 orders/year, average customer retention lifespan of 3 years, and 60% gross profit margin:\n\n• Annual Revenue = $60 × 4 = $240/year\n• Gross LTV = $240 × 3 = $720\n• Net Profit LTV = $720 × 0.60 = $432\n• Maximum Sustainable CAC (3:1) = $432 / 3 = $144.00.',
+        content: 'Worked example (in USD): An e-commerce brand has an AOV of $60.00, purchase frequency of 4 orders/year, average customer retention lifespan of 3 years, and 60% gross profit margin:\n\n• Annual Revenue = $60 × 4 = $240/year\n• Gross LTV = $240 × 3 = $720\n• Net Profit LTV = $720 × 0.60 = $432\n• Maximum Sustainable CAC (3:1) = $432 / 3 = $144.00.',
         bulletPoints: [
           'Always benchmark CAC against Profit LTV rather than Gross Revenue LTV.',
-          'Increasing customer retention rate by just 5% can increase company profits by 25% to 95% (Bain & Company).',
-          'Deploy post-purchase automated email flows, subscription options, and loyalty reward tiers to lift purchase frequency.',
+          'In widely cited research by Bain & Company (Frederick Reichheld), a 5% improvement in customer retention was associated with 25% to 95% higher profits—though actual impact varies substantially by industry and cost structure.',
+          'Deploy post-purchase email flows, subscription options, and loyalty incentives to lift repeat purchase frequency.',
         ],
       },
     ],
@@ -324,9 +349,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'compound-interest-explained',
     title: 'How Compound Interest Works: Mathematical Projections & Wealth Building',
     category: 'INVESTING',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Explore the mathematics of compound interest and recurring monthly contributions. Discover how exponential compounding accelerates wealth creation over multi-year investment horizons.',
-    tagColorClass: 'bg-teal-50 text-teal-800 border border-teal-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.INVESTING,
+    heroImageUrl: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Upward financial market chart illustrating long-term compound interest portfolio growth',
     relatedToolIds: ['calc-compound', 'calc-loan-emi'],
     relatedArticleSlugs: ['understanding-loan-amortization-emi'],
     faqs: [
@@ -336,7 +363,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         q: 'Does compound interest factor in inflation?',
-        a: 'Standard nominal compound interest projections do not deduct inflation. To calculate real purchasing power growth, subtract the expected annual inflation rate (e.g. 2.5% - 3.0%) from your nominal return rate.',
+        a: 'Standard nominal compound interest projections do not deduct inflation. To estimate real purchasing power growth, subtract your expected annual inflation rate (estimates vary by economy and period) from your nominal return rate.',
       },
     ],
     sections: [
@@ -346,26 +373,26 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '2. The Future Value Annuity Formula',
-        content: 'The combined future value formula projects growth for an initial lump-sum deposit combined with ongoing monthly recurring contributions:',
+        content: 'The combined future value formula projects growth for an initial lump-sum deposit combined with ongoing end-of-month recurring contributions compounded monthly:',
         formula: 'Future Value (FV) = P × (1 + r/n)^(n×t) + PMT × [((1 + r/n)^(n×t) - 1) / (r/n)]\n\nWhere:\n• P = Initial Principal Deposit\n• PMT = Monthly Recurring Contribution\n• r = Annual Return Rate (decimal)\n• n = Compounding Frequency per Year (12 for monthly)\n• t = Investment Time Horizon in Years',
       },
       {
-        heading: '3. Wealth Growth Projection Table ($5,000 Start + $300/mo at 8% Annual Return)',
-        content: 'Observe how compound interest begins to outpace principal deposits over longer horizons:',
+        heading: '3. Wealth Growth Projection Table ($5,000 Start + $300/mo at 8% Compounded Monthly)',
+        content: 'Computed directly from the monthly-compounding formula above (end-of-month contributions, illustrative 8% nominal annual rate in USD):',
         table: {
           headers: ['Time Horizon', 'Total Principal Deposited', 'Total Compound Interest Earned', 'Final Portfolio Balance', 'Interest Share (%)'],
           rows: [
-            ['5 Years', '$23,000.00', '$5,768.00', '$28,768.00', '20.1% from interest'],
-            ['10 Years', '$41,000.00', '$23,281.00', '$64,281.00', '36.2% from interest'],
-            ['15 Years', '$59,000.00', '$58,829.00', '$117,829.00', '49.9% from interest'],
-            ['20 Years', '$77,000.00', '$120,442.00', '$197,442.00', '61.0% from interest'],
-            ['25 Years', '$95,000.00', '$222,037.00', '$317,037.00', '70.0% from interest'],
+            ['5 Years', '$23,000.00', '$6,492.29', '$29,492.29', '22.0% from interest'],
+            ['10 Years', '$41,000.00', '$24,982.01', '$65,982.01', '37.9% from interest'],
+            ['15 Years', '$59,000.00', '$61,346.07', '$120,346.07', '51.0% from interest'],
+            ['20 Years', '$77,000.00', '$124,340.14', '$201,340.14', '61.8% from interest'],
+            ['25 Years', '$95,000.00', '$227,008.80', '$322,008.80', '70.5% from interest'],
           ],
         },
       },
       {
         heading: '4. The Rule of 72 & Key Principles',
-        content: 'The Rule of 72 is a quick mental math shortcut: divide 72 by your expected annual rate of return to determine approximately how many years it will take for your investment balance to double. At an 8.0% annual return, your money doubles every 72 / 8 = 9 years.',
+        content: 'The Rule of 72 is a quick mental math approximation: divide 72 by your expected annual rate of return to estimate how many years it takes for a lump sum to double. At an 8.0% annual return, a lump sum doubles in roughly 72 / 8 = 9 years.',
         bulletPoints: [
           'Starting early is vastly more impactful than waiting to invest larger sums later due to exponential compounding curves.',
           'Automate recurring monthly contributions on paycheck day to practice disciplined dollar-cost averaging.',
@@ -379,9 +406,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'understanding-loan-amortization-emi',
     title: 'Understanding Loan Amortization: How Monthly EMI, Principal Reduction, and Interest Schedules Work',
     category: 'FINANCE',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Demystify loan amortization math. Understand how Equated Monthly Installments (EMI) allocate payments between interest and principal over time, and how extra payments save thousands in borrowing costs.',
-    tagColorClass: 'bg-amber-50 text-amber-800 border border-amber-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
+    heroImageUrl: 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Desk calculator and loan schedule paperwork illustrating monthly EMI amortization math',
     relatedToolIds: ['calc-loan-emi', 'calc-compound'],
     relatedArticleSlugs: ['compound-interest-explained', 'how-to-calculate-break-even'],
     faqs: [
@@ -391,7 +420,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         q: 'How much interest does one extra annual payment save on a 30-year mortgage?',
-        a: 'Making just one additional monthly payment per year (or paying 1/12th extra each month) typically shortens a 30-year fixed loan by 4 to 6 years and reduces total lifetime interest by tens of thousands of dollars.',
+        a: 'Making one additional monthly payment per year (or paying 1/12th extra toward principal each month) can often shorten a 30-year fixed loan by roughly 4 to 6 years and save tens of thousands in lifetime interest, though exact savings vary with your interest rate, loan size, and prepayment terms.',
       },
     ],
     sections: [
@@ -406,25 +435,25 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '3. Amortization Schedule Shift Across Time ($250,000 Loan at 6.5% for 30 Years)',
-        content: 'Observe how the proportion of principal and interest shifts dramatically over the life of the loan ($1,580.17 monthly EMI):',
+        content: 'Observe how the proportion of principal and interest shifts over the exact amortization schedule ($1,580.17 monthly EMI, worked example in USD):',
         table: {
           headers: ['Year Milestone', 'Monthly Payment', 'Principal Portion', 'Interest Portion', 'Remaining Principal Balance'],
           rows: [
             ['Year 1 (Month 1)', '$1,580.17', '$226.00 (14.3%)', '$1,354.17 (85.7%)', '$249,774.00'],
-            ['Year 5 (Month 60)', '$1,580.17', '$294.00 (18.6%)', '$1,286.17 (81.4%)', '$235,938.00'],
-            ['Year 15 (Month 180)', '$1,580.17', '$562.00 (35.6%)', '$1,018.17 (64.4%)', '$184,812.00'],
-            ['Year 22 (Crossover)', '$1,580.17', '$793.00 (50.2%)', '$787.17 (49.8%)', '$139,400.00'],
-            ['Year 29 (Month 348)', '$1,580.17', '$1,472.00 (93.2%)', '$108.17 (6.8%)', '$18,610.00'],
+            ['Year 5 (Month 60)', '$1,580.17', '$310.84 (19.7%)', '$1,269.33 (80.3%)', '$234,027.44'],
+            ['Year 15 (Month 180)', '$1,580.17', '$594.38 (37.6%)', '$985.79 (62.4%)', '$181,397.85'],
+            ['Year 20 (Month 233 — Crossover)', '$1,580.17', '$791.42 (50.1%)', '$788.75 (49.9%)', '$144,824.47'],
+            ['Year 29 (Month 348)', '$1,580.17', '$1,473.01 (93.2%)', '$107.16 (6.8%)', '$18,310.96'],
           ],
         },
       },
       {
         heading: '4. Strategic Rules for Debt Management',
-        content: 'Because interest charges dominate the early years of an amortization schedule, making extra principal prepayments early in the loan lifecycle delivers exponential interest savings.',
+        content: 'Because interest charges dominate the early years of an amortization schedule, making extra principal prepayments early in the loan lifecycle delivers the largest interest reduction.',
         bulletPoints: [
-          'Verify with your lender that extra monthly payments are explicitly applied directly toward principal rather than future interest.',
-          'Compare total interest costs across loan terms: a 15-year loan typically carries a lower interest rate and cuts total interest paid by over 60% compared to a 30-year schedule.',
-          'Always factor in closing costs, lender origination fees, property taxes, and home insurance when evaluating true borrowing cost.',
+          'Verify with your lender that extra monthly payments are explicitly applied directly toward principal rather than future scheduled interest.',
+          'Compare total interest costs across loan terms: a 15-year fixed loan often carries a lower interest rate and can reduce total lifetime interest by over 50%–60% compared to a 30-year schedule (exact savings vary by rate).',
+          'Always factor in closing costs, lender origination fees, property taxes, and insurance when evaluating true borrowing cost.',
         ],
       },
     ],
@@ -434,11 +463,13 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'landed-cost-and-tariffs-guide',
     title: 'Understanding Total Landed Cost: How Import Tariffs, Ocean Freight, and Packaging Impact Product Margins',
     category: 'E-COMMERCE',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Manufacturing FOB cost is only the beginning. Discover how customs duties, port drayage, ocean freight, cargo insurance, and packaging fees determine true unit profitability for e-commerce imports.',
-    tagColorClass: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES['E-COMMERCE'],
+    heroImageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Warehouse logistics shelves and cargo inventory illustrating import landed cost calculations',
     relatedToolIds: ['calc-landed-cost', 'calc-margin', 'calc-breakeven'],
-    relatedArticleSlugs: ['margin-vs-markup-guide', 'how-to-calculate-break-even'],
+    relatedArticleSlugs: ['how-to-price-a-product', 'margin-vs-markup-guide'],
     faqs: [
       {
         q: 'What does FOB mean in international shipping?',
@@ -452,7 +483,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
     sections: [
       {
         heading: '1. Why Unit FOB Cost is Deceptive',
-        content: 'When sourcing manufactured goods overseas, overseas factories quote an FOB (Free On Board) unit cost. Sourcing a gadget for $10.00 FOB from a supplier does not mean your product cost is $10.00. Failing to account for freight forwarding, customs duties, port handling, and domestic warehousing will quickly turn projected profits into severe operational losses.',
+        content: 'When sourcing manufactured goods overseas, factories typically quote an FOB (Free On Board) unit cost. Sourcing a product for $10.00 FOB from a supplier does not mean your true unit cost is $10.00. Failing to account for freight forwarding, customs duties, port handling, and domestic warehousing will quickly turn projected profits into operational losses.',
       },
       {
         heading: '2. The Total Landed Cost Equation',
@@ -461,14 +492,14 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '3. Landed Cost Breakdown Example (1,000 Units Production Run)',
-        content: 'Here is a practical cost allocation for a $12.00 FOB consumer product imported via ocean container freight:',
+        content: 'Here is an illustrative cost allocation in USD for a $12.00 FOB consumer product imported via ocean container freight (example rates only; check official tariff schedules and carrier quotes):',
         table: {
           headers: ['Cost Element', 'Total Batch Expense', 'Per-Unit Cost', 'Percentage of Total Landed Cost'],
           rows: [
             ['FOB Manufacturing Cost', '$12,000.00', '$12.00', '63.2%'],
             ['Ocean Freight Forwarding & Drayage', '$3,500.00', '$3.50', '18.4%'],
-            ['Customs Import Tariffs (15% HTS Duty)', '$1,800.00', '$1.80', '9.5%'],
-            ['Marine Cargo Insurance (2%)', '$240.00', '$0.24', '1.3%'],
+            ['Customs Import Tariffs (15% HTS Duty Example)', '$1,800.00', '$1.80', '9.5%'],
+            ['Marine Cargo Insurance (2% Example)', '$240.00', '$0.24', '1.3%'],
             ['Custom Retail Packaging & Inserts', '$1,450.00', '$1.45', '7.6%'],
             ['Total Landed Cost', '$18,990.00', '$18.99', '100.0%'],
           ],
@@ -478,9 +509,9 @@ export const ARTICLES_DATA: ArticleItem[] = [
         heading: '4. Critical Sourcing and Pricing Rules',
         content: 'In this example, the true landed cost is $18.99—nearly 58% higher than the initial $12.00 FOB quote. Pricing the item at $24.00 expecting a 50% margin would actually yield a dangerously thin 20.8% gross margin ($5.01 gross profit).',
         bulletPoints: [
-          'Always look up the exact Harmonized Tariff Schedule (HTS / HS code) with a licensed customs broker before finalizing purchase orders.',
-          'Consolidate sea freight shipments into Full Container Loads (FCL) to achieve substantial freight cost per cubic meter savings over LCL.',
-          'Recalculate landed costs whenever fuel surcharges or carrier ocean freight indices experience major quarterly shifts.',
+          'Always verify the exact Harmonized Tariff Schedule (HTS / HS code) with your customs authority or a licensed customs broker before finalizing purchase orders.',
+          'Consolidate sea freight shipments into Full Container Loads (FCL) where volume allows to reduce per-unit freight costs compared to LCL.',
+          'Recalculate landed costs whenever fuel surcharges, tariffs, or ocean freight quotes change.',
         ],
       },
     ],
@@ -490,50 +521,52 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'late-payment-interest-and-commercial-debt',
     title: 'Late Payment Interest & Statutory Compensation on Overdue Commercial Invoices',
     category: 'FINANCE',
-    readTime: '5 min read',
-    snippet: 'Late B2B invoice payments drain agency and contractor cash flow. Learn how statutory interest rates, compounding conventions, and fixed debt recovery fees protect your business balance sheet.',
-    tagColorClass: 'bg-indigo-50 text-indigo-800 border border-indigo-200',
+    readTime: '',
+    snippet: 'Late B2B invoice payments drain agency and contractor cash flow. Learn how UK and EU statutory interest rules, simple daily interest math, and fixed recovery fees protect your business.',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
+    heroImageUrl: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Commercial invoice paperwork and pen representing B2B late payment interest and debt recovery rules',
     relatedToolIds: ['calc-late-interest', 'calc-freelance', 'calc-fees'],
-    relatedArticleSlugs: ['freelancer-pricing-formula', 'payment-gateway-fees-breakdown'],
+    relatedArticleSlugs: ['net-30-payment-terms-explained', 'freelancer-pricing-formula'],
     faqs: [
       {
-        q: 'What is the statutory interest rate for commercial B2B debt in the UK and EU?',
-        a: 'Under the UK Late Payment of Commercial Debts Act and EU Late Payment Directive, businesses are entitled to charge statutory interest at the central bank reference base rate plus 8.0% per annum, plus fixed compensation per invoice.',
+        q: 'How do UK and EU statutory commercial late-payment rules differ?',
+        a: 'In the United Kingdom, the Late Payment of Commercial Debts (Interest) Act 1998 sets statutory interest at the Bank of England base rate plus 8.0% per annum, alongside three fixed recovery compensation tiers (£40 for debts under £1,000, £70 for £1,000–£9,999.99, and £100 for £10,000 or more). Across the European Union, Directive 2011/7/EU entitles B2B creditors to statutory interest at the European Central Bank (or national central bank) reference rate plus at least 8 percentage points, plus a minimum fixed compensation sum of €40 per overdue invoice (plus reasonable recovery costs exceeding €40).',
       },
       {
-        q: 'Can late payment interest be charged to consumer clients (B2C)?',
-        a: 'Statutory commercial debt recovery laws apply primarily to business-to-business (B2B) transactions. Charging late fees to individual consumers is governed by consumer protection credit laws and state usury caps, and must be explicitly agreed to in advance.',
+        q: 'Can statutory commercial late payment interest be charged to consumer clients (B2C)?',
+        a: 'No. Both the UK Late Payment of Commercial Debts (Interest) Act 1998 and the EU Late Payment Directive 2011/7/EU apply only to commercial transactions between businesses or with public authorities. Late charges on consumer (B2C) contracts in the UK and EU are restricted by consumer protection and unfair contract terms legislation and must be fair, proportionate, and explicitly agreed before purchase.',
       },
     ],
     sections: [
       {
-        heading: '1. The Problem of Commercial Payment Delinquency',
-        content: 'Late-paying corporate clients force small businesses, digital agencies, and independent contractors to act as interest-free credit lines. Unpaid invoices tie up working capital, jeopardize payroll, and create administrative collection friction. Understanding legal late interest mechanisms establishes clear payment boundaries.',
+        heading: '1. Commercial Payment Delinquency: UK vs. EU Statutory Frameworks',
+        content: 'Late-paying corporate clients force small businesses, digital agencies, and independent contractors to act as interest-free credit lines. Both the United Kingdom and the European Union provide statutory remedies for overdue B2B invoices, though their fixed-fee rules differ:\n• United Kingdom — Late Payment of Commercial Debts (Interest) Act 1998: Entitles businesses to claim statutory interest at the Bank of England base rate + 8.0% per annum, plus tiered fixed debt recovery compensation of £40 (under £1,000), £70 (£1,000 to £9,999.99), or £100 (£10,000 or more).\n• European Union — Late Payment Directive 2011/7/EU: Entitles B2B creditors to statutory interest at the applicable central bank reference rate + at least 8 percentage points, plus a minimum fixed compensation sum of €40 per overdue invoice (along with reasonable additional recovery costs). Member states may set higher protections in national law—always check current official central bank rates.',
       },
       {
         heading: '2. Simple Daily Interest Math',
         content: 'Commercial late payment interest is calculated daily based on the overdue invoice principal balance, the agreed or statutory annual interest rate, and the exact number of calendar days past the net payment due date:',
-        formula: 'Daily Interest Rate = Annual Interest Rate (%) / 365\nTotal Interest Accrued = Overdue Invoice Amount × (Daily Interest Rate / 100) × Days Overdue\nTotal Debt Owed = Overdue Invoice Amount + Total Interest Accrued + Statutory Compensation Fee',
+        formula: 'Daily Interest Rate = Annual Interest Rate (%) / 365\nTotal Interest Accrued = Overdue Invoice Amount × (Daily Interest Rate / 100) × Days Overdue\nTotal Debt Owed = Overdue Invoice Amount + Total Interest Accrued + Fixed Compensation Fee',
       },
       {
-        heading: '3. UK/EU Statutory Fixed Recovery Compensation Tiers',
-        content: 'Under statutory commercial debt regulations, creditors are legally entitled to claim fixed compensation fees per overdue invoice to offset administrative collection costs:',
+        heading: '3. UK Statutory Fixed Recovery Compensation Tiers (Worked Examples at 12.80% p.a.)',
+        content: 'Under the UK Late Payment of Commercial Debts (Interest) Act 1998, creditors may claim tiered fixed recovery fees per overdue B2B invoice in GBP. Every example below is calculated consistently at an illustrative statutory rate of 12.80% per annum (e.g., 4.80% Bank of England base rate + 8.0%; check the official Bank of England reference rate for the active 6-month statutory period):',
         table: {
-          headers: ['Invoice Amount Tier', 'Statutory Compensation Fee', 'Statutory Annual Interest Basis', 'Typical Example'],
+          headers: ['UK Overdue Invoice Tier (GBP)', 'UK Statutory Compensation Fee', 'Illustrative Annual Rate (Base + 8%)', 'Worked Example at 12.80% p.a.'],
           rows: [
-            ['Under £1,000 / €1,000', '£40.00 / €40.00 fixed', 'Bank Base Rate + 8.0%', '£600 invoice 45 days late: £40 fee + £10.11 interest'],
-            ['£1,000 to £9,999 / €1,000 to €9,999', '£70.00 / €70.00 fixed', 'Bank Base Rate + 8.0%', '£5,000 invoice 60 days late: £70 fee + £105.21 interest'],
-            ['£10,000+ / €10,000+ High Value', '£100.00 / €100.00 fixed', 'Bank Base Rate + 8.0%', '£25,000 invoice 30 days late: £100 fee + £263.01 interest'],
+            ['Under £1,000', '£40.00 fixed', '12.80% p.a. (example)', '£600 invoice 45 days late: £40.00 fee + £9.47 interest'],
+            ['£1,000 to £9,999.99', '£70.00 fixed', '12.80% p.a. (example)', '£5,000 invoice 60 days late: £70.00 fee + £105.21 interest'],
+            ['£10,000 or more', '£100.00 fixed', '12.80% p.a. (example)', '£25,000 invoice 30 days late: £100.00 fee + £263.01 interest'],
           ],
         },
       },
       {
         heading: '4. Best Practices for Enforcing Invoicing Terms',
-        content: 'To maintain healthy accounts receivable and discourage late payments:',
+        content: 'To maintain healthy accounts receivable and discourage late payments across UK, EU, and international B2B contracts:',
         bulletPoints: [
-          'Clearly state payment terms (e.g. "Net 14 Days" or "Net 30 Days") prominently on every invoice header and master service agreement.',
-          'Include explicit late payment clause text referencing your statutory or contractual interest rate entitlement.',
-          'Send automated payment reminder statements at 7 days before due date, on the due date, and at 7/14 days overdue.',
+          'Clearly state payment terms (e.g., "Net 14 Days" or "Net 30 Days") and the exact calendar due date prominently on every invoice header and agreement.',
+          'Reference the applicable contractual or statutory late-payment framework in your B2B terms of business before issuing work.',
+          'Send polite payment reminders before the due date, on the due date, and at 7 and 14 days overdue before issuing a formal statutory interest notice.',
         ],
       },
     ],
@@ -543,9 +576,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'salary-to-hourly-and-take-home-pay',
     title: 'Gross vs. Net Pay: Understanding Effective Tax Rates, Paycheck Withholdings, and Hourly Conversion',
     category: 'PAYROLL',
-    readTime: '6 min read',
+    readTime: '',
     snippet: 'Translate annual gross salary into actual take-home paycheck earnings. Understand federal/state income tax brackets, FICA/social security withholdings, and how hourly wages compare to annual compensation.',
-    tagColorClass: 'bg-teal-50 text-teal-800 border border-teal-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PAYROLL,
+    heroImageUrl: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Personal finance budget and savings imagery illustrating gross salary to net take-home paycheck math',
     relatedToolIds: ['calc-salary', 'calc-freelance', 'calc-compound'],
     relatedArticleSlugs: ['freelancer-pricing-formula', 'compound-interest-explained'],
     faqs: [
@@ -561,7 +596,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
     sections: [
       {
         heading: '1. Why Gross Salary Does Not Match Take-Home Cash',
-        content: 'When accepting an employment offer or planning a personal budget, evaluating compensation solely on top-line gross salary is misleading. Mandatory payroll withholdings (income taxes, social security, medicare) and pre-tax benefit deductions (health insurance, 401k retirement contributions) significantly reduce the actual cash deposited into your bank account.',
+        content: 'When accepting an employment offer or planning a personal budget, evaluating compensation solely on top-line gross salary is misleading. Mandatory payroll withholdings (income taxes, social security, medicare) and pre-tax benefit deductions (health insurance, retirement contributions) significantly reduce the actual cash deposited into your bank account.',
       },
       {
         heading: '2. The Salary Paycheck Conversion Math',
@@ -569,8 +604,8 @@ export const ARTICLES_DATA: ArticleItem[] = [
         formula: 'Hourly Base Rate = Annual Gross Salary / 2,080 Hours (Standard Full-Time)\nBi-Weekly Gross = Annual Gross Salary / 26 Pay Periods\nMonthly Gross = Annual Gross Salary / 12 Months\nEstimated Net Pay = Gross Pay × (1 - (Effective Tax Rate % / 100)) - Benefit Deductions',
       },
       {
-        heading: '3. Paycheck Frequency Comparison Table ($85,000 Gross Salary with Estimated 24% Effective Tax)',
-        content: 'Here is how an $85,000 annual salary breaks down across standard corporate pay schedules:',
+        heading: '3. Paycheck Frequency Comparison Table ($85,000 Gross Salary with Illustrative 24% Effective Tax)',
+        content: 'Here is how an $85,000 annual salary breaks down across standard corporate pay schedules (worked example in USD; actual tax rates vary by jurisdiction and filing status):',
         table: {
           headers: ['Pay Cycle Frequency', 'Gross Pay per Period', 'Estimated Taxes & FICA (24%)', 'Net Take-Home Pay'],
           rows: [
@@ -587,9 +622,9 @@ export const ARTICLES_DATA: ArticleItem[] = [
         heading: '4. Critical Planning Takeaways',
         content: 'Understanding your effective take-home pay allows for accurate budgeting and fair job offer comparisons.',
         bulletPoints: [
-          'Factor in employer non-cash benefits: health coverage, 401(k) retirement matching, and paid time off (PTO) can add 15% to 30% to total compensation value.',
-          'If comparing salaried employment to independent contracting (1099), remember that 1099 contractors must cover both halves of FICA (15.3% self-employment tax).',
-          'Adjust your W-4 tax withholdings when major life events occur (marriage, childbirth, home purchase) to prevent unexpected tax liabilities or excessive zero-interest tax refunds.',
+          'Factor in employer non-cash benefits: health coverage, retirement matching, and paid time off can add roughly 15% to 30% to total compensation value (estimates vary by employer and country).',
+          'If comparing salaried employment to independent contracting (US 1099), remember that self-employed contractors cover both halves of FICA (15.3% self-employment tax).',
+          'Review your payroll tax withholdings when major life events occur (marriage, dependents, home purchase) to avoid unexpected tax bills or oversized zero-interest refunds.',
         ],
       },
     ],
@@ -599,9 +634,11 @@ export const ARTICLES_DATA: ArticleItem[] = [
     slug: 'conversion-rate-and-cpa-guide',
     title: 'The Mathematics of Conversion Rate (CR) and Cost Per Acquisition (CPA)',
     category: 'MARKETING',
-    readTime: '6 min read',
-    snippet: 'Understand the mathematical mechanics of website conversion rate (CR), cost per click (CPC), and cost per acquisition (CPA). Discover how small conversion rate uplifts create exponential reductions in marketing spend.',
-    tagColorClass: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    readTime: '',
+    snippet: 'Understand the mathematical mechanics of website conversion rate (CR), cost per click (CPC), and cost per acquisition (CPA). Discover how small conversion rate uplifts drive substantial reductions in acquisition cost.',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+    heroImageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Conversion funnel charts and web analytics metrics showing CPA and conversion rate sensitivity',
     relatedToolIds: ['calc-cr-cpa', 'calc-roas', 'calc-ltv'],
     relatedArticleSlugs: ['how-to-calculate-roas', 'customer-ltv-guide'],
     faqs: [
@@ -611,13 +648,13 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         q: 'What is a good conversion rate benchmark for digital commerce and lead generation?',
-        a: 'Standard e-commerce purchase conversion rates generally range between 1.5% and 3.5%, whereas high-intent search landing pages and lead capture funnels often reach 5.0% to 12.0%+. Performance benchmarks vary widely by industry, product price point, traffic source, and device type.',
+        a: 'Benchmarks vary widely by industry, product price point, traffic source, and device. As broad indicative ranges, e-commerce purchase conversion rates often fall around 1.5% to 3.5%, while high-intent search landing pages and lead-capture funnels may reach 5.0% to 12.0%+.',
       },
     ],
     sections: [
       {
         heading: '1. The Core Conversion Mechanics',
-        content: 'Customer acquisition economics depend on two primary drivers: the cost of purchasing visitor traffic (CPC or CPM) and the efficiency with which your landing page converts those visitors into paying customers (Conversion Rate). While lowering CPC often requires competitive bidding sacrifices, lifting your on-site conversion rate permanently boosts marketing return on investment across every channel.',
+        content: 'Customer acquisition economics depend on two primary drivers: the cost of purchasing visitor traffic (CPC or CPM) and the efficiency with which your landing page converts those visitors into paying customers (Conversion Rate). While lowering CPC often requires competitive bidding sacrifices, lifting your on-site conversion rate permanently reduces acquisition cost across every paid channel.',
       },
       {
         heading: '2. The Fundamental Conversion Formulas',
@@ -625,14 +662,14 @@ export const ARTICLES_DATA: ArticleItem[] = [
         formula: 'Conversion Rate (CR %) = (Total Conversions / Total Unique Visitors) × 100\nCost Per Acquisition (CPA) = Total Ad Spend / Total Conversions\nEffective CPA = Cost Per Click (CPC) / (Conversion Rate % / 100)\nRequired Visitors for N Sales = Target Conversions / (Conversion Rate % / 100)',
       },
       {
-        heading: '3. Conversion Rate vs. CPA Sensitivity Table ($1.50 Cost Per Click Benchmark)',
-        content: 'Observe how incremental conversion rate improvements drive non-linear reductions in customer acquisition cost:',
+        heading: '3. Conversion Rate vs. CPA Sensitivity Table ($1.50 Cost Per Click Example)',
+        content: 'Observe how incremental conversion rate improvements create sharp inverse-proportional reductions in customer acquisition cost (worked example in USD):',
         table: {
           headers: ['Conversion Rate (CR %)', 'Cost Per Click (CPC)', 'Acquisition Cost (CPA)', 'Ad Spend for 100 Orders', 'Acquisition Efficiency'],
           rows: [
-            ['0.50% (Weak)', '$1.50', '$300.00 / order', '$30,000.00', 'Extremely high acquisition hurdle'],
-            ['1.00% (Baseline)', '$1.50', '$150.00 / order', '$15,000.00', 'Standard benchmark for cold display traffic'],
-            ['2.00% (Healthy)', '$1.50', '$75.00 / order', '$7,500.00', '50% CPA reduction compared to baseline'],
+            ['0.50% (Low)', '$1.50', '$300.00 / order', '$30,000.00', 'Extremely high acquisition hurdle'],
+            ['1.00% (Baseline)', '$1.50', '$150.00 / order', '$15,000.00', 'Illustrative baseline for cold display traffic'],
+            ['2.00% (Healthy)', '$1.50', '$75.00 / order', '$7,500.00', '50% CPA reduction compared to 1.0% baseline'],
             ['3.00% (Optimized)', '$1.50', '$50.00 / order', '$5,000.00', '66.7% CPA reduction ($10,000 savings per 100 orders)'],
             ['5.00% (High-Intent)', '$1.50', '$30.00 / order', '$3,000.00', '80% CPA reduction ($12,000 savings per 100 orders)'],
           ],
@@ -643,8 +680,8 @@ export const ARTICLES_DATA: ArticleItem[] = [
         content: 'To increase conversion rates without inflating media spend:',
         bulletPoints: [
           'Eliminate checkout friction: enable one-click digital wallets (Apple Pay, Google Pay, Shop Pay) to reduce mobile cart abandonment.',
-          'Optimize mobile page load speed: every additional 100ms of latency reduces conversion rates by approximately 7%.',
-          'Align ad headline messaging with landing page copy to maintain strong cognitive continuity and reduce bounce rates.',
+          'Optimize mobile page load speed: industry performance reports (such as Akamai retail speed studies) have estimated that even a 100ms delay can reduce conversion rates by up to ~7%, though exact impact varies by store and audience.',
+          'Align ad headline messaging with landing page copy to maintain clear continuity and reduce bounce rates.',
         ],
       },
     ],
@@ -656,7 +693,10 @@ export const ARTICLES_DATA: ArticleItem[] = [
     category: 'PAYMENTS',
     readTime: '',
     snippet: 'Compare standard published US online transaction fees for Stripe, PayPal, and Square side by side. See exact fee examples on $100 and $1,000 sales and learn how fixed fees affect small orders.',
-    tagColorClass: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PAYMENTS,
+    heroImageUrl: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Credit card and online checkout screen comparing Stripe, PayPal, and Square payment gateway fees',
+    disclaimer: 'All processor rates and fee examples shown above are standard published US domestic examples for educational illustration only and may change without notice; always confirm current fee schedules on Stripe, PayPal, and Square\'s official websites before making commercial decisions.',
     relatedToolIds: ['calc-fees', 'calc-margin', 'calc-freelance'],
     relatedArticleSlugs: ['payment-gateway-fees-breakdown', 'freelancer-pricing-formula'],
     faqs: [
@@ -694,10 +734,10 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. Choosing the Right Gateway for Your Business',
-        content: 'Beyond headline rates, evaluate checkout conversion, payout speed, dispute handling, and whether you sell in person as well as online. Use our Payment Gateway Fees calculator below to compare any two custom rates or calculate reverse gross-up invoices.\n\nDisclaimer: All processor rates and fee examples shown above are standard published US domestic examples for educational illustration only and may change without notice; always confirm current fee schedules on each provider\'s official website before making commercial decisions.',
+        content: 'Beyond headline rates, evaluate checkout conversion, payout speed, dispute handling, and whether you sell in person as well as online. Use our Payment Gateway Fees calculator below to compare any two custom rates or calculate reverse gross-up invoices.',
         bulletPoints: [
           'Bundle low-priced products or encourage multi-item carts to dilute the fixed per-transaction fee.',
-          'Check international card surcharges (often +1.0% to +1.5%) and currency conversion spreads separately from domestic rates.',
+          'Check international card surcharges (often around +1.0% to +1.5%, depending on processor) and currency conversion spreads separately from domestic rates.',
           'For high-value B2B invoices, offer ACH bank transfer or wire options alongside cards to reduce processing costs.',
         ],
       },
@@ -710,7 +750,10 @@ export const ARTICLES_DATA: ArticleItem[] = [
     category: 'MARKETING',
     readTime: '',
     snippet: 'Understand what makes a ROAS profitable, how ROAS differs from true campaign ROI, how to calculate your Break-Even ROAS from gross margin, and indicative benchmarks by business model.',
-    tagColorClass: 'bg-rose-50 text-rose-800 border border-rose-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+    heroImageUrl: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Marketing performance desk and campaign analytics representing ROAS benchmarks and ROI optimization',
+    disclaimer: 'All benchmark ranges and numerical examples in this guide are indicative educational illustrations only; verify actual ad costs, attribution settings, and pricing on each advertising platform\'s official documentation and consult a qualified advisor for financial planning.',
     relatedToolIds: ['calc-roas', 'calc-margin', 'calc-cr-cpa'],
     relatedArticleSlugs: ['how-to-calculate-roas', 'customer-ltv-guide'],
     faqs: [
@@ -748,7 +791,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. Common Mistakes & Practical Ways to Improve ROAS',
-        content: 'Improving ROAS requires optimizing both ad efficiency and post-click unit economics. Model your exact numbers in our ROAS & Ad Spend calculator below before scaling campaign budgets.\n\nDisclaimer: All benchmark ranges and numerical examples in this guide are indicative educational illustrations only; verify actual ad costs, attribution settings, and pricing on each advertising platform\'s official documentation and consult a qualified advisor for financial planning.',
+        content: 'Improving ROAS requires optimizing both ad efficiency and post-click unit economics. Model your exact numbers in our ROAS & Ad Spend calculator below before scaling campaign budgets.',
         bulletPoints: [
           'Avoid judging campaigns on top-line ROAS without deducting COGS, fulfillment, returns, and payment gateway fees.',
           'Increase Average Order Value (AOV) with bundles, tiered free-shipping thresholds, or relevant upsells so each paid click produces more revenue.',
@@ -765,13 +808,16 @@ export const ARTICLES_DATA: ArticleItem[] = [
     category: 'PRICING',
     readTime: '',
     snippet: 'Learn how to build retail prices from the ground up using Total Landed Cost, understand the exact relationship between markup and margin, and avoid costly pricing errors.',
-    tagColorClass: 'bg-blue-50 text-blue-800 border border-blue-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PRICING,
+    heroImageUrl: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Retail point-of-sale counter illustrating cost-plus product pricing and gross margin planning',
+    disclaimer: 'All unit costs, tariff rates, and margin tiers above are educational examples only. Always confirm current supplier quotes, freight rates, and official customs duty schedules with your providers or a licensed customs broker.',
     relatedToolIds: ['calc-landed-cost', 'calc-margin', 'calc-breakeven'],
     relatedArticleSlugs: ['margin-vs-markup-guide', 'landed-cost-and-tariffs-guide'],
     faqs: [
       {
         q: 'Why should product pricing start with Total Landed Cost instead of factory cost?',
-        a: 'Factory (FOB) quotes exclude ocean or air freight, import customs tariffs, marine insurance, and retail packaging. Pricing solely off factory cost routinely overstates gross margin by 15 to 30 percentage points once shipping and duties arrive.',
+        a: 'Factory (FOB) quotes exclude ocean or air freight, import customs tariffs, marine insurance, and retail packaging. Pricing solely off factory cost routinely overstates gross margin by 15 to 30 percentage points once shipping and duties arrive (estimates vary by shipping lane and product category).',
       },
       {
         q: 'What is the difference between cost-plus markup pricing and target-margin pricing?',
@@ -803,9 +849,9 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. Common Product Pricing Mistakes to Avoid',
-        content: 'Use both our Landed Cost & Pricing calculator and Profit Margin calculator linked below to test cost changes, tariff shifts, and target margins before publishing your retail catalog.\n\nDisclaimer: All unit costs, tariff rates, and margin tiers above are educational examples only. Always confirm current supplier quotes, freight rates, and official customs duty schedules with your providers or a licensed customs broker.',
+        content: 'Use both our Landed Cost & Pricing calculator and Profit Margin calculator linked below to test cost changes, tariff shifts, and target margins before publishing your retail catalog.',
         bulletPoints: [
-          'Forgetting post-sale variable costs such as payment processing fees (~3%), outbound shipping subsidies, and return allowances.',
+          'Forgetting post-sale variable costs such as payment processing fees (often around 2.9%–3.5%), outbound shipping subsidies, and return allowances.',
           'Applying a desired margin percentage directly as a markup multiplier (e.g., multiplying cost by 1.60 instead of dividing by 0.40 for a 60% margin).',
           'Leaving zero room for promotional discounts, wholesale tiers, or paid customer acquisition costs (CAC).',
           'Failing to revisit retail prices when freight rates, supplier materials, or import tariffs increase.',
@@ -820,7 +866,10 @@ export const ARTICLES_DATA: ArticleItem[] = [
     category: 'FINANCE',
     readTime: '',
     snippet: 'Learn how Net 15, Net 30, and Net 60 invoice terms work, how to document a written late-payment policy, how statutory interest works in general terms, and how to write a polite late-fee clause.',
-    tagColorClass: 'bg-amber-50 text-amber-800 border border-amber-200',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
+    heroImageUrl: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80&fm=webp',
+    heroImageAlt: 'Invoice calendar and accounting review desk representing Net 30 payment terms and due dates',
+    disclaimer: 'All example interest rates, payment term scenarios, and sample contract wording above are provided for general educational purposes only and do not constitute legal or accounting advice. Verify current statutory rates and enforceable contract terms with official local sources or a qualified attorney.',
     relatedToolIds: ['calc-late-interest', 'calc-freelance', 'calc-fees'],
     relatedArticleSlugs: ['late-payment-interest-and-commercial-debt', 'freelancer-pricing-formula'],
     faqs: [
@@ -848,7 +897,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '2. Written Late-Payment Policies & Statutory Interest Basics',
-        content: 'A clear written late-payment policy protects working capital and sets professional expectations before work begins. Specify the payment term, accepted payment methods, any short grace period, and the exact late-interest rate in your initial agreement and on every invoice.\n\nIn general terms, many jurisdictions also recognize statutory commercial late-payment interest for overdue B2B invoices (for example, UK and EU commercial debt frameworks reference a central bank base rate plus a statutory annual margin such as 8%, along with fixed recovery compensation tiers). In other jurisdictions, contractual late interest is capped by local commercial or usury laws. Always verify current statutory rates and legal requirements on official government websites or with qualified legal counsel.',
+        content: 'A clear written late-payment policy protects working capital and sets professional expectations before work begins. Specify the payment term, accepted payment methods, any short grace period, and the exact late-interest rate in your initial agreement and on every invoice.\n\nIn general terms, many jurisdictions also recognize statutory commercial late-payment interest for overdue B2B invoices (for example, UK law references the Bank of England base rate + 8% with £40/£70/£100 recovery tiers, while EU Directive 2011/7/EU provides a central bank reference rate + at least 8 percentage points plus a minimum €40 compensation fee). Always verify current statutory rates and legal requirements on official government websites or with qualified legal counsel.',
         formula: 'Daily Interest Rate = Annual Interest Rate (%) / 365\nAccrued Late Interest = Overdue Invoice Principal × (Annual Rate / 100) × (Days Overdue / 365)\nTotal Amount Due = Overdue Invoice Principal + Accrued Late Interest',
       },
       {
@@ -857,19 +906,21 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. Practical Tips for Getting Paid on Time',
-        content: 'Calculate exact overdue interest balances using our Invoice Late Interest calculator below.\n\nDisclaimer: All example interest rates, payment term scenarios, and sample contract wording above are provided for general educational purposes only and do not constitute legal or accounting advice. Verify current statutory rates and enforceable contract terms with official local sources or a qualified attorney.',
+        content: 'Calculate exact overdue interest balances using our Invoice Late Interest calculator below.',
         bulletPoints: [
           'Confirm the client\'s accounts payable email address, purchase order (PO) requirements, and billing cut-off dates before issuing the first invoice.',
           'State both the payment term (e.g., Net 30) and the explicit calendar due date prominently at the top of every invoice.',
           'Send a courteous reminder 3 to 5 days before the due date, on the due date, and at 7 days overdue before escalating to formal late-interest notices.',
-          'For new clients or large engagements, request an upfront deposit (e.g., 30%–50%) with Net 15 or Net 30 applied only to milestone balances.',
+          'For new clients or large engagements, request an upfront deposit (commonly 30%–50%) with Net 15 or Net 30 applied only to milestone balances.',
         ],
       },
     ],
   },
-].map((article) => ({
+];
+
+export const ARTICLES_DATA: ArticleItem[] = RAW_ARTICLES_DATA.map((article) => ({
   ...article,
   readTime: '',
+  tagColorClass:
+    ARTICLE_CATEGORY_BADGE_CLASSES[article.category.toUpperCase()] || article.tagColorClass,
 }));
-
-

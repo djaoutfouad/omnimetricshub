@@ -60,13 +60,13 @@ export const ToolCard: React.FC<Props> = ({ tool, onLaunch }) => {
 
   return (
     <div className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-lg hover:border-slate-300 transition-all flex flex-col justify-between group overflow-hidden">
-      {/* Persona Image Header */}
+      {/* Card Header Image */}
       {tool.personaImageUrl && !imgFailed && (() => {
         const activeSrc = currentImgSrc || tool.personaImageUrl;
         const isUnsplash = activeSrc.includes('images.unsplash.com');
         const unsplashBase = isUnsplash ? activeSrc.split('?')[0] : '';
         const responsiveSrcSet = isUnsplash
-          ? `${unsplashBase}?auto=format&fit=crop&w=320&q=60&fm=webp 320w, ${unsplashBase}?auto=format&fit=crop&w=480&q=60&fm=webp 480w`
+          ? `${unsplashBase}?auto=format&fit=crop&w=800&q=80&fm=webp 800w, ${unsplashBase}?auto=format&fit=crop&w=1200&q=80&fm=webp 1200w`
           : undefined;
 
         return (
@@ -74,10 +74,10 @@ export const ToolCard: React.FC<Props> = ({ tool, onLaunch }) => {
             <img
               src={activeSrc}
               srcSet={responsiveSrcSet}
-              sizes={isUnsplash ? '(max-width: 640px) 92vw, 380px' : undefined}
-              alt={tool.personaImageAlt || tool.personaRole || tool.name}
-              width={480}
-              height={270}
+              sizes={isUnsplash ? '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px' : undefined}
+              alt={tool.personaImageAlt || tool.name}
+              width={800}
+              height={450}
               onError={() => {
                 if (tool.personaImageFallbackUrl && currentImgSrc !== tool.personaImageFallbackUrl) {
                   setCurrentImgSrc(tool.personaImageFallbackUrl);
@@ -90,19 +90,7 @@ export const ToolCard: React.FC<Props> = ({ tool, onLaunch }) => {
               decoding="async"
               referrerPolicy="no-referrer"
             />
-          {/* Subtle bottom gradient overlay for readability & transition */}
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-
-          {/* Persona Role Pill Badge */}
-          {tool.personaRole && (
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold text-white bg-slate-900/85 backdrop-blur-md border border-white/20 shadow-sm max-w-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                <span className="truncate">{tool.personaRole}</span>
-              </span>
-            </div>
-          )}
-        </div>
+          </div>
         );
       })()}
 

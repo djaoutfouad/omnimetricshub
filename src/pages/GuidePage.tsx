@@ -6,7 +6,7 @@ import { SeoHead } from '../components/SeoHead';
 import { AdSlot } from '../components/AdSlot';
 import { ContentWithRails } from '../components/ContentWithRails';
 import { SITE_URL, getAbsoluteUrl, SITE_CONFIG } from '../config/site';
-import { getRouteMetadata } from '../utils/routeMetadata';
+import { getRouteMetadata, ARTICLE_ALIAS_MAP } from '../utils/routeMetadata';
 import { copyTextToClipboard } from '../utils/clipboard';
 import {
   ChevronRight,
@@ -19,14 +19,6 @@ import {
   FileText,
 } from 'lucide-react';
 
-const ALIAS_MAP: Record<string, string> = {
-  'loan-amortization-emi-guide': 'understanding-loan-amortization-emi',
-  'compound-interest-growth-guide': 'compound-interest-explained',
-  'late-payment-interest-guide': 'late-payment-interest-and-commercial-debt',
-  'salary-take-home-pay-guide': 'salary-to-hourly-and-take-home-pay',
-  'ecommerce-landed-cost-guide': 'landed-cost-and-tariffs-guide',
-};
-
 export const GuidePage: React.FC = () => {
   const { slugOrId } = useParams<{ slugOrId: string }>();
   const location = useLocation();
@@ -34,7 +26,7 @@ export const GuidePage: React.FC = () => {
   const [copiedLink, setCopiedLink] = useState(false);
 
   const cleanSlugOrId = (slugOrId || '').trim().replace(/\/+$/, '');
-  const resolvedSlugOrId = cleanSlugOrId ? ALIAS_MAP[cleanSlugOrId] || cleanSlugOrId : '';
+  const resolvedSlugOrId = cleanSlugOrId ? ARTICLE_ALIAS_MAP[cleanSlugOrId] || cleanSlugOrId : '';
 
   const article = ARTICLES_DATA.find(
     (a) =>
@@ -120,8 +112,9 @@ export const GuidePage: React.FC = () => {
       logo: SITE_CONFIG.logoUrl,
     },
     author: {
-      '@type': 'Organization',
-      name: 'OmniMetrics Editorial & Analytical Desk',
+      '@type': 'Person',
+      name: 'Fouad D.',
+      jobTitle: 'Founder & Editor',
       url: `${SITE_URL}/about/`,
     },
     about: {
@@ -222,7 +215,7 @@ export const GuidePage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-y border-slate-200/80 py-3">
             <div>
               <span className="font-medium text-slate-400">Author: </span>
-              <span className="font-bold text-slate-700">OmniMetrics Editorial & Analytical Desk</span>
+              <span className="font-bold text-slate-700">Fouad D., Founder &amp; Editor</span>
             </div>
             {article.publishedDate && (
               <div>
@@ -237,6 +230,21 @@ export const GuidePage: React.FC = () => {
               </div>
             )}
           </div>
+
+          {article.heroImageUrl && (
+            <figure className="overflow-hidden rounded-3xl border border-slate-200/90 bg-slate-900 shadow-xs">
+              <img
+                src={article.heroImageUrl}
+                alt={article.heroImageAlt || article.title}
+                width={1200}
+                height={675}
+                className="w-full h-56 sm:h-72 lg:h-80 object-cover object-center"
+                loading="eager"
+                decoding="async"
+                referrerPolicy="no-referrer"
+              />
+            </figure>
+          )}
         </header>
 
         {/* Article Content Container */}
@@ -263,9 +271,11 @@ export const GuidePage: React.FC = () => {
               </div>
 
               {section.formula && (
-                <div className="p-4 bg-slate-900 text-white rounded-2xl font-mono text-xs overflow-x-auto shadow-inner">
-                  <span className="text-emerald-400 font-bold block mb-1">Mathematical Formula:</span>
-                  <code>{section.formula}</code>
+                <div className="p-4 sm:p-5 bg-slate-900 text-white rounded-2xl font-mono text-xs sm:text-[13px] shadow-inner overflow-hidden">
+                  <span className="text-emerald-400 font-bold block mb-2">Mathematical Formula:</span>
+                  <pre className="whitespace-pre-wrap break-words leading-relaxed font-mono text-slate-100 m-0">
+                    {section.formula}
+                  </pre>
                 </div>
               )}
 
@@ -327,14 +337,17 @@ export const GuidePage: React.FC = () => {
             </section>
           )}
 
-          {/* Educational Disclaimer */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs leading-relaxed space-y-1.5">
-            <div>
-              <span className="font-bold text-slate-700">Financial Disclaimer: </span>
+          {/* Educational Disclaimer (strictly the final element of every article) */}
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-xs leading-relaxed space-y-2">
+            {article.disclaimer && (
+              <div>
+                <span className="font-bold text-slate-800">Rate &amp; Benchmark Note: </span>
+                {article.disclaimer}
+              </div>
+            )}
+            <div className={article.disclaimer ? 'pt-2 border-t border-slate-200/70' : ''}>
+              <span className="font-bold text-slate-800">Financial Disclaimer: </span>
               This guide is published for educational and analytical purposes only. OmniMetrics Hub is not a licensed financial advisor, CPA, or registered broker. Always verify your specific business figures with a qualified professional.
-            </div>
-            <div className="text-[11px] text-slate-500 pt-1.5 border-t border-slate-200/70">
-              Computational models and calculation formulas undergo regular independent editorial and mathematical review by the OmniMetrics Editorial & Analytical Desk to verify compliance with accepted accounting and international mathematical standards.
             </div>
           </div>
         </article>

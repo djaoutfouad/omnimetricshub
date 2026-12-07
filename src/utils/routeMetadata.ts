@@ -11,24 +11,46 @@ export interface RouteMeta {
   ogImage?: string;
 }
 
-const ALIAS_MAP: Record<string, string> = {
+export const ARTICLE_ALIAS_MAP: Record<string, string> = {
   'loan-amortization-emi-guide': 'understanding-loan-amortization-emi',
+  'loan-emi-amortization-guide': 'understanding-loan-amortization-emi',
   'compound-interest-growth-guide': 'compound-interest-explained',
+  'compound-interest-guide': 'compound-interest-explained',
   'late-payment-interest-guide': 'late-payment-interest-and-commercial-debt',
   'salary-take-home-pay-guide': 'salary-to-hourly-and-take-home-pay',
+  'net-salary-tax-guide': 'salary-to-hourly-and-take-home-pay',
   'ecommerce-landed-cost-guide': 'landed-cost-and-tariffs-guide',
+  'landed-cost-guide': 'landed-cost-and-tariffs-guide',
+  'payment-gateway-fees-explained': 'payment-gateway-fees-breakdown',
+  'profit-margin-vs-markup': 'margin-vs-markup-guide',
+  'stripe-vs-paypal-vs-square-fees': 'payment-gateway-fees-compared',
+  'net-30-payment-terms': 'net-30-payment-terms-explained',
+  'roas-calculator-guide': 'how-to-calculate-roas',
+  'break-even-analysis-guide': 'how-to-calculate-break-even',
+  'break-even-point-guide': 'how-to-calculate-break-even',
+  'freelance-rate-pricing-guide': 'freelancer-pricing-formula',
+  'freelance-pricing-guide': 'freelancer-pricing-formula',
+  'customer-lifetime-value-guide': 'customer-ltv-guide',
+  'conversion-rate-cpa-guide': 'conversion-rate-and-cpa-guide',
+  'good-roas-benchmarks': 'what-is-a-good-roas',
+  'product-pricing-guide': 'how-to-price-a-product',
+  'cost-plus-pricing-guide': 'how-to-price-a-product',
 };
+
+const ALIAS_MAP = ARTICLE_ALIAS_MAP;
 
 export const TOOL_ALIAS_MAP: Record<string, string> = {
   'profit-margin-markup': 'profit-margin',
   'break-even-point': 'break-even',
   'landed-cost-pricing': 'landed-cost',
   'net-salary-tax': 'salary-tax',
+  'net-salary': 'salary-tax',
   'payment-fees': 'payment-gateway-fees',
   'roas': 'roas-calculator',
   'customer-lifetime-value': 'customer-ltv',
   'clv': 'customer-ltv',
   'late-interest': 'late-payment-interest',
+  'invoice-late-interest': 'late-payment-interest',
 };
 
 // Strict, high-precision metadata maps calibrated for SEO [Title 45-58 chars, Desc 130-155 chars]
@@ -434,8 +456,9 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
               headline: article.title,
               description: articleSeo.description,
               author: {
-                '@type': 'Organization',
-                name: 'OmniMetrics Editorial & Analytical Desk',
+                '@type': 'Person',
+                name: 'Fouad D.',
+                jobTitle: 'Founder & Editor',
                 url: `${SITE_URL}/about/`,
               },
               publisher: {
@@ -654,6 +677,11 @@ export function getAllStaticRoutes(): string[] {
       routes.push(`/guides/${article.slug}`);
       routes.push(`/articles/${article.slug}`);
     }
+  }
+
+  // Add legacy blog aliases so they pre-render static HTML with canonical redirects (no 404s)
+  for (const alias of Object.keys(ARTICLE_ALIAS_MAP)) {
+    routes.push(`/blog/${alias}`);
   }
 
   return routes;

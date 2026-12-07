@@ -62,9 +62,27 @@ export const ArticleModal: React.FC<Props> = ({ article, onClose }) => {
         </div>
 
         {/* Title */}
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight mb-5 pr-8 tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight mb-2 pr-8 tracking-tight">
           {article.title}
         </h2>
+        <p className="text-[11px] text-slate-500 mb-4">
+          By <span className="font-bold text-slate-700">Fouad D., Founder &amp; Editor</span>
+        </p>
+
+        {article.heroImageUrl && (
+          <div className="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+            <img
+              src={article.heroImageUrl}
+              alt={article.heroImageAlt || article.title}
+              width={1200}
+              height={675}
+              className="w-full h-44 sm:h-56 object-cover object-center"
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+        )}
 
         {/* Structured Sections */}
         <div className="space-y-6 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
@@ -112,8 +130,8 @@ export const ArticleModal: React.FC<Props> = ({ article, onClose }) => {
 
               {/* Copyable Formula Box */}
               {sec.formula && (
-                <div className="relative p-4 bg-slate-900 text-emerald-400 font-mono text-xs sm:text-sm rounded-2xl shadow-inner my-3 border border-slate-800 flex justify-between items-center group">
-                  <span className="whitespace-pre-line pr-6 leading-relaxed font-semibold">{sec.formula}</span>
+                <div className="relative p-4 bg-slate-900 text-emerald-400 font-mono text-xs sm:text-sm rounded-2xl shadow-inner my-3 border border-slate-800 flex justify-between items-start gap-3 group">
+                  <pre className="whitespace-pre-wrap break-words min-w-0 flex-1 leading-relaxed font-semibold font-mono m-0">{sec.formula}</pre>
                   <button
                     type="button"
                     onClick={() => copyFormulaText(sec.formula!)}
@@ -142,6 +160,18 @@ export const ArticleModal: React.FC<Props> = ({ article, onClose }) => {
               )}
             </div>
           ))}
+
+          {/* Closing Disclaimer (strictly last element of the article) */}
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-[11px] leading-relaxed space-y-1.5">
+            {article.disclaimer && (
+              <p>
+                <strong className="text-slate-800">Rate &amp; Benchmark Note:</strong> {article.disclaimer}
+              </p>
+            )}
+            <p>
+              <strong className="text-slate-800">Financial Disclaimer:</strong> This guide is for educational and analytical purposes only and does not constitute certified financial, legal, or tax advice.
+            </p>
+          </div>
         </div>
 
         {/* Modal Footer */}

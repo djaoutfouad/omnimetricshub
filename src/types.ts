@@ -78,6 +78,9 @@ export interface ArticleItem {
   readTime: string;
   snippet: string;
   tagColorClass: string;
+  heroImageUrl?: string;
+  heroImageAlt?: string;
+  disclaimer?: string;
   sections: ArticleSection[];
   relatedToolIds?: string[];
   relatedArticleSlugs?: string[];

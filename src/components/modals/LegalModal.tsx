@@ -106,7 +106,7 @@ export const LegalModal: React.FC<Props> = ({ initialTab, onClose }) => {
 
             <h4 className="font-bold text-slate-900 text-xs mt-3">3. External Content Delivery Networks (CDNs)</h4>
             <p>
-              While several calculator illustrations are served locally from <code>/assets/images/calculators/</code>, OmniMetrics Hub requests external assets solely from Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) for web typography and Unsplash CDN (<code>images.unsplash.com</code>) for remaining editorial imagery. Standard technical HTTP headers (IP address and browser user-agent) are processed strictly to fulfill file delivery.
+              OmniMetrics Hub requests external assets from Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) for web typography and Unsplash CDN (<code>images.unsplash.com</code>) for editorial and calculator card photography. Standard technical HTTP headers (IP address and browser user-agent) are processed strictly to fulfill file delivery.
             </p>
 
             <h3 className="font-bold text-slate-900 text-xs mt-3">4. Advertising Policy</h3>

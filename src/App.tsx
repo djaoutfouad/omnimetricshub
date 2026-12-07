@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Suspense } from 'react';
-import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { CurrencySymbol, CategoryType, ToolItem, ArticleItem } from './types';
 import { getInitialCurrencyFromUrl } from './utils/shareableState';
 import { TOOLS_DATA } from './data/tools';
@@ -183,6 +183,9 @@ export default function App() {
             <Route path="/privacy" element={<LegalPage />} />
             <Route path="/terms" element={<LegalPage />} />
             <Route path="/disclaimer" element={<LegalPage />} />
+            <Route path="/privacy-policy" element={<Navigate to="/privacy/" replace />} />
+            <Route path="/terms-of-service" element={<Navigate to="/terms/" replace />} />
+            <Route path="/financial-disclaimer" element={<Navigate to="/disclaimer/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </ErrorBoundary>

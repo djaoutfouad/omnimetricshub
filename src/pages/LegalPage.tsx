@@ -259,7 +259,7 @@ export const LegalPage: React.FC = () => {
                     <strong>Google Fonts (Google LLC):</strong> Serves typographic web fonts (such as Plus Jakarta Sans) via <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>. Requests to Google Fonts transmit standard technical headers (IP address and browser user-agent) required to deliver the font files.
                   </li>
                   <li>
-                    <strong>Unsplash CDN (Unsplash Inc.) &amp; Local Visual Assets:</strong> Selected calculator persona illustrations are hosted locally as first-party WebP assets (<code>/assets/images/calculators/</code>), while remaining editorial and hero imagery is delivered from <code>images.unsplash.com</code> using standard HTTP image requests.
+                    <strong>Unsplash CDN (Unsplash Inc.):</strong> Delivers editorial and calculator card photography from <code>images.unsplash.com</code> using standard HTTP image requests.
                   </li>
                   <li>
                     <strong>Hosting &amp; Edge CDN (Cloudflare Pages):</strong> Automatically processes standard technical HTTP server logs (client IP addresses, request timestamps, and user agents) strictly for technical network routing, edge caching, and DDoS mitigation. These technical logs are not tied to personal identities.

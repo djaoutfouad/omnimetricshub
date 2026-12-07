@@ -3,11 +3,18 @@
  * Single source of truth for base canonical domain and absolute URLs.
  * To change domain in the future, update VITE_SITE_URL in .env or modify the default fallback here.
  */
-const rawEnvSiteUrl =
+const envCandidate =
   (typeof import.meta !== 'undefined' &&
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SITE_URL) ||
   (typeof process !== 'undefined' && process.env?.VITE_SITE_URL) ||
-  'https://omnimetricshub.com';
+  '';
+
+const rawEnvSiteUrl =
+  envCandidate &&
+  !envCandidate.includes('workers.dev') &&
+  !envCandidate.includes('pages.dev')
+    ? envCandidate
+    : 'https://omnimetricshub.com';
 
 export const SITE_URL: string = rawEnvSiteUrl.trim().replace(/\/+$/, '');
 
@@ -16,7 +23,7 @@ export const SITE_CONFIG = {
   siteUrl: SITE_URL,
   logoUrl: `${SITE_URL}/assets/images/logo.png`,
   contactEmail: 'omnimetricshub@gmail.com',
-  defaultOgImage: `${SITE_URL}/assets/images/logo.png`,
+  defaultOgImage: `${SITE_URL}/assets/images/og-image.png`,
   emailjs: {
     serviceId: 'service_qfoy2xa',
     templateId: 'template_rza5fvr',

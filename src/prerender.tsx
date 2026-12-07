@@ -5,7 +5,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
-import { getAllStaticRoutes, getRouteMetadata, TOOL_ALIAS_MAP } from './utils/routeMetadata';
+import { getAllStaticRoutes, getRouteMetadata, TOOL_ALIAS_MAP, ARTICLE_ALIAS_MAP } from './utils/routeMetadata';
 import { getAbsoluteUrl, SITE_URL, SITE_CONFIG } from './config/site';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
@@ -140,6 +140,10 @@ async function prerender() {
       const slug = r.split('/')[2];
       if (TOOL_ALIAS_MAP[slug]) return false;
     }
+    if (r.startsWith('/blog/')) {
+      const slug = r.split('/')[2];
+      if (ARTICLE_ALIAS_MAP[slug]) return false;
+    }
     return true;
   });
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -158,7 +162,10 @@ ${indexableRoutes
   .join('\n')}
 </urlset>
 `;
-  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml.trim() + '\n', 'utf-8');
+  const sitemapContent = sitemapXml.trim() + '\n';
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapContent, 'utf-8');
+  const publicSitemapPath = path.resolve(process.cwd(), 'public', 'sitemap.xml');
+  fs.writeFileSync(publicSitemapPath, sitemapContent, 'utf-8');
 
   // 7. Generate dynamic robots.txt in dist/ referencing active SITE_URL
   const robotsTxt = `User-agent: *
@@ -169,7 +176,7 @@ Sitemap: ${getAbsoluteUrl('/sitemap.xml')}
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
 
   console.log(`✅ Successfully pre-rendered ${renderedCount} pages into dist/`);
-  console.log(`✅ Synchronized sitemap.xml and robots.txt with ${SITE_URL}`);
+  console.log(`✅ Synchronized dist/sitemap.xml & public/sitemap.xml (${indexableRoutes.length} live canonical URLs) with ${SITE_URL}`);
 }
 
 function escapeHtml(str: string): string {
