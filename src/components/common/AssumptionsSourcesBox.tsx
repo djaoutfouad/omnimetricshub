@@ -31,7 +31,7 @@ const MODEL_SPECS: Record<CalculatorModelId, ModelSpec> = {
     methodologyLabel: 'Merchant Acquiring & Gross-Up Algebraic Standard',
     assumptions: [
       'Models card-not-present transaction deductions as (Invoice × Percentage Rate) + Fixed Fee, and reverse gross-up as (Target Net + Fixed Fee) / (1 − Rate).',
-      'Default presets reflect editable US domestic baseline merchant rates (e.g., Stripe 2.9% + $0.30, PayPal 3.49% + $0.49).',
+      'Default presets reflect editable US domestic baseline merchant rates (e.g., Stripe 2.9% + $0.30 USD, PayPal 3.49% + $0.49 USD).',
       'Cross-border cards (+1.0%–1.5%), currency conversion (+1.0%–2.0%), and EEA/UK interchange schedules vary by merchant agreement.',
     ],
     references: [
