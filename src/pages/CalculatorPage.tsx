@@ -154,7 +154,11 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
 
   const relatedArticles = ARTICLES_DATA.filter((a) =>
     a.relatedToolIds?.includes(tool.id)
-  );
+  ).sort((a, b) => {
+    const aPrimary = a.relatedToolIds[0] === tool.id ? 0 : 1;
+    const bPrimary = b.relatedToolIds[0] === tool.id ? 0 : 1;
+    return aPrimary - bPrimary;
+  });
 
   // Schema.org Structured Data
   const schemaData = {
@@ -447,6 +451,29 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
                 </div>
               ))}
             </div>
+          </section>
+        )}
+
+        {/* Section 7: Companion Guides in This Topic */}
+        {relatedArticles.length > 0 && (
+          <section className="space-y-3 pt-4 border-t border-slate-100">
+            <h3 className="text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-indigo-600" />
+              <span>Related Guides for {tool.name}</span>
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-sm">
+              {relatedArticles.map((relArticle) => (
+                <li key={relArticle.id}>
+                  <Link
+                    to={`/blog/${relArticle.slug || relArticle.id}/`}
+                    className="inline-flex items-center gap-1.5 font-bold text-indigo-700 hover:text-indigo-900 hover:underline transition"
+                  >
+                    <span>{relArticle.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
       </article>

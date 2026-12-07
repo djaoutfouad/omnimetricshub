@@ -202,7 +202,7 @@ export const LegalPage: React.FC = () => {
                   <span>3. Local Storage, Caching & Cookie Preferences</span>
                 </h2>
                 <p>
-                  OmniMetrics Hub does not deploy tracking pixels, third-party user fingerprinting, or invasive advertising cookies. Browser cache and <code>localStorage</code> are used exclusively on your local client device for core usability preferences:
+                  OmniMetrics Hub does not deploy tracking pixels or third-party user fingerprinting. Advertising cookies are used only as described in Section 4 and subject to the visitor&apos;s consent choices. Browser cache and <code>localStorage</code> are used on your local client device for core usability preferences:
                 </p>
                 <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2 text-xs">
                   <div className="font-bold text-slate-800">Local Storage Keys Used (Client-Side Only):</div>
@@ -222,10 +222,28 @@ export const LegalPage: React.FC = () => {
 
               <section className="space-y-3 pt-4 border-t border-slate-100">
                 <h2 className="text-base font-extrabold text-slate-900">
-                  4. Advertising Policy & Monetization Readiness
+                  4. Advertising Policy
                 </h2>
                 <p>
-                  Third-party advertising (such as Google AdSense) is <strong>not currently active</strong> on OmniMetrics Hub. In the future, to support the free availability and maintenance of our mathematical tools, we may implement non-intrusive, policy-compliant advertising. When activated, any advertising service and its associated cookie/consent requirements (including Google-certified Consent Management Platforms for GDPR/TCF v2.2 and CCPA compliance) will be fully disclosed in this Privacy Policy.
+                  Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and other sites on the Internet. Users may opt out of personalised advertising by visiting{' '}
+                  <a
+                    href="https://adssettings.google.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-600 font-semibold underline"
+                  >
+                    Google Ads Settings (https://adssettings.google.com)
+                  </a>{' '}
+                  or{' '}
+                  <a
+                    href="https://www.aboutads.info"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-600 font-semibold underline"
+                  >
+                    www.aboutads.info
+                  </a>
+                  . When third-party advertising such as Google AdSense is active on this site, it will operate only under this disclosure and the cookie consent controls described in this policy.
                 </p>
               </section>
 
@@ -358,7 +376,14 @@ export const LegalPage: React.FC = () => {
               </section>
 
               <section className="space-y-3 pt-4 border-t border-slate-100">
-                <h2 className="text-base font-extrabold text-slate-900">8. Inquiries & Contact</h2>
+                <h2 className="text-base font-extrabold text-slate-900">8. Governing Law</h2>
+                <p>
+                  These Terms are governed by and construed in accordance with the laws of Algeria. Any dispute arising from the use of this website shall be subject to the jurisdiction of the competent courts of Algeria.
+                </p>
+              </section>
+
+              <section className="space-y-3 pt-4 border-t border-slate-100">
+                <h2 className="text-base font-extrabold text-slate-900">9. Inquiries & Contact</h2>
                 <p>
                   For questions regarding these Terms of Service, please reach out to us at:{' '}
                   <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-emerald-600 font-semibold underline">

@@ -116,7 +116,7 @@ export const BlogIndexPage: React.FC = () => {
               Knowledge Base
             </span>
             <span className="text-xs text-slate-400 font-medium">
-              12 In-Depth Mathematical Guides
+              {ARTICLES_DATA.length} In-Depth Mathematical Guides
             </span>
           </div>
 

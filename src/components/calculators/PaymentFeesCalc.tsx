@@ -450,7 +450,7 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
 
         {/* Baseline Rate Assumption Notice */}
         <p className="text-[11px] text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-          <span className="font-bold text-slate-800">US Domestic Standard Benchmarks (Editable):</span> Default presets reflect standard US domestic baseline rates (e.g., Stripe 2.9% + $0.30, PayPal standard 3.49% + $0.49 merchant fees). International cards, currency conversion (FX), and EEA/UK domestic rates differ. Users can manually adjust percentage and fixed fee rates for international or customized regional transactions.
+          <span className="font-bold text-slate-800">US Domestic Standard Benchmarks (Editable):</span> Default presets reflect standard US domestic baseline rates (e.g., Stripe 2.9% + {currency}0.30, PayPal standard 3.49% + {currency}0.49 merchant fees). International cards, currency conversion (FX), and EEA/UK domestic rates differ. Users can manually adjust percentage and fixed fee rates for international or customized regional transactions.
         </p>
       </div>
 

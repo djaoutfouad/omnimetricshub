@@ -649,8 +649,227 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
     ],
   },
+  {
+    id: 'article-13',
+    slug: 'payment-gateway-fees-compared',
+    title: 'Stripe vs PayPal vs Square: Payment Gateway Fees Compared (2026)',
+    category: 'PAYMENTS',
+    readTime: '',
+    snippet: 'Compare standard published US online transaction fees for Stripe, PayPal, and Square side by side. See exact fee examples on $100 and $1,000 sales and learn how fixed fees affect small orders.',
+    tagColorClass: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    relatedToolIds: ['calc-fees', 'calc-margin', 'calc-freelance'],
+    relatedArticleSlugs: ['payment-gateway-fees-breakdown', 'freelancer-pricing-formula'],
+    faqs: [
+      {
+        q: 'Which processor has the lowest standard published online card fee?',
+        a: 'Based on standard published US domestic online checkout schedules, Stripe (2.9% + $0.30) and Square Online standard checkout (2.9% + $0.30) share a lower baseline rate than PayPal Standard Online Checkout (3.49% + $0.49). However, custom volume pricing, card-present rates, invoicing tiers, and regional schedules differ—always check each provider\'s official pricing page for current rates.',
+      },
+      {
+        q: 'Why do small transactions have a much higher effective processing rate?',
+        a: 'Every card transaction includes a fixed per-order surcharge (such as $0.30 or $0.49) regardless of order size. On a $10 order, a $0.30 fixed fee alone adds 3.0% on top of the percentage rate, pushing the effective rate far above the headline percentage.',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Standard Published Online Rates Compared',
+        content: 'Online payment gateways typically combine a percentage fee with a fixed per-transaction charge. The table below compares standard published US domestic online checkout rates as illustrative examples (worked in USD). International cards, currency conversion, invoicing links, and enterprise contracts carry different schedules—always check Stripe, PayPal, and Square\'s official websites for current pricing in your region.',
+        table: {
+          headers: ['Processor (Standard Published US Online Rate)', 'Published Fee Formula (Example)', 'Fee on $100.00 Sale', 'Fee on $1,000.00 Sale'],
+          rows: [
+            ['Stripe Standard Online', '2.90% + $0.30', '$3.20 (Net: $96.80 • 3.20% eff.)', '$29.30 (Net: $970.70 • 2.93% eff.)'],
+            ['Square Online Standard Checkout', '2.90% + $0.30', '$3.20 (Net: $96.80 • 3.20% eff.)', '$29.30 (Net: $970.70 • 2.93% eff.)'],
+            ['Square Online Invoices (Example Tier)', '3.30% + $0.30', '$3.60 (Net: $96.40 • 3.60% eff.)', '$33.30 (Net: $966.70 • 3.33% eff.)'],
+            ['PayPal Standard Online Checkout', '3.49% + $0.49', '$3.98 (Net: $96.02 • 3.98% eff.)', '$35.39 (Net: $964.61 • 3.54% eff.)'],
+          ],
+        },
+      },
+      {
+        heading: '2. Fee & Effective Rate Formulas',
+        content: 'Use these standard equations to calculate the exact processor deduction and effective fee percentage on any transaction:',
+        formula: 'Total Processing Fee = (Transaction Amount × Percentage Rate / 100) + Fixed Fee\nNet Settled Payout = Transaction Amount - Total Processing Fee\nEffective Processing Rate (%) = (Total Processing Fee / Transaction Amount) × 100',
+      },
+      {
+        heading: '3. How Fixed Fees Impact Small Transactions (Worked Example)',
+        content: 'Headline percentage rates can hide the true cost of low-ticket sales because the fixed fee does not shrink on small orders. Consider a $10.00 digital download (worked example in USD using standard published rates):\n\n• Stripe / Square Online (2.9% + $0.30): ($10.00 × 0.029) + $0.30 = $0.29 + $0.30 = $0.59 fee → 5.90% effective rate ($9.41 net).\n• PayPal Standard Checkout (3.49% + $0.49): ($10.00 × 0.0349) + $0.49 = $0.35 + $0.49 = $0.84 fee → 8.39% effective rate ($9.16 net).\n\nCompare that to a $1,000.00 invoice on Stripe ($29.30 fee = 2.93% effective rate): as ticket size rises, the fixed fee becomes negligible and the effective rate converges toward the percentage rate.',
+      },
+      {
+        heading: '4. Choosing the Right Gateway for Your Business',
+        content: 'Beyond headline rates, evaluate checkout conversion, payout speed, dispute handling, and whether you sell in person as well as online. Use our Payment Gateway Fees calculator below to compare any two custom rates or calculate reverse gross-up invoices.\n\nDisclaimer: All processor rates and fee examples shown above are standard published US domestic examples for educational illustration only and may change without notice; always confirm current fee schedules on each provider\'s official website before making commercial decisions.',
+        bulletPoints: [
+          'Bundle low-priced products or encourage multi-item carts to dilute the fixed per-transaction fee.',
+          'Check international card surcharges (often +1.0% to +1.5%) and currency conversion spreads separately from domestic rates.',
+          'For high-value B2B invoices, offer ACH bank transfer or wire options alongside cards to reduce processing costs.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'article-14',
+    slug: 'what-is-a-good-roas',
+    title: 'What Is a Good ROAS? Benchmarks and How to Improve Yours',
+    category: 'MARKETING',
+    readTime: '',
+    snippet: 'Understand what makes a ROAS profitable, how ROAS differs from true campaign ROI, how to calculate your Break-Even ROAS from gross margin, and indicative benchmarks by business model.',
+    tagColorClass: 'bg-rose-50 text-rose-800 border border-rose-200',
+    relatedToolIds: ['calc-roas', 'calc-margin', 'calc-cr-cpa'],
+    relatedArticleSlugs: ['how-to-calculate-roas', 'customer-ltv-guide'],
+    faqs: [
+      {
+        q: 'Is a 4:1 (4.0x) ROAS good for every business?',
+        a: 'No. Whether 4.0x ROAS is profitable depends entirely on your gross profit margin. A business with a 60% gross margin breaks even at 1.67x ROAS and earns strong profit at 4.0x, whereas a low-margin reseller with a 20% gross margin needs 5.0x ROAS just to break even.',
+      },
+      {
+        q: 'Why can a campaign show positive ROAS but negative ROI?',
+        a: 'ROAS only divides attributed revenue by ad spend and ignores product costs (COGS), shipping, and payment fees. ROI accounts for both ad spend and COGS, so any campaign operating below its Break-Even ROAS will generate a negative ROI even when ROAS exceeds 1.0x.',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. ROAS vs. ROI: Why the Distinction Matters',
+        content: 'Return on Ad Spend (ROAS) measures gross revenue generated for each unit of currency spent on advertising. Return on Investment (ROI) measures net profit generated relative to total campaign investment, including both ad spend and Cost of Goods Sold (COGS).\n\nBecause ROAS excludes product and fulfillment costs, a "good" ROAS cannot be judged in isolation—it must always be compared against your exact Break-Even ROAS.',
+      },
+      {
+        heading: '2. Break-Even ROAS Formula & Worked Example',
+        content: 'Your Break-Even ROAS is the inverse of your gross profit margin before ad spend:\n\nWorked example (in USD): Suppose an online store sells a product for $80.00, with $48.00 in unit COGS, shipping, and payment fees. Gross profit is $32.00 per order, giving a 40% gross margin ($32.00 / $80.00).\n• Break-Even ROAS = 1 / 0.40 = 2.50x (250%).\n• If the store spends $2,000.00 on ads and generates $7,000.00 in revenue, ROAS is $7,000 / $2,000 = 3.50x.\n• Subtracting 60% COGS ($4,200.00) and ad spend ($2,000.00) leaves $800.00 in net campaign profit.\n• Campaign ROI = ($800.00 / ($2,000.00 + $4,200.00)) × 100 = 12.90%.',
+        formula: 'ROAS = Attributed Ad Revenue / Total Ad Spend\nBreak-Even ROAS = 1 / (Gross Profit Margin % / 100)\nCampaign ROI (%) = [Net Campaign Profit / (Ad Spend + COGS)] × 100',
+      },
+      {
+        heading: '3. Indicative ROAS Benchmarks by Business Type',
+        content: 'The ranges below are indicative examples only—not guarantees or industry standards. Actual targets depend on your exact gross margin, repeat purchase rate (LTV), and ad platform dynamics. Always check official platform reporting definitions and your own unit economics.',
+        table: {
+          headers: ['Business Model (Indicative Example)', 'Typical Gross Margin Example', 'Approx. Break-Even ROAS', 'Indicative Target ROAS Range'],
+          rows: [
+            ['Digital Products / SaaS', '75% – 85%', '1.18x – 1.33x', '2.0x – 3.5x (Indicative)'],
+            ['Direct-to-Consumer E-Commerce', '50% – 65%', '1.54x – 2.00x', '3.0x – 4.5x (Indicative)'],
+            ['B2B Services / Lead Generation', '60% – 75%', '1.33x – 1.67x', '3.0x – 5.0x (Indicative)'],
+            ['Consumer Electronics / Reselling', '25% – 35%', '2.86x – 4.00x', '5.0x – 7.0x (Indicative)'],
+          ],
+        },
+      },
+      {
+        heading: '4. Common Mistakes & Practical Ways to Improve ROAS',
+        content: 'Improving ROAS requires optimizing both ad efficiency and post-click unit economics. Model your exact numbers in our ROAS & Ad Spend calculator below before scaling campaign budgets.\n\nDisclaimer: All benchmark ranges and numerical examples in this guide are indicative educational illustrations only; verify actual ad costs, attribution settings, and pricing on each advertising platform\'s official documentation and consult a qualified advisor for financial planning.',
+        bulletPoints: [
+          'Avoid judging campaigns on top-line ROAS without deducting COGS, fulfillment, returns, and payment gateway fees.',
+          'Increase Average Order Value (AOV) with bundles, tiered free-shipping thresholds, or relevant upsells so each paid click produces more revenue.',
+          'Improve landing page speed and checkout conversion rate—lifting conversion rate lowers CPA and raises ROAS without changing ad bids.',
+          'Separate branded search from cold prospecting campaigns so branded demand does not mask unprofitable acquisition spend.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'article-15',
+    slug: 'how-to-price-a-product',
+    title: 'How to Price a Product: The Complete Cost-Plus Pricing Guide',
+    category: 'PRICING',
+    readTime: '',
+    snippet: 'Learn how to build retail prices from the ground up using Total Landed Cost, understand the exact relationship between markup and margin, and avoid costly pricing errors.',
+    tagColorClass: 'bg-blue-50 text-blue-800 border border-blue-200',
+    relatedToolIds: ['calc-landed-cost', 'calc-margin', 'calc-breakeven'],
+    relatedArticleSlugs: ['margin-vs-markup-guide', 'landed-cost-and-tariffs-guide'],
+    faqs: [
+      {
+        q: 'Why should product pricing start with Total Landed Cost instead of factory cost?',
+        a: 'Factory (FOB) quotes exclude ocean or air freight, import customs tariffs, marine insurance, and retail packaging. Pricing solely off factory cost routinely overstates gross margin by 15 to 30 percentage points once shipping and duties arrive.',
+      },
+      {
+        q: 'What is the difference between cost-plus markup pricing and target-margin pricing?',
+        a: 'Markup pricing multiplies your landed cost by (1 + Markup %), while target-margin pricing divides your landed cost by (1 - Target Margin %). Both produce a valid selling price, but confusing the two percentages causes severe underpricing—for example, a 50% markup yields only a 33.3% gross margin.',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Step One: Calculate Your Total Landed Cost',
+        content: 'Before choosing a retail selling price, every direct unit expense required to get the product ready for sale must be added together into your Total Landed Cost:\n• Unit Manufacturing (FOB) Cost\n• Per-Unit International Freight & Drayage\n• Customs Duties & Import Tariffs (verify official HTS/HS codes with your customs authority or licensed broker)\n• Cargo Insurance\n• Packaging, Labeling, and Warehouse Receiving Fees',
+      },
+      {
+        heading: '2. Cost-Plus Pricing Formulas (Markup vs. Margin)',
+        content: 'Once Total Landed Cost is known, you can set your retail price either by adding a markup percentage on top of cost or by solving for a target gross profit margin percentage:',
+        formula: 'Total Landed Cost = Manufacturing + Freight + Import Duty + Insurance + Packaging\nSelling Price (Markup Method) = Total Landed Cost × (1 + Markup % / 100)\nSelling Price (Target Margin Method) = Total Landed Cost / (1 - Target Margin % / 100)',
+      },
+      {
+        heading: '3. Worked Example: From Factory Cost to Retail Price',
+        content: 'Worked example in USD (illustrative rates—check official carrier, tariff, and supplier quotes for your actual shipment):\n\nSuppose a merchant imports a consumer product with these per-unit costs:\n• Manufacturing FOB: $10.00\n• Ocean Freight Allocation: $2.50\n• Import Tariff (10% example duty on FOB): $1.00\n• Cargo Insurance: $0.30\n• Retail Packaging & Inserts: $1.20\n→ Total Landed Cost = $10.00 + $2.50 + $1.00 + $0.30 + $1.20 = $15.00 per unit.\n\nIf the merchant targets a 60% gross margin (equivalent to a 150% markup):\n• Retail Selling Price = $15.00 / (1 - 0.60) = $15.00 / 0.40 = $37.50.\n• Gross Profit per Unit = $37.50 - $15.00 = $22.50 (60.0% margin, 150.0% markup).',
+        table: {
+          headers: ['Target Gross Margin (Example)', 'Equivalent Markup', 'Selling Price on $15.00 Landed Cost', 'Gross Profit per Unit'],
+          rows: [
+            ['40.0% Margin', '66.7% Markup', '$25.00', '$10.00'],
+            ['50.0% Margin (Keystone)', '100.0% Markup', '$30.00', '$15.00'],
+            ['60.0% Margin', '150.0% Markup', '$37.50', '$22.50'],
+            ['70.0% Margin', '233.3% Markup', '$50.00', '$35.00'],
+          ],
+        },
+      },
+      {
+        heading: '4. Common Product Pricing Mistakes to Avoid',
+        content: 'Use both our Landed Cost & Pricing calculator and Profit Margin calculator linked below to test cost changes, tariff shifts, and target margins before publishing your retail catalog.\n\nDisclaimer: All unit costs, tariff rates, and margin tiers above are educational examples only. Always confirm current supplier quotes, freight rates, and official customs duty schedules with your providers or a licensed customs broker.',
+        bulletPoints: [
+          'Forgetting post-sale variable costs such as payment processing fees (~3%), outbound shipping subsidies, and return allowances.',
+          'Applying a desired margin percentage directly as a markup multiplier (e.g., multiplying cost by 1.60 instead of dividing by 0.40 for a 60% margin).',
+          'Leaving zero room for promotional discounts, wholesale tiers, or paid customer acquisition costs (CAC).',
+          'Failing to revisit retail prices when freight rates, supplier materials, or import tariffs increase.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'article-16',
+    slug: 'net-30-payment-terms-explained',
+    title: 'Net 30 Payment Terms Explained: Invoice Due Dates and Late Fees',
+    category: 'FINANCE',
+    readTime: '',
+    snippet: 'Learn how Net 15, Net 30, and Net 60 invoice terms work, how to document a written late-payment policy, how statutory interest works in general terms, and how to write a polite late-fee clause.',
+    tagColorClass: 'bg-amber-50 text-amber-800 border border-amber-200',
+    relatedToolIds: ['calc-late-interest', 'calc-freelance', 'calc-fees'],
+    relatedArticleSlugs: ['late-payment-interest-and-commercial-debt', 'freelancer-pricing-formula'],
+    faqs: [
+      {
+        q: 'Does Net 30 mean 30 business days or 30 calendar days?',
+        a: 'In standard commercial invoicing, Net 30 means payment is due within 30 calendar days of the invoice date (including weekends and holidays), unless the contract explicitly specifies business days.',
+      },
+      {
+        q: 'Can I charge late fees if I never mentioned them before sending the invoice?',
+        a: 'In many jurisdictions, contractual late fees require prior written agreement (such as in a signed contract, proposal, or terms of service). Some regions also grant statutory B2B late-interest rights by law—check your local commercial regulations or consult a legal professional.',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Comparing Net 15, Net 30, and Net 60 Payment Terms',
+        content: 'A "Net" payment term tells the client how many calendar days they have to settle an invoice in full from the invoice issue date. Always print the exact calendar due date on the invoice so there is no ambiguity.',
+        table: {
+          headers: ['Payment Term', 'Days to Pay', 'Example Due Date (Issued May 1)', 'Typical Commercial Use (Example)'],
+          rows: [
+            ['Net 15', '15 calendar days', 'May 16', 'Freelancers, retainers, and smaller B2B projects'],
+            ['Net 30', '30 calendar days', 'May 31', 'Standard B2B consulting, agencies, and wholesale orders'],
+            ['Net 60', '60 calendar days', 'June 30', 'Large enterprise procurement and supply-chain accounts'],
+          ],
+        },
+      },
+      {
+        heading: '2. Written Late-Payment Policies & Statutory Interest Basics',
+        content: 'A clear written late-payment policy protects working capital and sets professional expectations before work begins. Specify the payment term, accepted payment methods, any short grace period, and the exact late-interest rate in your initial agreement and on every invoice.\n\nIn general terms, many jurisdictions also recognize statutory commercial late-payment interest for overdue B2B invoices (for example, UK and EU commercial debt frameworks reference a central bank base rate plus a statutory annual margin such as 8%, along with fixed recovery compensation tiers). In other jurisdictions, contractual late interest is capped by local commercial or usury laws. Always verify current statutory rates and legal requirements on official government websites or with qualified legal counsel.',
+        formula: 'Daily Interest Rate = Annual Interest Rate (%) / 365\nAccrued Late Interest = Overdue Invoice Principal × (Annual Rate / 100) × (Days Overdue / 365)\nTotal Amount Due = Overdue Invoice Principal + Accrued Late Interest',
+      },
+      {
+        heading: '3. Worked Example & Polite Late-Fee Clause Sample',
+        content: 'Worked example in USD (illustrative contractual rate example only):\nSuppose a $4,000.00 Net 30 invoice goes unpaid for 45 calendar days past its due date under an agreed 12.0% annual late-interest rate (1.0% per month):\n• Daily Interest = $4,000.00 × (0.12 / 365) = $1.3151 per day\n• Accrued Interest (45 days) = $4,000.00 × (0.12 / 365) × 45 = $59.18\n• Total Balance Due = $4,000.00 + $59.18 = $4,059.18\n\nPolite Sample Late-Fee Clause (Illustrative Template — Not Legal Advice):\n"Payment is due within 30 calendar days of the invoice date (Net 30). Invoices remaining unpaid after the due date may accrue simple late interest at [X]% per annum (or the maximum rate permitted by applicable law, whichever is lower) from the due date until paid in full. Please reach out prior to the due date if you need to coordinate payment timing."',
+      },
+      {
+        heading: '4. Practical Tips for Getting Paid on Time',
+        content: 'Calculate exact overdue interest balances using our Invoice Late Interest calculator below.\n\nDisclaimer: All example interest rates, payment term scenarios, and sample contract wording above are provided for general educational purposes only and do not constitute legal or accounting advice. Verify current statutory rates and enforceable contract terms with official local sources or a qualified attorney.',
+        bulletPoints: [
+          'Confirm the client\'s accounts payable email address, purchase order (PO) requirements, and billing cut-off dates before issuing the first invoice.',
+          'State both the payment term (e.g., Net 30) and the explicit calendar due date prominently at the top of every invoice.',
+          'Send a courteous reminder 3 to 5 days before the due date, on the due date, and at 7 days overdue before escalating to formal late-interest notices.',
+          'For new clients or large engagements, request an upfront deposit (e.g., 30%–50%) with Net 15 or Net 30 applied only to milestone balances.',
+        ],
+      },
+    ],
+  },
 ].map((article) => ({
   ...article,
   readTime: '',
 }));
+
 

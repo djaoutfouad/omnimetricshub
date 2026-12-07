@@ -123,8 +123,26 @@ export const AboutPage: React.FC = () => {
           <section className="space-y-3">
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
               <Compass className="w-5 h-5 text-emerald-700" />
-              <span>Why We Built OmniMetrics Hub</span>
+              <span>Who Runs This Site</span>
             </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              OmniMetrics Hub was founded and is edited by Fouad D., an independent web publisher who builds free online calculators for business owners, freelancers, and marketers.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Contact:{' '}
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="text-emerald-700 font-semibold underline hover:text-emerald-800 transition"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-slate-100">
+            <h3 className="text-lg font-extrabold text-slate-900 tracking-tight">
+              Why OmniMetrics Hub Exists
+            </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Running a modern business requires constant numerical decisions: quoting hourly rates that cover self-employment tax, calculating invoice gross-up amounts to avoid merchant fee erosion, understanding true landed costs when importing overseas inventory, and measuring break-even ROAS on paid ad channels.
             </p>

@@ -101,7 +101,7 @@ export const LegalModal: React.FC<Props> = ({ initialTab, onClose }) => {
 
             <h4 className="font-bold text-slate-900 text-xs mt-3">2. Local Storage & Client Cache</h4>
             <p>
-              We use <code>localStorage</code> exclusively on your device for essential interface preferences: remembering your consent status via <code>omni_privacy_consent</code> and preferred currency via <code>omni_preferred_currency</code>. No advertising cookies, tracking pixels, or financial inputs are stored.
+              We use <code>localStorage</code> on your device for essential interface preferences: remembering your consent status via <code>omni_privacy_consent</code> and preferred currency via <code>omni_preferred_currency</code>. Advertising cookies are used only as described in Section 4 and subject to the visitor&apos;s consent choices.
             </p>
 
             <h4 className="font-bold text-slate-900 text-xs mt-3">3. External Content Delivery Networks (CDNs)</h4>
@@ -109,9 +109,27 @@ export const LegalModal: React.FC<Props> = ({ initialTab, onClose }) => {
               While several calculator illustrations are served locally from <code>/assets/images/calculators/</code>, OmniMetrics Hub requests external assets solely from Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) for web typography and Unsplash CDN (<code>images.unsplash.com</code>) for remaining editorial imagery. Standard technical HTTP headers (IP address and browser user-agent) are processed strictly to fulfill file delivery.
             </p>
 
-            <h3 className="font-bold text-slate-900 text-xs mt-3">4. Advertising Notice</h3>
+            <h3 className="font-bold text-slate-900 text-xs mt-3">4. Advertising Policy</h3>
             <p>
-              Third-party advertising is not currently active. Any future advertising integration will comply strictly with Google AdSense policies and include certified consent management controls.
+              Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and other sites on the Internet. Users may opt out of personalised advertising by visiting{' '}
+              <a
+                href="https://adssettings.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 font-semibold underline"
+              >
+                Google Ads Settings (https://adssettings.google.com)
+              </a>{' '}
+              or{' '}
+              <a
+                href="https://www.aboutads.info"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 font-semibold underline"
+              >
+                www.aboutads.info
+              </a>
+              . When third-party advertising such as Google AdSense is active on this site, it will operate only under this disclosure and the cookie consent controls described in this policy.
             </p>
 
             <div className="pt-2">
@@ -147,6 +165,11 @@ export const LegalModal: React.FC<Props> = ({ initialTab, onClose }) => {
             <h3 className="font-bold text-slate-900 text-xs mt-3">3. Limitation of Liability</h3>
             <p>
               The service is provided "as is". OmniMetrics Hub and its authors are not liable for any financial, tax, or commercial outcomes resulting from calculations.
+            </p>
+
+            <h3 className="font-bold text-slate-900 text-xs mt-3">4. Governing Law</h3>
+            <p>
+              These Terms are governed by and construed in accordance with the laws of Algeria. Any dispute arising from the use of this website shall be subject to the jurisdiction of the competent courts of Algeria.
             </p>
 
             <div className="pt-2">

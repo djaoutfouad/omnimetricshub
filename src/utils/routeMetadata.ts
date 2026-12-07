@@ -156,6 +156,26 @@ const ARTICLE_METADATA_MAP: Record<string, { title: string; description: string 
     description:
       'Understand the mathematics behind conversion rate (CR) and CPA. Learn how minor conversion rate uplifts create massive reductions in customer ad spend.',
   },
+  'payment-gateway-fees-compared': {
+    title: 'Stripe vs PayPal vs Square Fees (2026) | OmniMetrics',
+    description:
+      'Compare standard published online fees for Stripe, PayPal, and Square on $100 and $1,000 sales and see how fixed fees impact small transactions.',
+  },
+  'what-is-a-good-roas': {
+    title: 'What Is a Good ROAS? Benchmarks Guide | OmniMetrics',
+    description:
+      'Learn the difference between ROAS and ROI, calculate break-even ROAS from your gross margin, review indicative benchmarks, and improve campaign returns.',
+  },
+  'how-to-price-a-product': {
+    title: 'How to Price a Product: Cost-Plus Guide | OmniMetrics',
+    description:
+      'Step-by-step cost-plus pricing guide covering total landed cost, markup vs margin formulas, a worked pricing example, and common retail pricing mistakes.',
+  },
+  'net-30-payment-terms-explained': {
+    title: 'Net 30 Payment Terms & Late Fees Guide | OmniMetrics',
+    description:
+      'Understand Net 15, Net 30, and Net 60 invoice terms, written late-payment policies, statutory interest basics, and polite late-fee clause examples.',
+  },
 };
 
 export function getRouteMetadata(rawPath: string): RouteMeta {
