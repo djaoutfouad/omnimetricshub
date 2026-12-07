@@ -152,7 +152,7 @@ export const CustomerLtvCalc: React.FC<Props> = ({ currency }) => {
     const paybackText = paybackMonths !== null ? `${paybackMonths} months` : 'N/A';
     const maxCacText = recommendedMaxCac !== null ? formatLatinCurrency(recommendedMaxCac, currency) : 'N/A';
 
-    const text = `Customer Lifetime Value (LTV) Breakdown:\n- Avg Order / Contract Value (AOV): ${formatLatinCurrency(safeAov, currency)}\n- Monthly Order Frequency: ${safeFreq} orders/mo\n- Monthly Churn Rate: ${formatLatinPercent(safeChurn)}\n- Implied Lifespan: ${lifespanText}\n- Gross Revenue LTV: ${ltvRevText}\n- Gross Profit LTV (${formatLatinPercent(safeMargin)} Margin): ${ltvProfitText}\n- Current CAC: ${formatLatinCurrency(safeCac, currency)}\n- Recommended Max CAC (3:1 Rule): ${maxCacText}\n- LTV:CAC Ratio: ${ratioText}\n- CAC Payback Horizon: ${paybackText}\n\nNotice: Linear steady-state retention model without discount rate.`;
+    const text = `Customer LTV Breakdown:\n- Avg Order / Contract Value (AOV): ${formatLatinCurrency(safeAov, currency)}\n- Monthly Order Frequency: ${safeFreq} orders/mo\n- Monthly Churn Rate: ${formatLatinPercent(safeChurn)}\n- Implied Lifespan: ${lifespanText}\n- Gross Revenue LTV: ${ltvRevText}\n- Gross Profit LTV (${formatLatinPercent(safeMargin)} Margin): ${ltvProfitText}\n- Current CAC: ${formatLatinCurrency(safeCac, currency)}\n- Recommended Max CAC (3:1 Rule): ${maxCacText}\n- LTV:CAC Ratio: ${ratioText}\n- CAC Payback Horizon: ${paybackText}\n\nNotice: Linear steady-state retention model without discount rate.`;
 
     const ok = await copyTextToClipboard(text);
     if (ok) {
@@ -183,7 +183,7 @@ export const CustomerLtvCalc: React.FC<Props> = ({ currency }) => {
 
   const getReportPayload = (): CalculationReportPayload => ({
     calculatorId: 'customer-ltv',
-    calculatorName: 'Customer Lifetime Value (LTV) & CAC Ratio Calculator',
+    calculatorName: 'Customer LTV & CAC Ratio Calculator',
     currency,
     inputs: [
       { label: 'Average Order / Contract Value (AOV)', value: formatLatinCurrency(safeAov, currency) },

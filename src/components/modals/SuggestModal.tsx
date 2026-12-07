@@ -8,7 +8,7 @@ interface Props {
 
 export const SuggestModal: React.FC<Props> = ({ isOpen, onClose }) => {
   const [name, setName] = useState('');
-  const [category, setCategory] = useState('E-COMMERCE');
+  const [category, setCategory] = useState('E-Commerce');
   const [description, setDescription] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -85,12 +85,14 @@ export const SuggestModal: React.FC<Props> = ({ isOpen, onClose }) => {
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
               >
-                <option value="E-COMMERCE">E-Commerce & Retail</option>
-                <option value="FINANCE & MARGINS">Finance & Margins</option>
-                <option value="MARKETING & ADS">Marketing & Ad Tech</option>
-                <option value="FREELANCE">Freelance & Consulting</option>
-                <option value="INVESTING">Investing & Wealth</option>
-                <option value="PAYROLL">Payroll & Human Resources</option>
+                <option value="E-Commerce">E-Commerce</option>
+                <option value="Finance & Margins">Finance & Margins</option>
+                <option value="Marketing & Ads">Marketing & Ads</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Commercial Credit">Commercial Credit</option>
+                <option value="Investing">Investing</option>
+                <option value="Loans & Debt">Loans & Debt</option>
+                <option value="Payroll">Payroll</option>
               </select>
             </div>
 

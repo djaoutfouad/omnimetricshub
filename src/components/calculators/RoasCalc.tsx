@@ -136,7 +136,7 @@ export const RoasCalc: React.FC<Props> = ({ currency }) => {
       breakEvenRoas !== null ? `${breakEvenRoas.toFixed(2)}x` : 'N/A (gross margin <= 0%)';
     const roiText = trueRoi !== null ? formatLatinPercent(trueRoi) : 'N/A';
 
-    const text = `ROAS & Ad Spend Summary:\n- Total Ad Spend: ${formatLatinCurrency(safeAdSpend, currency)}\n- Attributed Revenue: ${formatLatinCurrency(safeRevenue, currency)}\n- ROAS Multiplier: ${roasText}\n- Break-Even ROAS: ${breakEvenText} (Gross Margin: ${grossMarginPercent !== null ? formatLatinPercent(grossMarginPercent) : 'N/A'})\n- Net Ad Profit: ${formatLatinCurrency(netAdProfit, currency)}\n- Cost Per Acquisition (CPA): ${cpaText} (${safeConversions} conversions)\n- True Net Profit (after COGS): ${formatLatinCurrency(netTrueProfit, currency)} (ROI: ${roiText})`;
+    const text = `ROAS & Ad Spend Summary:\n- Total Ad Spend: ${formatLatinCurrency(safeAdSpend, currency)}\n- Attributed Revenue: ${formatLatinCurrency(safeRevenue, currency)}\n- ROAS Multiplier: ${roasText}\n- Break-Even ROAS: ${breakEvenText} (Gross Margin: ${grossMarginPercent !== null ? formatLatinPercent(grossMarginPercent) : 'N/A'})\n- Revenue Minus Ad Spend (before COGS): ${formatLatinCurrency(netAdProfit, currency)}\n- Cost Per Acquisition (CPA): ${cpaText} (${safeConversions} conversions)\n- True Net Profit (after COGS): ${formatLatinCurrency(netTrueProfit, currency)} (ROI: ${roiText})`;
 
     const ok = await copyTextToClipboard(text);
     if (ok) {
@@ -196,7 +196,7 @@ export const RoasCalc: React.FC<Props> = ({ currency }) => {
         label: 'Pre-Ad Gross Margin (%)',
         value: grossMarginPercent !== null ? formatLatinPercent(grossMarginPercent) : 'N/A',
       },
-      { label: 'Gross Ad Profit (Revenue - Ad Spend)', value: formatLatinCurrency(netAdProfit, currency) },
+      { label: 'Revenue Minus Ad Spend (before COGS)', value: formatLatinCurrency(netAdProfit, currency) },
       {
         label: 'Cost Per Acquisition (CPA)',
         value: cpa !== null ? formatLatinCurrency(cpa, currency) : 'N/A',
@@ -318,7 +318,7 @@ export const RoasCalc: React.FC<Props> = ({ currency }) => {
 
           <div className="grid grid-cols-2 gap-2 border-t border-slate-800 pt-2.5 text-xs">
             <div>
-              <span className="text-slate-400 block text-[11px]">Gross Ad Profit (Rev - Spend):</span>
+              <span className="text-slate-400 block text-[11px]">Revenue Minus Ad Spend (before COGS):</span>
               <span className={`font-bold ${netAdProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'} text-sm`}>
                 {formatLatinCurrency(netAdProfit, currency)}
               </span>
@@ -335,11 +335,16 @@ export const RoasCalc: React.FC<Props> = ({ currency }) => {
             </div>
           </div>
 
-          <div className="border-t border-slate-800 pt-2.5 flex justify-between items-baseline text-xs">
-            <span className="text-slate-300">True Net Profit (After COGS & Spend):</span>
-            <span className={`font-bold ${netTrueProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {formatLatinCurrency(netTrueProfit, currency)} {trueRoi !== null ? `(${formatLatinPercent(trueRoi)} ROI)` : ''}
-            </span>
+          <div className="border-t border-slate-800 pt-2.5 space-y-1 text-xs">
+            <div className="flex justify-between items-baseline">
+              <span className="text-slate-300">True Net Profit (After COGS & Spend):</span>
+              <span className={`font-bold ${netTrueProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                {formatLatinCurrency(netTrueProfit, currency)} {trueRoi !== null ? `(${formatLatinPercent(trueRoi)} ROI)` : ''}
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-400">
+              ROI is calculated on ad spend + COGS.
+            </p>
           </div>
         </div>
       )}

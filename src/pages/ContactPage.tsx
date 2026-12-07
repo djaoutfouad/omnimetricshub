@@ -408,7 +408,7 @@ export const ContactPage: React.FC = () => {
               <span>Response Standard</span>
             </div>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              We respond to formula inquiries, edge-case bug reports, and commercial emails within 24–48 business hours.
+              We aim to respond within 2 business days.
             </p>
           </div>
 

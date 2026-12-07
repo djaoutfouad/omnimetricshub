@@ -248,7 +248,7 @@ export const LoanEmiCalc: React.FC<Props> = ({ currency }) => {
 
   const handleCopy = async () => {
     if (!isFormValid) return;
-    const text = `Loan Amortization & EMI Summary:\n- Loan Principal: ${formatLatinCurrency(safePrincipal, currency)}\n- Annual Interest Rate: ${formatLatinPercent(safeRate)}\n- Tenure: ${safeTenureYears} years (${totalMonths} months)\n- Monthly Payment (EMI): ${formatLatinCurrency(safeEmi, currency)}\n- Total Interest Payable: ${formatLatinCurrency(totalInterest, currency)}\n- Total Repayment Amount: ${formatLatinCurrency(totalRepayment, currency)}`;
+    const text = `Loan Amortization & EMI Summary:\n- Loan Principal: ${formatLatinCurrency(safePrincipal, currency)}\n- Annual Interest Rate: ${formatLatinPercent(safeRate)}\n- Tenure: ${safeTenureYears} years (${totalMonths} months)\n- Monthly EMI: ${formatLatinCurrency(safeEmi, currency)}\n- Total Interest Payable: ${formatLatinCurrency(totalInterest, currency)}\n- Total Repayment Amount: ${formatLatinCurrency(totalRepayment, currency)}`;
 
     const ok = await copyTextToClipboard(text);
     if (ok) {
@@ -286,7 +286,7 @@ export const LoanEmiCalc: React.FC<Props> = ({ currency }) => {
       { label: 'Loan Tenure', value: `${safeTenureYears} Years (${totalMonths} monthly installments)` },
     ],
     results: [
-      { label: 'Estimated Monthly Payment (EMI)', value: formatLatinCurrency(safeEmi, currency) },
+      { label: 'Monthly EMI', value: formatLatinCurrency(safeEmi, currency) },
       {
         label: 'Total Interest Payable',
         value: `${totalInterest > 0 ? '+' : ''}${formatLatinCurrency(totalInterest, currency)} (${formatLatinPercent(interestSharePercent)})`,
@@ -448,7 +448,7 @@ export const LoanEmiCalc: React.FC<Props> = ({ currency }) => {
           <div className="flex justify-between items-baseline">
             <div>
               <div className="text-xs font-bold text-slate-300 flex items-center gap-1">
-                <Calculator className="w-3.5 h-3.5 text-indigo-400" /> Monthly Payment (EMI):
+                <Calculator className="w-3.5 h-3.5 text-indigo-400" /> Monthly EMI
               </div>
               <div className="text-[11px] text-slate-400">Fixed monthly installment across {totalMonths} months</div>
             </div>

@@ -45,7 +45,7 @@ export const CompleteGuideSection: React.FC<Props> = ({ onOpenCalculator }) => {
               </button>
             )}
             <Link
-              to="/tools/payment-gateway-fees/"
+              to="/blog/payment-gateway-fees-breakdown/"
               className="text-xs font-bold text-emerald-800 hover:text-emerald-900 hover:underline flex items-center gap-1"
             >
               Open Full Guide & Math →
@@ -79,7 +79,7 @@ export const CompleteGuideSection: React.FC<Props> = ({ onOpenCalculator }) => {
               </button>
             )}
             <Link
-              to="/tools/profit-margin/"
+              to="/blog/margin-vs-markup-guide/"
               className="text-xs font-bold text-blue-700 hover:text-blue-800 hover:underline flex items-center gap-1"
             >
               Open Full Guide & Math →
@@ -113,7 +113,7 @@ export const CompleteGuideSection: React.FC<Props> = ({ onOpenCalculator }) => {
               </button>
             )}
             <Link
-              to="/tools/break-even/"
+              to="/blog/how-to-calculate-break-even/"
               className="text-xs font-bold text-amber-800 hover:text-amber-900 hover:underline flex items-center gap-1"
             >
               Open Full Guide & Math →
@@ -147,7 +147,7 @@ export const CompleteGuideSection: React.FC<Props> = ({ onOpenCalculator }) => {
               </button>
             )}
             <Link
-              to="/tools/freelance-rate/"
+              to="/blog/freelancer-pricing-formula/"
               className="text-xs font-bold text-indigo-700 hover:text-indigo-800 hover:underline flex items-center gap-1"
             >
               Open Full Guide & Math →

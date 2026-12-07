@@ -18,18 +18,24 @@ export const LegalPage: React.FC = () => {
       case 'privacy':
         return {
           title: 'Privacy Policy & Data Protection | OmniMetrics',
+          heading: 'Privacy Policy & Data Protection',
+          breadcrumb: 'Privacy Policy',
           description: 'Read our privacy policy: 100% private client-side calculations, zero financial data tracking, local preference cache, and secure email delivery.',
           canonical: '/privacy/',
         };
       case 'terms':
         return {
           title: 'Terms of Service & Acceptable Use | OmniMetrics',
+          heading: 'Terms of Service & Acceptable Use',
+          breadcrumb: 'Terms of Service',
           description: 'Understand the terms of service, acceptable use guidelines, intellectual property rights, and service conditions for using OmniMetrics Hub tools.',
           canonical: '/terms/',
         };
       case 'disclaimer':
         return {
           title: 'Financial & Math Calculation Disclaimer | OmniMetrics',
+          heading: 'Financial & Math Calculation Disclaimer',
+          breadcrumb: 'Financial Disclaimer',
           description: 'Important disclaimer regarding mathematical estimates, educational calculation scope, tax limitations, and seeking licensed professional advice.',
           canonical: '/disclaimer/',
         };
@@ -73,7 +79,7 @@ export const LegalPage: React.FC = () => {
           </span>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="font-bold text-slate-900" aria-current="page">
-            {meta.title}
+            {meta.breadcrumb}
           </span>
         </nav>
 
@@ -132,7 +138,7 @@ export const LegalPage: React.FC = () => {
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              {meta.title}
+              {meta.heading}
             </h1>
             <p className="text-xs text-slate-500">
               Effective Date: February 1, 2026 • Last Reviewed: October 2026

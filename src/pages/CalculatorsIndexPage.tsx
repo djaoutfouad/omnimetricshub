@@ -24,12 +24,14 @@ export const CalculatorsIndexPage: React.FC<Props> = ({ currency }) => {
 
   const categories: { label: string; value: CategoryType }[] = [
     { label: 'All 12 Calculators', value: 'ALL' },
-    { label: 'E-Commerce', value: 'E-COMMERCE' },
-    { label: 'Finance & Margins', value: 'FINANCE & MARGINS' },
-    { label: 'Marketing & Ads', value: 'MARKETING & ADS' },
-    { label: 'Freelance', value: 'FREELANCE' },
-    { label: 'Investing', value: 'INVESTING' },
-    { label: 'Payroll', value: 'PAYROLL' },
+    { label: 'E-Commerce', value: 'E-Commerce' },
+    { label: 'Finance & Margins', value: 'Finance & Margins' },
+    { label: 'Marketing & Ads', value: 'Marketing & Ads' },
+    { label: 'Freelance', value: 'Freelance' },
+    { label: 'Commercial Credit', value: 'Commercial Credit' },
+    { label: 'Investing', value: 'Investing' },
+    { label: 'Loans & Debt', value: 'Loans & Debt' },
+    { label: 'Payroll', value: 'Payroll' },
   ];
 
   const filteredTools = useMemo(() => {
@@ -147,7 +149,7 @@ export const CalculatorsIndexPage: React.FC<Props> = ({ currency }) => {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 ${tool.tagColor}`}>
+                    <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 ${tool.tagColor}`}>
                       {tool.category}
                     </span>
                     <div className={`w-8 h-8 rounded-xl ${tool.iconBgColor} ${tool.iconColor} flex items-center justify-center font-bold text-xs`}>

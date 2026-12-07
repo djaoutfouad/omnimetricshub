@@ -4,6 +4,7 @@ import { SeoHead } from '../components/SeoHead';
 import { AdSlot } from '../components/AdSlot';
 import { ContentWithRails } from '../components/ContentWithRails';
 import { SITE_URL, getAbsoluteUrl, SITE_CONFIG } from '../config/site';
+import { TOOLS_DATA } from '../data/tools';
 import {
   ShieldCheck,
   Calculator,
@@ -12,8 +13,8 @@ import {
   Lock,
   Scale,
   CheckCircle2,
-  AlertTriangle,
   ArrowRight,
+  BookOpen,
 } from 'lucide-react';
 
 export const MethodologyPage: React.FC = () => {
@@ -169,6 +170,40 @@ export const MethodologyPage: React.FC = () => {
               </ul>
             </div>
           </div>
+        </section>
+
+        {/* Formula & Guide Section Links for All 12 Calculators */}
+        <section aria-labelledby="calculator-formulas-heading" className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-5 shadow-2xs">
+          <div className="space-y-1.5">
+            <h2 id="calculator-formulas-heading" className="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-emerald-600 shrink-0" />
+              <span>Calculator Formulas & Guides Directory (All 12 Tools)</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Select any calculator below to jump directly to the mathematical formula and guide section on that calculator&apos;s page:
+            </p>
+          </div>
+
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {TOOLS_DATA.map((tool) => (
+              <li key={tool.id}>
+                <Link
+                  to={`/tools/${tool.slug}/#formula-guide`}
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition group"
+                >
+                  <div className="min-w-0">
+                    <span className={`text-[10px] font-extrabold block ${tool.tagColor}`}>
+                      {tool.category}
+                    </span>
+                    <span className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-emerald-800 transition block truncate">
+                      {tool.name} — Formula &amp; Guide
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-0.5 transition shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Formula Transparency Callout */}

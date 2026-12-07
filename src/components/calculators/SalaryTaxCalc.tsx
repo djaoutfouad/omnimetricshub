@@ -261,7 +261,7 @@ export const SalaryTaxCalc: React.FC<Props> = ({ currency }) => {
             paycheckView === 'semimonthly' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
           }`}
         >
-          Semi-Mo (24)
+          Semi-Monthly (24)
         </button>
         <button
           type="button"

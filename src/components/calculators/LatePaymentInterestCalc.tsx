@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CurrencySymbol } from '../../types';
 import { Scale, Info } from 'lucide-react';
-import { STATUTORY_LATE_FEE_TIERS } from '../../data/rateDefaults';
 import { copyTextToClipboard } from '../../utils/clipboard';
 import {
   validateNumericInput,
@@ -94,16 +93,6 @@ export const LatePaymentInterestCalc: React.FC<Props> = ({ currency }) => {
   const safeRate = rateField.value ?? 0;
   const safeDays = daysField.value ?? 0;
   const safeFee = feeField.value ?? 0;
-
-  // Suggest UK statutory compensation tier based on invoice principal (< 1,000 => 40, 1,000–9,999.99 => 70, 10,000+ => 100)
-  const getSuggestedStatutoryFee = (principal: number): number => {
-    if (principal <= 0) return 0;
-    if (principal < 1000) return 40;
-    if (principal < 10000) return 70;
-    return 100;
-  };
-
-  const suggestedTierFee = getSuggestedStatutoryFee(safeInvoice);
 
   // Daily interest = (Principal * (Rate/100)) / dayBasis (simple interest convention)
   const dailyInterest = isFormValid
@@ -292,59 +281,14 @@ export const LatePaymentInterestCalc: React.FC<Props> = ({ currency }) => {
         </div>
       </div>
 
-      {/* UK Statutory Debt Recovery Compensation Tiers (£40 / £70 / £100) */}
-      <div className="p-2.5 bg-slate-50 border border-slate-200/90 rounded-xl space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
-          <span className="font-bold text-slate-700">
-            UK Statutory Debt Recovery Compensation Tiers (GBP £ Fixed Sums):
-          </span>
-          {currency === '£' && safeInvoice > 0 && (
-            <button
-              type="button"
-              onClick={() => setCompensationFeeStr(suggestedTierFee.toString())}
-              className="text-[10.5px] font-bold text-orange-700 hover:underline cursor-pointer"
-            >
-              Auto-match UK statutory tier (£{suggestedTierFee})
-            </button>
-          )}
+      {/* Separated UK Statutory Compensation Tiers Note (GBP Amounts) */}
+      <div className="p-3 bg-slate-50 border border-slate-200/90 rounded-xl space-y-1 text-[11px] text-slate-600">
+        <div className="font-bold text-slate-800">
+          UK Statutory Debt Recovery Compensation Tiers (GBP Amounts Only):
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-          {STATUTORY_LATE_FEE_TIERS.map((tier) => {
-            const isSelected = safeFee === tier.fee;
-            return (
-              <button
-                key={tier.fee}
-                type="button"
-                onClick={() => setCompensationFeeStr(tier.fee.toString())}
-                className={`px-2 py-1.5 rounded-lg border text-left text-[10.5px] transition cursor-pointer ${
-                  isSelected
-                    ? 'bg-orange-50 border-orange-500 text-orange-900 font-bold shadow-2xs'
-                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
-                }`}
-              >
-                <div className="font-bold">£{tier.fee} (UK Statutory)</div>
-                <div className="text-[10px] text-slate-500">{tier.tierLabel}</div>
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            onClick={() => setCompensationFeeStr('0')}
-            className={`px-2 py-1.5 rounded-lg border text-left text-[10.5px] transition cursor-pointer ${
-              safeFee === 0
-                ? 'bg-orange-50 border-orange-500 text-orange-900 font-bold shadow-2xs'
-                : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
-            }`}
-          >
-            <div className="font-bold">{currency}0 (No Fee)</div>
-            <div className="text-[10px] text-slate-500">Interest only</div>
-          </button>
-        </div>
-        {currency !== '£' && (
-          <p className="text-[10.5px] text-slate-600">
-            Note: UK statutory fixed recovery sums (£40, £70, £100) are legally denominated in GBP (£) and are illustrative only when modeling invoices in {currency}.
-          </p>
-        )}
+        <p className="leading-relaxed">
+          Under UK commercial debt legislation, statutory fixed compensation tiers are denominated strictly in GBP: <strong>GBP £40</strong> (debts under GBP £1,000), <strong>GBP £70</strong> (debts GBP £1,000–£9,999.99), and <strong>GBP £100</strong> (debts GBP £10,000+). These GBP amounts are provided as a separate reference note and are not mixed into {currency} calculations.
+        </p>
       </div>
 
       {/* Main Results Card */}

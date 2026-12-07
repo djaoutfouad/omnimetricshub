@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ARTICLES_DATA } from '../data/articles';
 import { ArticleItem } from '../types';
-import { Clock, ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 
 interface Props {
   onSelectArticle: (article: ArticleItem) => void;
@@ -34,10 +34,6 @@ export const KnowledgeSection: React.FC<Props> = ({ onSelectArticle }) => {
               <div className="flex items-center justify-between mb-3">
                 <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${article.tagColorClass}`}>
                   {article.category}
-                </span>
-                <span className="flex items-center gap-1 text-[11px] text-slate-600 font-semibold">
-                  <Clock className="w-3 h-3" />
-                  {article.readTime}
                 </span>
               </div>
 

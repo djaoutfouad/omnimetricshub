@@ -125,7 +125,7 @@ export const CalculatorModal: React.FC<Props> = ({ tool, currency, onClose }) =>
         {/* Modal Header */}
         <div className="mb-5 pr-8">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className={`text-[10px] font-extrabold tracking-wider uppercase ${tool.tagColor}`}>
+            <span className={`text-[10px] font-extrabold tracking-wider ${tool.tagColor}`}>
               {tool.category}
             </span>
             <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">
@@ -146,12 +146,12 @@ export const CalculatorModal: React.FC<Props> = ({ tool, currency, onClose }) =>
         {/* Modal Footer with Guide Link & Disclaimer */}
         <div className="mt-5 pt-4 border-t border-slate-100 space-y-3">
           <Link
-            to={`/tools/${tool.slug}/`}
+            to={tool.guideArticleSlug ? `/blog/${tool.guideArticleSlug}/` : `/tools/${tool.slug}/#calculator-guide`}
             onClick={onClose}
             className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition group"
           >
             <span className="flex items-center gap-1.5">
-              <span>View Full Educational Guide & Formula Proofs</span>
+              <span>{tool.guideArticleSlug ? 'View Full Educational Guide & Formula Proofs' : 'See the guide section on this page'}</span>
             </span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-800 transition" />
           </Link>

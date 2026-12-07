@@ -15,7 +15,7 @@ export const Footer: React.FC<Props> = ({
   onOpenSuggest,
 }) => {
   return (
-    <footer className="bg-slate-900 text-slate-300 text-xs py-14 border-t border-slate-800">
+    <footer className="bg-slate-900 text-slate-300 text-xs pt-14 pb-36 sm:pb-32 border-t border-slate-800">
       <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
         {/* Brand */}
         <div className="md:col-span-2 space-y-3">
@@ -97,7 +97,7 @@ export const Footer: React.FC<Props> = ({
             </li>
             <li>
               <Link to="/tools/customer-ltv/" className="py-1 inline-block hover:text-white transition">
-                Customer LTV (CLV)
+                Customer LTV
               </Link>
             </li>
             <li>

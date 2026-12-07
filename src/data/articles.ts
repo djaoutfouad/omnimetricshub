@@ -102,7 +102,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. The Classic 50% "Margin Trap"',
-        content: 'The most frequent mistake made by new e-commerce store owners is wanting a 50% profit margin and multiplying product cost by 1.5. If an item costs $50 to manufacture and is sold for $75, your markup is 50%, but your actual margin is only 33.3% ($25 profit / $75 revenue). To attain a true 50% margin, you must double the cost to $100.',
+        content: 'The most frequent mistake made by new e-commerce store owners is wanting a 50% profit margin and multiplying product cost by 1.5. If an item costs $50 to manufacture and is sold for $75, your markup is 50%, but your actual margin is only 33.3% ($25 profit / $75 revenue). To attain a true 50% margin, you must double the cost to $100.\n\nWorked example in USD.',
         bulletPoints: [
           'Keystone pricing in retail refers to a 100% markup (Cost × 2), yielding an exact 50% gross profit margin.',
           'Digital products and SaaS can sustain 80%+ margins, whereas physical consumer goods typically average 40% - 60% gross margins.',
@@ -268,10 +268,10 @@ export const ARTICLES_DATA: ArticleItem[] = [
   {
     id: 'article-6',
     slug: 'customer-ltv-guide',
-    title: 'Understanding Customer Lifetime Value (LTV) & The 3:1 LTV:CAC Ratio',
+    title: 'Understanding Customer LTV & The 3:1 LTV:CAC Ratio',
     category: 'MARKETING',
     readTime: '6 min read',
-    snippet: 'Customer Lifetime Value (LTV) is the ultimate metric for subscription and e-commerce growth. Learn how to calculate Profit LTV and benchmark Customer Acquisition Cost (CAC) for sustainable scaling.',
+    snippet: 'Customer LTV is the core metric for subscription and e-commerce growth. Learn how to calculate Profit LTV and benchmark Customer Acquisition Cost (CAC) for sustainable scaling.',
     tagColorClass: 'bg-purple-50 text-purple-800 border border-purple-200',
     relatedToolIds: ['calc-ltv', 'calc-roas', 'calc-cr-cpa'],
     relatedArticleSlugs: ['how-to-calculate-roas', 'margin-vs-markup-guide'],
@@ -287,17 +287,17 @@ export const ARTICLES_DATA: ArticleItem[] = [
     ],
     sections: [
       {
-        heading: '1. What is Customer Lifetime Value (LTV)?',
-        content: 'Customer Lifetime Value (LTV or CLV) measures the total gross revenue and net profit an individual customer account generates throughout the duration of their relationship with your business. It serves as the foundation for setting sustainable marketing acquisition budgets.',
+        heading: '1. What is Customer LTV?',
+        content: 'LTV = Lifetime Value. Customer LTV measures the total gross revenue and net profit an individual customer account generates throughout the duration of their relationship with your business. It serves as the foundation for setting sustainable marketing acquisition budgets.',
       },
       {
         heading: '2. The Core LTV Formula',
-        content: 'To calculate Customer Lifetime Value accurately, combine Average Order Value (AOV), annual purchase frequency, customer lifespan in years, and your gross profit margin percentage:',
-        formula: 'Annual Customer Revenue = Average Order Value (AOV) × Annual Purchase Frequency\nGross Lifetime Value (LTV) = Annual Customer Revenue × Customer Lifespan (Years)\nNet Profit LTV = Gross Lifetime Value × (Gross Profit Margin % / 100)\nRecommended Max CAC (3:1 Target) = Net Profit LTV / 3',
+        content: 'To calculate Customer LTV accurately, combine Average Order Value (AOV), annual purchase frequency, customer lifespan in years, and your gross profit margin percentage:',
+        formula: 'Annual Customer Revenue = Average Order Value (AOV) × Annual Purchase Frequency\nGross LTV = Annual Customer Revenue × Customer Lifespan (Years)\nNet Profit LTV = Gross LTV × (Gross Profit Margin % / 100)\nRecommended Max CAC (3:1 Target) = Net Profit LTV / 3',
       },
       {
         heading: '3. The 3:1 LTV:CAC Golden Benchmark',
-        content: 'Comparing Customer Lifetime Value against Customer Acquisition Cost (CAC) provides immediate insight into unit economics health:',
+        content: 'Comparing Customer LTV against Customer Acquisition Cost (CAC) provides immediate insight into unit economics health:',
         table: {
           headers: ['LTV : CAC Ratio', 'Business Health Status', 'Strategic Interpretation', 'Recommended Action'],
           rows: [
@@ -649,4 +649,8 @@ export const ARTICLES_DATA: ArticleItem[] = [
       },
     ],
   },
-];
+].map((article) => ({
+  ...article,
+  readTime: '',
+}));
+

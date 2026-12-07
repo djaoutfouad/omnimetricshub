@@ -84,9 +84,9 @@ const TOOL_METADATA_MAP: Record<string, { title: string; description: string }> 
       'Calculate monthly loan EMI payments, total interest payable, and full loan amortization schedule for mortgages, auto loans, and personal financing.',
   },
   'customer-ltv': {
-    title: 'Customer Lifetime Value Calculator | OmniMetrics',
+    title: 'Customer LTV & CAC Ratio Calculator | OmniMetrics',
     description:
-      'Calculate customer lifetime value (LTV / CLV), profit LTV, and allowable customer acquisition cost (CAC) based on churn rate and average gross margins.',
+      'Calculate customer LTV (LTV = Lifetime Value), profit LTV, and allowable customer acquisition cost (CAC) based on churn rate and average gross margins.',
   },
   'salary-tax': {
     title: 'Net Salary & Take-Home Pay Tool | OmniMetrics',

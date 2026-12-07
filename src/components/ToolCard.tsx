@@ -124,7 +124,7 @@ export const ToolCard: React.FC<Props> = ({ tool, onLaunch }) => {
           </div>
 
           {/* Category Header */}
-          <span className={`text-[10px] font-extrabold tracking-wider uppercase block mb-1 ${tool.tagColor}`}>
+          <span className={`text-[10px] font-extrabold tracking-wider block mb-1 ${tool.tagColor}`}>
             {tool.category}
           </span>
 
@@ -163,14 +163,23 @@ export const ToolCard: React.FC<Props> = ({ tool, onLaunch }) => {
             <span>Launch Tool</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
-          <Link
-            to={`/tools/${tool.slug}/`}
-            className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center transition"
-            title={`Open Full Page & Formula Guide for ${tool.name}`}
-            aria-label={`Guide for ${tool.name}`}
-          >
-            <span>Guide</span>
-          </Link>
+          {tool.guideArticleSlug ? (
+            <Link
+              to={`/blog/${tool.guideArticleSlug}/`}
+              className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center transition"
+              title={`Read Full Guide for ${tool.name}`}
+              aria-label={`Guide for ${tool.name}`}
+            >
+              <span>Guide</span>
+            </Link>
+          ) : (
+            <Link
+              to={`/tools/${tool.slug}/#calculator-guide`}
+              className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center transition"
+            >
+              <span>See the guide section on this page</span>
+            </Link>
+          )}
         </div>
       </div>
     </div>

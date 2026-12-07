@@ -83,7 +83,7 @@ export const ContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
             <span className="font-bold text-slate-700 block">Response Standard:</span>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              We aim to reply to all developer inquiries, tool suggestions, and commercial partnerships within 24-48 business hours.
+              We aim to respond within 2 business days.
             </p>
           </div>
         </div>

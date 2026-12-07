@@ -119,7 +119,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full pb-16">
+      <main className="flex-1 w-full pb-28 sm:pb-32">
         <ErrorBoundary>
           <Routes>
             <Route

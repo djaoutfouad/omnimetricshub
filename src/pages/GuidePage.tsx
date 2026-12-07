@@ -11,14 +11,12 @@ import { copyTextToClipboard } from '../utils/clipboard';
 import {
   ChevronRight,
   ArrowLeft,
-  Clock,
   Share2,
   Check,
   BookOpen,
   ArrowRight,
   HelpCircle,
   FileText,
-  AlertTriangle,
 } from 'lucide-react';
 
 const ALIAS_MAP: Record<string, string> = {
@@ -195,10 +193,6 @@ export const GuidePage: React.FC = () => {
               <span className={`text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${article.tagColorClass}`}>
                 {article.category}
               </span>
-              <span className="flex items-center gap-1 text-[11px] font-semibold text-slate-400">
-                <Clock className="w-3.5 h-3.5" />
-                {article.readTime}
-              </span>
             </div>
 
             <button
@@ -371,7 +365,7 @@ export const GuidePage: React.FC = () => {
                       {tool.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
-                      <span className={`text-[10px] font-extrabold uppercase ${tool.tagColor}`}>
+                      <span className={`text-[10px] font-extrabold ${tool.tagColor}`}>
                         {tool.category}
                       </span>
                       <h4 className="font-bold text-sm text-slate-900 group-hover:text-slate-700 transition">

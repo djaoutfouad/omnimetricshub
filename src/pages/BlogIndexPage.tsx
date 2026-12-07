@@ -9,11 +9,9 @@ import { SITE_URL, getAbsoluteUrl, SITE_CONFIG } from '../config/site';
 import {
   BookOpen,
   Search,
-  Clock,
   ArrowRight,
   Calculator,
   ChevronRight,
-  Layers,
 } from 'lucide-react';
 
 const CATEGORIES = [
@@ -198,10 +196,6 @@ export const BlogIndexPage: React.FC = () => {
                     <div className="flex items-center justify-between gap-2">
                       <span className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${article.tagColorClass}`}>
                         {article.category}
-                      </span>
-                      <span className="flex items-center gap-1 text-[11px] font-semibold text-slate-400">
-                        <Clock className="w-3.5 h-3.5" />
-                        {article.readTime}
                       </span>
                     </div>
 

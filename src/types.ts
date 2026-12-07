@@ -1,11 +1,13 @@
 export type CategoryType =
   | 'ALL'
-  | 'E-COMMERCE'
-  | 'FINANCE & MARGINS'
-  | 'MARKETING & ADS'
-  | 'FREELANCE'
-  | 'INVESTING'
-  | 'PAYROLL';
+  | 'E-Commerce'
+  | 'Finance & Margins'
+  | 'Marketing & Ads'
+  | 'Freelance'
+  | 'Commercial Credit'
+  | 'Investing'
+  | 'Loans & Debt'
+  | 'Payroll';
 
 export type CurrencySymbol = '$' | '€' | '£' | 'C$' | 'A$' | '¥' | '₹';
 
@@ -37,6 +39,7 @@ export interface ToolItem {
   name: string;
   fullTitle: string;
   category: CategoryType;
+  guideArticleSlug?: string;
   description: string;
   metaDescription: string;
   keywords: string[];

@@ -23,7 +23,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   FileSpreadsheet,
-  FileText,
 } from 'lucide-react';
 
 // Import All 12 Calculators
@@ -62,15 +61,15 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
     (t) => t.slug === targetSlug || t.slug === cleanSlug || t.id === cleanSlug
   );
 
-  // Soft client-side replace to canonical /tools/:slug/ while strictly preserving location.search query parameters
+  // Soft client-side replace to canonical /tools/:slug/ while strictly preserving location.search and location.hash
   useEffect(() => {
     if (tool) {
       const canonicalPath = `/tools/${tool.slug}/`;
       if (location.pathname !== canonicalPath) {
-        navigate(`${canonicalPath}${location.search}`, { replace: true });
+        navigate(`${canonicalPath}${location.search}${location.hash}`, { replace: true });
       }
     }
-  }, [tool, location.pathname, location.search, navigate]);
+  }, [tool, location.pathname, location.search, location.hash, navigate]);
 
   if (!tool) {
     return (
@@ -179,8 +178,6 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
           name: 'OmniMetrics Editorial & Analytical Desk',
           url: getAbsoluteUrl('/about/'),
         },
-        datePublished: '2026-02-01',
-        dateModified: '2026-10-20',
       },
       {
         '@type': 'BreadcrumbList',
@@ -237,7 +234,7 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link to="/calculators/" className="font-semibold text-slate-600 uppercase tracking-wider text-[10px] hover:text-slate-800 transition">
+          <Link to="/calculators/" className="font-semibold text-slate-600 tracking-wider text-[10px] hover:text-slate-800 transition">
             {tool.category}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -250,7 +247,7 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
         <header className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className={`text-[11px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-slate-100 ${tool.tagColor}`}>
+              <span className={`text-[11px] font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 ${tool.tagColor}`}>
                 {tool.category}
               </span>
               <span className="text-[11px] bg-emerald-50 border border-emerald-200/80 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">
@@ -333,7 +330,7 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
       <AdSlot position="mid-page" />
 
       {/* Comprehensive Educational Guide & Documentation */}
-      <article className="space-y-8 bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-9 text-slate-800">
+      <article id="calculator-guide" className="space-y-8 bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-9 text-slate-800 scroll-mt-24">
         {/* Section 1: Overview */}
         <section className="space-y-3">
           <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
@@ -352,7 +349,7 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
         </section>
 
         {/* Section 2: Mathematical Formula Breakdown */}
-        <section className="space-y-3 pt-4 border-t border-slate-100">
+        <section id="formula-guide" className="space-y-3 pt-4 border-t border-slate-100 scroll-mt-24">
           <h3 className="text-lg font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
             <FileSpreadsheet className="w-5 h-5 text-blue-600" />
             <span>Mathematical Formula & Variables</span>
@@ -375,6 +372,9 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
           <div className="p-4 sm:p-5 bg-amber-50/70 border border-amber-200/80 rounded-2xl text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">
             {tool.detailedGuide.stepByStepExample}
           </div>
+          <p className="text-xs font-semibold text-slate-500">
+            Worked example in USD
+          </p>
         </section>
 
         {/* Section 4: When to Use & Common Mistakes */}
@@ -470,7 +470,6 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
                     <span className={`text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full ${relArticle.tagColorClass}`}>
                       {relArticle.category}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-semibold">{relArticle.readTime}</span>
                   </div>
                   <h4 className="font-bold text-sm text-slate-900 mb-1.5 group-hover:text-indigo-700 transition leading-snug">
                     {relArticle.title}
@@ -503,7 +502,7 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
                 className="bg-white p-5 rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition flex flex-col justify-between group"
               >
                 <div>
-                  <span className={`text-[9px] font-extrabold uppercase tracking-wider block mb-1 ${relTool.tagColor}`}>
+                  <span className={`text-[9px] font-extrabold tracking-wider block mb-1 ${relTool.tagColor}`}>
                     {relTool.category}
                   </span>
                   <h4 className="font-bold text-sm text-slate-900 mb-1 group-hover:text-emerald-700 transition">

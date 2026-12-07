@@ -321,7 +321,7 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
               >
                 <div className="truncate">{p.name}</div>
                 <div className="text-[10px] text-slate-500">
-                  {p.percentRate}% + ${p.fixedFee.toFixed(2)} USD
+                  {p.percentRate}% + {currency}{p.fixedFee.toFixed(2)}
                 </div>
               </button>
             );

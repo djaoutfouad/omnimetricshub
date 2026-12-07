@@ -7,13 +7,15 @@ interface Props {
 }
 
 const CATEGORIES: { label: string; value: CategoryType }[] = [
-  { label: 'ALL TOOLS', value: 'ALL' },
-  { label: 'E-COMMERCE', value: 'E-COMMERCE' },
-  { label: 'FINANCE & MARGINS', value: 'FINANCE & MARGINS' },
-  { label: 'MARKETING & ADS', value: 'MARKETING & ADS' },
-  { label: 'FREELANCE', value: 'FREELANCE' },
-  { label: 'INVESTING', value: 'INVESTING' },
-  { label: 'PAYROLL', value: 'PAYROLL' },
+  { label: 'All Tools', value: 'ALL' },
+  { label: 'E-Commerce', value: 'E-Commerce' },
+  { label: 'Finance & Margins', value: 'Finance & Margins' },
+  { label: 'Marketing & Ads', value: 'Marketing & Ads' },
+  { label: 'Freelance', value: 'Freelance' },
+  { label: 'Commercial Credit', value: 'Commercial Credit' },
+  { label: 'Investing', value: 'Investing' },
+  { label: 'Loans & Debt', value: 'Loans & Debt' },
+  { label: 'Payroll', value: 'Payroll' },
 ];
 
 export const Hero: React.FC<Props> = ({ selectedCategory, onSelectCategory }) => {

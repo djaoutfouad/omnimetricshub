@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArticleItem } from '../../types';
-import { X, Clock, ChevronRight, Copy, Check, BookOpen } from 'lucide-react';
+import { X, ChevronRight, Copy, Check, BookOpen } from 'lucide-react';
 import { copyTextToClipboard } from '../../utils/clipboard';
 
 interface Props {
@@ -54,14 +54,10 @@ export const ArticleModal: React.FC<Props> = ({ article, onClose }) => {
           <X className="w-4 h-4" />
         </button>
 
-        {/* Category & Read Time */}
+        {/* Category */}
         <div className="flex items-center gap-2 mb-3">
           <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${article.tagColorClass}`}>
             {article.category}
-          </span>
-          <span className="flex items-center gap-1 text-[11px] text-slate-400 font-medium">
-            <Clock className="w-3.5 h-3.5" />
-            {article.readTime}
           </span>
         </div>
 

@@ -6,7 +6,8 @@ export const TOOLS_DATA: ToolItem[] = [
     slug: 'payment-gateway-fees',
     name: 'Payment Gateway Fees',
     fullTitle: 'Payment Gateway Fee & Invoice Gross-Up Calculator',
-    category: 'E-COMMERCE',
+    category: 'E-Commerce',
+    guideArticleSlug: 'payment-gateway-fees-breakdown',
     description: 'Compare transaction processing fees for Stripe, PayPal, and custom gateways, or calculate the estimated invoice amount (based on your entered fee structure) needed to receive your target net payout.',
     metaDescription: 'Calculate payment processing fees for Stripe, PayPal, and merchant gateways. Estimate net payouts or solve for the gross invoice amount required to cover transaction costs.',
     keywords: [
@@ -90,7 +91,8 @@ Verification:
     slug: 'profit-margin',
     name: 'Profit Margin & Markup',
     fullTitle: 'Profit Margin, Markup & Selling Price Calculator',
-    category: 'FINANCE & MARGINS',
+    category: 'Finance & Margins',
+    guideArticleSlug: 'margin-vs-markup-guide',
     description: 'Calculate gross profit, profit margin percentage, markup percentage, and required selling price for target margin thresholds.',
     metaDescription: 'Free profit margin and markup calculator. Calculate gross profit, cost of goods sold (COGS), margin vs markup percentage, and optimal selling prices.',
     keywords: [
@@ -170,7 +172,8 @@ If the manufacturer wants a true 70% profit margin on a $40.00 item:
     slug: 'break-even',
     name: 'Break-Even Point',
     fullTitle: 'Break-Even Point & Unit Volume Analysis Calculator',
-    category: 'FINANCE & MARGINS',
+    category: 'Finance & Margins',
+    guideArticleSlug: 'how-to-calculate-break-even',
     description: 'Determine the minimum unit sales volume required under your cost assumptions and gross revenue needed to cover fixed operating overheads and per-unit variable costs.',
     metaDescription: 'Calculate your business break-even point in units and revenue. Analyze fixed overhead, variable unit costs, and contribution margin ratios.',
     keywords: [
@@ -249,7 +252,8 @@ The roaster must sell at least 250 bags each month to pay all bills. Bag #251 co
     slug: 'roas-calculator',
     name: 'ROAS & Ad Spend',
     fullTitle: 'Return on Ad Spend (ROAS), CPA & Campaign Profit Calculator',
-    category: 'MARKETING & ADS',
+    category: 'Marketing & Ads',
+    guideArticleSlug: 'how-to-calculate-roas',
     description: 'Measure return on ad spend, cost per acquisition (CPA), gross profit, and true net profit after product COGS across digital advertising campaigns.',
     metaDescription: 'Free ROAS and ad spend calculator. Compute return on ad spend multiplier, cost per acquisition (CPA), break-even ROAS, and net campaign profit after product COGS.',
     keywords: [
@@ -278,7 +282,7 @@ ROAS Percentage (%) = (Attributed Revenue / Total Ad Spend) × 100
 Cost Per Acquisition (CPA) = Total Ad Spend / Total Conversions
 Break-Even ROAS = 1 / (Gross Profit Margin % / 100)
 
-Gross Ad Profit = Attributed Revenue - Total Ad Spend
+Revenue Minus Ad Spend (before COGS) = Attributed Revenue - Total Ad Spend
 True Net Profit (After Spend & COGS) = Attributed Revenue - Total Ad Spend - COGS
 True Campaign ROI (%) = (True Net Profit / (Total Ad Spend + COGS)) × 100`,
       stepByStepExample: `Example: An e-commerce brand spends $2,000.00 on Meta Ads, generating $8,000.00 in attributed revenue across 100 orders, with $3,200.00 in product manufacturing costs (COGS) (40% COGS / 60% gross margin).
@@ -287,7 +291,7 @@ True Campaign ROI (%) = (True Net Profit / (Total Ad Spend + COGS)) × 100`,
 2. Cost Per Acquisition (CPA) = $2,000.00 / 100 = $20.00 per customer order.
 3. Gross Product Margin = ($8,000.00 - $3,200.00) / $8,000.00 = 60.0%.
 4. Break-Even ROAS = 1 / 0.60 = 1.67x. (Any campaign ROAS above 1.67x generates positive net contribution).
-5. Gross Ad Profit (Rev - Spend) = $8,000.00 - $2,000.00 = $6,000.00.
+5. Revenue Minus Ad Spend (before COGS) = $8,000.00 - $2,000.00 = $6,000.00.
 6. True Net Profit (After Spend & COGS) = $8,000.00 - $2,000.00 - $3,200.00 = $2,800.00.
 7. True Campaign ROI = ($2,800.00 / ($2,000.00 + $3,200.00)) × 100 = 53.8%.`,
       whenToUse: [
@@ -327,7 +331,8 @@ True Campaign ROI (%) = (True Net Profit / (Total Ad Spend + COGS)) × 100`,
     slug: 'conversion-rate-cpa',
     name: 'Conversion Rate & CPA',
     fullTitle: 'Website Conversion Rate, CPC & Cost Per Acquisition Calculator',
-    category: 'MARKETING & ADS',
+    category: 'Marketing & Ads',
+    guideArticleSlug: 'conversion-rate-and-cpa-guide',
     description: 'Analyze traffic conversion efficiency, cost per click (CPC), cost per acquisition (CPA), and projected visitor traffic required for sales milestones.',
     metaDescription: 'Free conversion rate (CR) and CPA calculator. Compute website conversion efficiency, cost per click (CPC), and projected traffic volume required for sales goals.',
     keywords: [
@@ -400,7 +405,8 @@ Traffic Required for 100 Sales = 100 / (CR% / 100)`,
     slug: 'landed-cost',
     name: 'Landed Cost & Pricing',
     fullTitle: 'Landed Cost, Customs Duty & Retail Price Calculator',
-    category: 'E-COMMERCE',
+    category: 'E-Commerce',
+    guideArticleSlug: 'landed-cost-and-tariffs-guide',
     description: 'Calculate total unit landed cost (manufacturing, international freight, customs duties, packaging) and determine profitable retail selling prices.',
     metaDescription: 'Calculate total landed cost per unit including FOB manufacturing, international shipping, customs duty, tariffs, and packaging. Set profitable MSRP prices.',
     keywords: [
@@ -482,7 +488,8 @@ Verification Check:
     slug: 'freelance-rate',
     name: 'Freelance Rate Formula',
     fullTitle: 'Freelance Hourly, Day & Project Rate Pricing Calculator',
-    category: 'FREELANCE',
+    category: 'Freelance',
+    guideArticleSlug: 'freelancer-pricing-formula',
     description: 'Convert your target annual take-home salary into sustainable hourly, day, and weekly billing rates factoring self-employment taxes, healthcare, and non-billable hours.',
     metaDescription: 'Free freelance hourly rate and day rate calculator. Calculate sustainable consulting prices based on target take-home pay, self-employment taxes, and billable capacity.',
     keywords: [
@@ -567,7 +574,8 @@ Where:
     slug: 'late-payment-interest',
     name: 'Invoice Late Interest',
     fullTitle: 'Overdue Invoice Late Payment Interest & Recovery Fee Calculator',
-    category: 'FREELANCE',
+    category: 'Commercial Credit',
+    guideArticleSlug: 'late-payment-interest-and-commercial-debt',
     description: 'Calculate statutory and contractual late payment interest, daily accrual amounts, and debt recovery compensation on overdue commercial invoices.',
     metaDescription: 'Calculate late payment interest and statutory recovery fees on overdue commercial invoices under US, UK, and EU commercial payment regulations.',
     keywords: [
@@ -644,7 +652,8 @@ Where:
     slug: 'compound-interest',
     name: 'Compound Interest Growth',
     fullTitle: 'Compound Interest & Investment Wealth Growth Calculator',
-    category: 'INVESTING',
+    category: 'Investing',
+    guideArticleSlug: 'compound-interest-explained',
     description: 'Project future investment balance, total principal deposits, and compound interest earnings over time with regular monthly recurring contributions.',
     metaDescription: 'Free compound interest calculator with monthly contributions. Visualize exponential investment growth, annual returns, and total interest earned.',
     keywords: [
@@ -728,7 +737,8 @@ Sensitivity Check (Increasing Starting Principal to $20,000.00):
     slug: 'loan-emi',
     name: 'Loan & Monthly EMI',
     fullTitle: 'Loan Amortization, Monthly EMI & Interest Calculator',
-    category: 'INVESTING',
+    category: 'Loans & Debt',
+    guideArticleSlug: 'understanding-loan-amortization-emi',
     description: 'Calculate monthly loan EMI payments, total interest cost, and principal vs. interest amortization breakdown for commercial, auto, and personal loans.',
     metaDescription: 'Free loan EMI and amortization calculator. Calculate monthly loan payments, total interest payable, and amortization schedule for personal and business loans.',
     keywords: [
@@ -765,7 +775,7 @@ Total Interest Payable = Total Repayment Amount - Principal Loan Amount`,
 1. Monthly Interest Rate r = (0.065 / 12) = 0.0054167.
 2. Total Months n = 30 × 12 = 360 monthly installments.
 3. Compounding Factor (1 + r)^n = (1.0054167)^360 = 6.991798.
-4. Monthly Payment (EMI) = [$250,000.00 × 0.0054167 × 6.991798] / [6.991798 - 1] = $1,580.17 / month (rounded half-up to currency cents).
+4. Monthly EMI = [$250,000.00 × 0.0054167 × 6.991798] / [6.991798 - 1] = $1,580.17 / month (rounded half-up to currency cents).
 5. Total Repayment Amount = $1,580.17 × 360 = $568,861.20.
 6. Total Cumulative Interest = $568,861.20 - $250,000.00 = $318,861.20 (Interest represents 56.1% of total cumulative cash payments).`,
       whenToUse: [
@@ -803,35 +813,36 @@ Total Interest Payable = Total Repayment Amount - Principal Loan Amount`,
   {
     id: 'calc-ltv',
     slug: 'customer-ltv',
-    name: 'Customer LTV (CLV)',
-    fullTitle: 'Customer Lifetime Value (LTV) & Maximum CAC Calculator',
-    category: 'MARKETING & ADS',
-    description: 'Forecast aggregate lifetime value per customer based on average order value, purchase frequency, customer lifespan, and target 3:1 LTV:CAC ratios.',
-    metaDescription: 'Free customer lifetime value (LTV / CLV) calculator. Forecast customer retention value, profit LTV, and recommended maximum customer acquisition cost (CAC).',
+    name: 'Customer LTV',
+    fullTitle: 'Customer LTV & Maximum CAC Calculator',
+    category: 'Marketing & Ads',
+    guideArticleSlug: 'customer-ltv-guide',
+    description: 'Forecast aggregate LTV per customer based on average order value, purchase frequency, customer lifespan, and target 3:1 LTV:CAC ratios.',
+    metaDescription: 'Free customer LTV calculator. Forecast customer retention value, profit LTV, and recommended maximum customer acquisition cost (CAC).',
     keywords: [
-      'customer lifetime value calculator',
-      'clv calculator',
+      'customer ltv calculator',
+      'ltv calculator',
       'ltv to cac ratio calculator',
       'customer retention value formula',
       'maximum allowable cac',
     ],
-    tags: ['SaaS', 'Retention', 'CLV/CAC', 'E-Commerce', 'Unit Economics'],
+    tags: ['SaaS', 'Retention', 'LTV/CAC', 'E-Commerce', 'Unit Economics'],
     iconName: 'Users',
     iconBgColor: 'bg-purple-950/80 border border-purple-800/40',
     iconColor: 'text-purple-400',
     tagColor: 'text-purple-700',
     personaImageUrl: '/assets/images/calculators/customer-ltv.webp',
     personaImageFallbackUrl: '/assets/images/calculators/customer-ltv.jpg',
-    personaImageAlt: 'Customer retention analytics dashboard showing lifetime value trends',
+    personaImageAlt: 'Customer retention analytics dashboard showing LTV trends',
     personaRole: 'Customer Success & Retention Director',
     relatedToolIds: ['calc-roas', 'calc-cr-cpa', 'calc-margin', 'calc-breakeven'],
     detailedGuide: {
-      whatIsIt: 'Customer Lifetime Value (LTV or CLV) represents the total gross revenue and net profit an individual customer account generates for your business throughout the duration of their relationship. Benchmarking LTV against Customer Acquisition Cost (CAC) ensures sustainable marketing unit economics.',
+      whatIsIt: 'LTV = Lifetime Value. Customer LTV represents the total gross revenue and net profit an individual customer account generates for your business throughout the duration of their relationship. Benchmarking LTV against Customer Acquisition Cost (CAC) ensures sustainable marketing unit economics.',
       howItWorks: 'Enter your Average Order Value (AOV), monthly purchase frequency, monthly customer churn rate, gross profit margin percentage, and Customer Acquisition Cost (CAC). The calculator computes implied customer lifespan, gross revenue LTV, gross profit LTV, the LTV:CAC ratio, CAC payback horizon, and the recommended maximum CAC under the standard 3:1 benchmark.',
       formulaExplanation: 'Monthly customer revenue equals AOV multiplied by monthly purchase frequency. Customer lifespan in months equals 1 divided by monthly churn rate decimal. Gross LTV multiplies monthly customer revenue by customer lifespan. Gross Profit LTV multiplies Gross LTV by gross profit margin percentage. Recommended Maximum CAC equals Gross Profit LTV divided by 3.',
       formulaMath: `Monthly Revenue per Customer = Average Order Value (AOV) × Monthly Purchase Frequency
 Customer Lifespan (Months) = 1 / (Monthly Churn Rate % / 100)
-Gross Revenue Lifetime Value (LTV) = Monthly Revenue × Customer Lifespan
+Gross Revenue LTV = Monthly Revenue × Customer Lifespan
 
 Gross Profit LTV = Gross Revenue LTV × (Gross Profit Margin % / 100)
 LTV:CAC Ratio = Gross Profit LTV / Customer Acquisition Cost (CAC)
@@ -890,7 +901,8 @@ Where:
     slug: 'salary-tax',
     name: 'Net Salary & Tax Payout',
     fullTitle: 'Net Take-Home Salary & Paycheck Tax Estimator',
-    category: 'PAYROLL',
+    category: 'Payroll',
+    guideArticleSlug: 'salary-to-hourly-and-take-home-pay',
     description: 'Calculate net annual, monthly, bi-weekly, and weekly take-home salary after estimated income tax withholdings and pre-tax deductions.',
     metaDescription: 'Free take-home salary and paycheck tax calculator. Calculate net monthly take-home pay, annual taxes withheld, and bi-weekly paycheck deposits.',
     keywords: [

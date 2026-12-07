@@ -76,8 +76,8 @@ export const CalculatorDisclaimer: React.FC<Props> = ({ domain, className = '' }
         };
       case 'ltv':
         return {
-          title: 'Customer Lifetime Value (LTV) Notice',
-          body: 'LTV models rely on estimated average customer retention lifespans and historical purchase frequency. Cohort churn rates and market shifts can alter real-world customer lifetime value over multi-year horizons.',
+          title: 'Customer LTV Notice',
+          body: 'LTV models rely on estimated average customer retention lifespans and historical purchase frequency. Cohort churn rates and market shifts can alter real-world customer LTV over multi-year horizons.',
         };
       case 'salary':
         return {
