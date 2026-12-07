@@ -4,12 +4,144 @@ import path from 'path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
+import { Resvg } from '@resvg/resvg-js';
 import App from './App';
 import { getAllStaticRoutes, getRouteMetadata, TOOL_ALIAS_MAP, ARTICLE_ALIAS_MAP } from './utils/routeMetadata';
 import { getAbsoluteUrl, SITE_URL, SITE_CONFIG } from './config/site';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
+const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 const TEMPLATE_PATH = path.join(DIST_DIR, 'index.html');
+
+const CANONICAL_FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <clipPath id="om-fav-clip">
+      <circle cx="50" cy="50" r="36.5" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#om-fav-clip)">
+    <rect x="25.5" y="59" width="13" height="32" rx="2.6" fill="#059669" />
+    <rect x="43.5" y="45" width="13" height="46" rx="2.6" fill="#059669" />
+    <rect x="61.5" y="30" width="13" height="61" rx="2.6" fill="#059669" />
+  </g>
+  <circle cx="50" cy="50" r="41" stroke="#0B2440" stroke-width="10" />
+</svg>
+`;
+
+const APPLE_TOUCH_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" fill="#FFFFFF" />
+  <defs>
+    <clipPath id="om-apple-clip">
+      <circle cx="50" cy="50" r="36.5" />
+    </clipPath>
+  </defs>
+  <g transform="translate(10 10) scale(0.8)">
+    <g clip-path="url(#om-apple-clip)">
+      <rect x="25.5" y="59" width="13" height="32" rx="2.6" fill="#059669" />
+      <rect x="43.5" y="45" width="13" height="46" rx="2.6" fill="#059669" />
+      <rect x="61.5" y="30" width="13" height="61" rx="2.6" fill="#059669" />
+    </g>
+    <circle cx="50" cy="50" r="41" stroke="#0B2440" stroke-width="10" />
+  </g>
+</svg>
+`;
+
+const OG_IMAGE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B2440" />
+  <circle cx="1080" cy="90" r="240" fill="#059669" fill-opacity="0.12" />
+  <circle cx="120" cy="560" r="220" fill="#059669" fill-opacity="0.10" />
+  <rect x="64" y="64" width="1072" height="502" rx="32" fill="#0F2E52" stroke="#1E4470" stroke-width="2" />
+  <defs>
+    <clipPath id="om-og-clip">
+      <circle cx="50" cy="50" r="36.5" />
+    </clipPath>
+  </defs>
+  <g transform="translate(128 195) scale(2.4)">
+    <g clip-path="url(#om-og-clip)">
+      <rect x="25.5" y="59" width="13" height="32" rx="2.6" fill="#059669" />
+      <rect x="43.5" y="45" width="13" height="46" rx="2.6" fill="#059669" />
+      <rect x="61.5" y="30" width="13" height="61" rx="2.6" fill="#059669" />
+    </g>
+    <circle cx="50" cy="50" r="41" stroke="#FFFFFF" stroke-width="10" />
+  </g>
+  <text x="415" y="290" fill="#FFFFFF" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="68" font-weight="700">OmniMetrics Hub</text>
+  <text x="415" y="362" fill="#34D399" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="32" font-weight="600">Financial &amp; Business Calculators</text>
+  <text x="415" y="424" fill="#CBD5E1" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="24">12 Free Precision Tools &amp; Formula Guides • omnimetricshub.com</text>
+</svg>
+`;
+
+function buildIcoFromPngs(frames: Array<{ size: number; png: Buffer }>): Buffer {
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0); // Reserved
+  header.writeUInt16LE(1, 2); // Type: 1 = ICO
+  header.writeUInt16LE(frames.length, 4); // Image count
+
+  const dirEntries: Buffer[] = [];
+  let offset = 6 + frames.length * 16;
+
+  for (const frame of frames) {
+    const entry = Buffer.alloc(16);
+    entry.writeUInt8(frame.size >= 256 ? 0 : frame.size, 0); // Width
+    entry.writeUInt8(frame.size >= 256 ? 0 : frame.size, 1); // Height
+    entry.writeUInt8(0, 2); // Color palette
+    entry.writeUInt8(0, 3); // Reserved
+    entry.writeUInt16LE(1, 4); // Color planes
+    entry.writeUInt16LE(32, 6); // Bits per pixel
+    entry.writeUInt32LE(frame.png.length, 8); // Image data size
+    entry.writeUInt32LE(offset, 12); // Offset to image data
+    dirEntries.push(entry);
+    offset += frame.png.length;
+  }
+
+  return Buffer.concat([header, ...dirEntries, ...frames.map((f) => f.png)]);
+}
+
+function renderSvgToPng(svg: string, width: number): Buffer {
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: 'width', value: width },
+  });
+  return Buffer.from(resvg.render().asPng());
+}
+
+function generateBrandFaviconAssets(): void {
+  const icon16 = renderSvgToPng(CANONICAL_FAVICON_SVG, 16);
+  const icon32 = renderSvgToPng(CANONICAL_FAVICON_SVG, 32);
+  const icon48 = renderSvgToPng(CANONICAL_FAVICON_SVG, 48);
+  const faviconIco = buildIcoFromPngs([
+    { size: 16, png: icon16 },
+    { size: 32, png: icon32 },
+    { size: 48, png: icon48 },
+  ]);
+  const faviconPng = renderSvgToPng(CANONICAL_FAVICON_SVG, 64);
+  const appleTouchIcon = renderSvgToPng(APPLE_TOUCH_ICON_SVG, 180);
+  const icon192 = renderSvgToPng(CANONICAL_FAVICON_SVG, 192);
+  const icon512 = renderSvgToPng(CANONICAL_FAVICON_SVG, 512);
+  const ogImagePng = renderSvgToPng(OG_IMAGE_SVG, 1200);
+
+  const outputs: Array<{ relPath: string; data: Buffer | string }> = [
+    { relPath: 'favicon.svg', data: CANONICAL_FAVICON_SVG },
+    { relPath: 'favicon.ico', data: faviconIco },
+    { relPath: 'favicon.png', data: faviconPng },
+    { relPath: 'apple-touch-icon.png', data: appleTouchIcon },
+    { relPath: 'icon-192.png', data: icon192 },
+    { relPath: 'icon-512.png', data: icon512 },
+    { relPath: path.join('assets', 'images', 'logo-icon.png'), data: icon512 },
+    { relPath: path.join('assets', 'images', 'og-image.png'), data: ogImagePng },
+  ];
+
+  for (const targetRoot of [DIST_DIR, PUBLIC_DIR]) {
+    if (!fs.existsSync(targetRoot)) continue;
+    for (const item of outputs) {
+      const fullPath = path.join(targetRoot, item.relPath);
+      fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+      if (typeof item.data === 'string') {
+        fs.writeFileSync(fullPath, item.data, 'utf-8');
+      } else {
+        fs.writeFileSync(fullPath, item.data);
+      }
+    }
+  }
+}
 
 async function prerender() {
   console.log('🚀 Starting OmniMetrics Hub Static Pre-Rendering (SSG)...');
@@ -175,8 +307,12 @@ Sitemap: ${getAbsoluteUrl('/sitemap.xml')}
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf-8');
 
+  // 8. Generate canonical favicon & brand icon files from the new logo mark into dist/ and public/
+  generateBrandFaviconAssets();
+
   console.log(`✅ Successfully pre-rendered ${renderedCount} pages into dist/`);
   console.log(`✅ Synchronized dist/sitemap.xml & public/sitemap.xml (${indexableRoutes.length} live canonical URLs) with ${SITE_URL}`);
+  console.log(`✅ Generated root favicon set (favicon.ico, favicon.svg, favicon.png, apple-touch-icon.png, icon-192.png, icon-512.png) & og-image.png`);
 }
 
 function escapeHtml(str: string): string {

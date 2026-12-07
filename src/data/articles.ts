@@ -552,11 +552,11 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         heading: '3. UK Statutory Fixed Recovery Compensation Tiers (Worked Examples at 12.80% p.a.)',
         content: 'Under the UK Late Payment of Commercial Debts (Interest) Act 1998, creditors may claim tiered fixed recovery fees per overdue B2B invoice in GBP. Every example below is calculated consistently at an illustrative statutory rate of 12.80% per annum (e.g., 4.80% Bank of England base rate + 8.0%; check the official Bank of England reference rate for the active 6-month statutory period):',
         table: {
-          headers: ['UK Overdue Invoice Tier (GBP)', 'UK Statutory Compensation Fee', 'Illustrative Annual Rate (Base + 8%)', 'Worked Example at 12.80% p.a.'],
+          headers: ['UK Overdue Invoice Tier (GBP)', 'UK Statutory Compensation Fee', 'Illustrative Annual Rate (Base + 8%)', 'Worked Example at 12.80% p.a.', 'Total Debt Owed'],
           rows: [
-            ['Under £1,000', '£40.00 fixed', '12.80% p.a. (example)', '£600 invoice 45 days late: £40.00 fee + £9.47 interest'],
-            ['£1,000 to £9,999.99', '£70.00 fixed', '12.80% p.a. (example)', '£5,000 invoice 60 days late: £70.00 fee + £105.21 interest'],
-            ['£10,000 or more', '£100.00 fixed', '12.80% p.a. (example)', '£25,000 invoice 30 days late: £100.00 fee + £263.01 interest'],
+            ['Under £1,000', '£40.00 fixed', '12.80% p.a. (example)', '£600 invoice 45 days late: £40.00 fee + £9.47 interest', '£649.47'],
+            ['£1,000 to £9,999.99', '£70.00 fixed', '12.80% p.a. (example)', '£5,000 invoice 60 days late: £70.00 fee + £105.21 interest', '£5,175.21'],
+            ['£10,000 or more', '£100.00 fixed', '12.80% p.a. (example)', '£25,000 invoice 30 days late: £100.00 fee + £263.01 interest', '£25,363.01'],
           ],
         },
       },
