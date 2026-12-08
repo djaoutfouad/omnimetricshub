@@ -1,2 +1,3 @@
 # OmniMetrics Hub - Authorized Digital Sellers (ads.txt)
 # Official publisher entries will be added upon Google AdSense account approval.
+google.com, pub-1709118459052285, DIRECT, f08c47fec0942fa0
