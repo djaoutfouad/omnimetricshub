@@ -120,23 +120,34 @@ export const AboutPage: React.FC = () => {
 
         {/* In-Depth Philosophy */}
         <article className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-9 space-y-6 text-slate-800">
-          <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <Compass className="w-5 h-5 text-emerald-700" />
-              <span>Who Runs This Site</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              OmniMetrics Hub was founded and is edited by Fouad D., an independent web publisher who builds free online calculators for business owners, freelancers, and marketers.
-            </p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Contact:{' '}
-              <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="text-emerald-700 font-semibold underline hover:text-emerald-800 transition"
-              >
-                {SITE_CONFIG.contactEmail}
-              </a>
-            </p>
+          <section className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+            <img
+              src="/assets/images/fouad-owner-photo.jpg"
+              alt="Fouad D., Founder & Editor of OmniMetrics Hub"
+              width={324}
+              height={404}
+              loading="lazy"
+              decoding="async"
+              className="w-36 sm:w-44 h-auto rounded-2xl border border-slate-200/90 shadow-xs shrink-0"
+            />
+            <div className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                <Compass className="w-5 h-5 text-emerald-700" />
+                <span>Who Runs This Site</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                OmniMetrics Hub was founded and is edited by Fouad D., an independent web publisher who builds free online calculators for business owners, freelancers, and marketers.
+              </p>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Contact:{' '}
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="text-emerald-700 font-semibold underline hover:text-emerald-800 transition"
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>
+              </p>
+            </div>
           </section>
 
           <section className="space-y-3 pt-4 border-t border-slate-100">
