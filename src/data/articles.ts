@@ -59,7 +59,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. Step-by-Step Mathematical Walkthrough',
-        content: 'Suppose you wish to receive an exact net sum of $1,000.00 via standard US Stripe (2.9% + $0.30, worked example in USD):\n\nStep 1: Identify variables: Target = $1,000.00, Fixed Fee = $0.30, Rate = 0.029\nStep 2: Add numerator: $1,000.00 + $0.30 = $1,000.30\nStep 3: Calculate denominator: 1 - 0.029 = 0.971\nStep 4: Divide: $1,000.30 / 0.971 = $1,030.18\n\nVerification Check:\nStripe fee on $1,030.18 = ($1,030.18 × 0.029) + $0.30 = $29.88 + $0.30 = $30.18.\nNet Payout to Merchant = $1,030.18 - $30.18 = $1,000.00 exactly.',
+        content: 'Suppose you wish to receive an exact net sum of $750.00 via standard US Stripe (2.9% + $0.30, worked example in USD):\n\nStep 1: Identify variables: Target = $750.00, Fixed Fee = $0.30, Rate = 0.029\nStep 2: Add numerator: $750.00 + $0.30 = $750.30\nStep 3: Calculate denominator: 1 - 0.029 = 0.971\nStep 4: Divide: $750.30 / 0.971 = $772.71\n\nVerification Check:\nStripe fee on $772.71 = ($772.71 × 0.029) + $0.30 = $22.41 + $0.30 = $22.71.\nNet Payout to Merchant = $772.71 - $22.71 = $750.00 exactly.',
         bulletPoints: [
           'Specify gross-up payment terms in consulting contracts or enterprise sales agreements when clients pay via credit card (where permitted by local surcharge rules).',
           'For international clients, factor in cross-border assessment fees (often around 1.0% – 1.5%, though exact fees vary by processor).',
@@ -117,7 +117,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. The Classic 50% "Margin Trap"',
-        content: 'The most frequent mistake made by new e-commerce store owners is wanting a 50% profit margin and multiplying product cost by 1.5. If an item costs $50 to manufacture and is sold for $75, your markup is 50%, but your actual margin is only 33.3% ($25 profit / $75 revenue). To attain a true 50% margin, you must double the cost to $100.\n\nWorked example in USD.',
+        content: 'The most frequent mistake made by new e-commerce store owners is wanting a 50% profit margin and multiplying product cost by 1.5. If a candle costs $36 to make and is sold for $54, your markup is 50%, but your actual margin is only 33.3% ($18 profit / $54 revenue). To attain a true 50% margin, you must double the cost to $72.\n\nWorked example in USD.',
         bulletPoints: [
           'Keystone pricing in retail refers to a 100% markup (Cost × 2), yielding an exact 50% gross profit margin.',
           'Typical gross margins vary widely by industry and business model: digital products and SaaS often sustain 70%–85%+ margins, while physical consumer goods commonly fall around 40%–60% (estimates vary by category).',
@@ -916,11 +916,1152 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       },
     ],
   },
+  {
+    id: 'article-17',
+    slug: 'stripe-fee-on-1000',
+    title: 'How Much Does Stripe Take From $1,000?',
+    category: 'PAYMENTS',
+    readTime: '',
+    snippet: 'On standard US pricing for an online domestic card payment, Stripe takes $29.30 from a $1,000 payment and you keep $970.70. Here is the fee at common amounts and the amount to charge to receive exactly $1,000.',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PAYMENTS,
+    relatedToolIds: ['calc-fees', 'calc-margin'],
+    relatedArticleSlugs: ['paypal-vs-stripe-fees-on-500', 'payment-gateway-fees-compared'],
+    publishedDate: '21 December 2026',
+    lastReviewedDate: '21 December 2026',
+    sources: [{ label: 'Stripe official pricing (US), checked 20 December 2026', url: 'https://stripe.com/pricing' }],
+    disclaimer: 'Fees checked against Stripe published US pricing on 20 December 2026. This page is general information, not financial advice.',
+    faqs: [
+      { q: 'How much does Stripe take from $1,000?', a: 'On standard US online domestic card pricing of 2.9% + $0.30, Stripe takes $29.30 and you keep $970.70.' },
+      { q: 'What should I charge to receive exactly $1,000?', a: 'Charge $1,030.18 using the formula (amount you want + $0.30) divided by 0.971, where surcharging is permitted.' },
+      { q: 'Why is the effective rate higher on small payments?', a: 'The fixed $0.30 is a larger share of a small payment: it makes the effective rate 5.9% on $10 but 2.93% on $1,000.' },
+    ],
+    sections: [
+      { heading: 'Short answer', content: 'On standard US pricing for an online domestic card payment, Stripe takes $29.30 from a $1,000 payment, and you keep $970.70.\n\nThat is 2.9% of $1,000 ($29.00) plus the fixed $0.30 per successful transaction. Use our Payment Gateway Fees Calculator at /tools/payment-gateway-fees/ to work out your own amount.' },
+      { heading: 'The fee at common amounts', content: 'Notice the fixed $0.30 hurts small payments most: on $10 the effective rate is 5.9%, while on $1,000 it is 2.93%.', table: { headers: ['Customer pays', 'Stripe fee (2.9% + $0.30)', 'You keep'], rows: [['$10','$0.59','$9.41'],['$50','$1.75','$48.25'],['$100','$3.20','$96.80'],['$250','$7.55','$242.45'],['$500','$14.80','$485.20'],['$1,000','$29.30','$970.70'],['$2,500','$72.80','$2,427.20'],['$5,000','$145.30','$4,854.70']] } },
+      { heading: 'Want to receive exactly $1,000?', content: 'Charge $1,030.18. The formula is (amount you want + $0.30) divided by 0.971. For exactly $100 in your account, charge $103.30.\n\nBefore adding the fee on top of your price, check the card-network rules and your local law — surcharging is restricted in some places. Many sellers simply build the fee into their price instead.', formula: 'Charge amount = (Amount you want to keep + $0.30) / 0.971' },
+      { heading: 'When the fee is higher', content: 'The 2.9% + $0.30 rate is Stripe standard US pricing for online payments with a domestic card. It goes up when the card is international (+1.5%), currency conversion is needed (+1%), or the card number is entered manually (+0.5%). Rates differ by country and by payment method, so check your own Stripe pricing page before quoting a client.', bulletPoints: ['International card: +1.5%', 'Currency conversion: +1%', 'Manually entered card: +0.5%'] },
+      { heading: 'Work out your own amount', content: 'Use the free Payment Gateway Fees Calculator on OmniMetrics Hub: enter the amount, pick the gateway, and see the fee and what you actually keep — including the amount to charge if you want an exact payout. No sign-up.' },
+    ],
+  },
+  {
+    id: 'article-18',
+    slug: 'paypal-vs-stripe-fees-on-500',
+    title: 'PayPal vs Stripe Fees on $500: Which Costs Less?',
+    category: 'PAYMENTS',
+    readTime: '',
+    snippet: 'On a $500 US domestic online payment, Stripe standard pricing costs $14.80 and you keep $485.20, while PayPal standard pricing costs $17.94 and you keep $482.06 — a $3.14 difference.',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PAYMENTS,
+    relatedToolIds: ['calc-fees', 'calc-margin', 'calc-freelance'],
+    relatedArticleSlugs: ['stripe-fee-on-1000', 'payment-gateway-fees-breakdown'],
+    publishedDate: '21 December 2026',
+    lastReviewedDate: '21 December 2026',
+    sources: [
+      { label: 'Stripe official pricing (US), checked 21 December 2026', url: 'https://stripe.com/pricing' },
+      { label: 'PayPal merchant fees (US), checked 21 December 2026', url: 'https://www.paypal.com/us/webapps/mpp/merchant-fees' },
+    ],
+    disclaimer: 'Standard published US domestic online rates checked 21 December 2026. Your account, country, payment method and card type can change the fee.',
+    faqs: [
+      { q: 'Which is cheaper on $500, PayPal or Stripe?', a: 'At the standard US rates used here, Stripe costs $14.80 and PayPal costs $17.94, so Stripe is $3.14 cheaper on $500.' },
+      { q: 'What do I charge to receive exactly $500?', a: 'Charge $515.24 through Stripe or $518.59 through PayPal at these rates, where passing the fee on is permitted.' },
+      { q: 'Are these rates the same in every country?', a: 'No. Both providers publish country-specific pricing, and international cards and currency conversion usually add percentage points.' },
+    ],
+    sections: [
+      { heading: 'Direct answer', content: 'On a $500 payment at standard published US domestic online rates, Stripe costs less. Stripe charges 2.9% + $0.30, which is $14.50 + $0.30 = $14.80, so you keep $485.20. PayPal charges 3.49% + $0.49, which is $17.45 + $0.49 = $17.94, so you keep $482.06. The difference is $3.14 on this one payment. That sounds small until you repeat it: a freelancer or store taking twenty $500 payments a month would keep about $62.80 more per month at the Stripe rate, before any other costs. Fees are not the only reason to choose a payment provider — checkout conversion, payout speed, dispute handling and where your customers already have accounts all matter — but the fee itself is the one part you can calculate exactly before you decide, and that is what this page does.' },
+      { heading: 'The $500 calculation, step by step', content: 'Both fees have the same shape: a percentage of the amount the customer pays, plus a fixed fee per successful transaction. For Stripe, multiply $500 by 0.029 to get $14.50, then add $0.30 for a total fee of $14.80 and a payout of $485.20. For PayPal, multiply $500 by 0.0349 to get $17.45, then add $0.49 for a total fee of $17.94 and a payout of $482.06. Notice that the percentage part creates most of the gap: the rate difference is 0.59 percentage points, which is $2.95 on $500, and the fixed-fee difference adds another $0.19. On larger payments the percentage gap matters even more, while on very small payments the fixed fee is the bigger burden for both providers.', formula: 'Fee = (Amount × Percentage rate) + Fixed fee\nYou keep = Amount − Fee', table: { headers: ['Provider (US standard)', 'Rate', 'Fee on $500', 'You keep'], rows: [['Stripe','2.9% + $0.30','$14.80','$485.20'],['PayPal','3.49% + $0.49','$17.94','$482.06'],['Difference','—','$3.14 less with Stripe','—']] } },
+      { heading: 'What to charge to receive exactly $500', content: 'Sometimes the question runs the other way: you have agreed a $500 fee and want $500 to land in your account. Adding the percentage on top does not work, because the provider charges its percentage on the new, larger amount too. The correct method is the gross-up formula: divide the amount you want plus the fixed fee by one minus the percentage rate. For Stripe that is ($500 + $0.30) / 0.971 = $515.24. For PayPal it is ($500 + $0.49) / 0.9651 = $518.59. Before charging a client extra for card payment, check card-network rules and your local law, because surcharging is restricted in some places and for some payment methods. Many businesses simply build an allowance for fees into their normal prices instead, which avoids the conversation entirely.', formula: 'Charge amount = (Amount you want to keep + Fixed fee) / (1 − Percentage rate)' },
+      { heading: 'When the standard rate does not apply', content: 'The rates above are the standard published US rates for domestic online payments, checked on 21 December 2026. Real fees can be higher. International cards usually add a percentage point or more, currency conversion adds another charge, and manually keyed card numbers cost extra because the fraud risk is higher. PayPal also has different rates for some checkout products, invoicing, and payments funded in particular ways, and Stripe has separate pricing for in-person payments, ACH debits and additional services such as billing and fraud tools. If most of your customers are outside the United States, look up both providers pricing for your own country and your customers countries before comparing, because the ranking can change. Our Payment Gateway Fees Calculator lets you enter your own percentage and fixed fee, so you can model the exact rate on your account rather than the headline rate.', bulletPoints: ['International cards and currency conversion usually add percentage points.', 'In-person, ACH and invoicing products often have different rates.', 'Always compare using your own country pricing pages.'] },
+      { heading: 'How to decide', content: 'Start with the arithmetic: run your typical payment size through the Payment Gateway Fees Calculator at /tools/payment-gateway-fees/ for both providers and look at what you keep, not just the headline percentage. Then weigh the things arithmetic cannot capture. If your customers already trust and use PayPal, offering it may win sales that a cheaper checkout would lose. If you sell subscriptions or need detailed developer control, Stripe tooling may matter more than a few dollars of fees. Many businesses offer both and let the customer choose, accepting the higher fee on some orders in exchange for not losing them. Whatever you choose, revisit the numbers when your average order value changes: a rate that is fine at $500 can be painful at $15, where the fixed fee dominates, and almost invisible at $5,000, where the percentage is nearly everything.' },
+    ],
+  },
+  {
+    id: 'article-19',
+    slug: 'break-even-roas-calculator-guide',
+    title: 'Break-Even ROAS Calculator: The Number Your Ads Must Beat',
+    category: 'MARKETING',
+    readTime: '',
+    snippet: 'Your break-even ROAS is 1 divided by your gross margin: at 25% margin you need 4.00x, at 40% you need 2.50x, and at 60% you need 1.67x before ads make money.',
+    tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+    relatedToolIds: ['calc-roas', 'calc-margin', 'calc-breakeven'],
+    relatedArticleSlugs: ['how-to-calculate-roas', 'what-is-a-good-roas'],
+    publishedDate: '21 December 2026',
+    lastReviewedDate: '21 December 2026',
+    disclaimer: 'Worked examples in USD. Gross margin here means margin before ad spend; include shipping, fees and returns in your own margin for a stricter threshold.',
+    faqs: [
+      { q: 'How do I calculate break-even ROAS?', a: 'Divide 1 by your gross margin as a decimal. A 40% margin gives 1 / 0.40 = 2.50x.' },
+      { q: 'Is a 3x ROAS always profitable?', a: 'No. At a 25% gross margin your break-even ROAS is 4.00x, so 3x still loses money before other costs.' },
+      { q: 'What costs belong in the margin?', a: 'Product cost, shipping you pay, payment fees, packaging and expected returns. The more complete the margin, the more honest the threshold.' },
+    ],
+    sections: [
+      { heading: 'Direct answer', content: 'Your break-even ROAS is 1 divided by your gross margin. If your gross margin is 25%, you need a ROAS of 4.00x just to break even. At a 40% margin you need 2.50x. At a 60% margin you need only 1.67x. This is why comparing ROAS numbers between businesses is meaningless without the margin: a 3x ROAS is comfortably profitable for a digital product with a 60% margin and a money-loser for a store working on a 25% margin. Before you judge any campaign, calculate the one number it must beat. Our ROAS calculator at /tools/roas-calculator/ does this from your revenue and ad spend, and the profit margin calculator at /tools/profit-margin/ gives you the margin to start from.' },
+      { heading: 'The formula and where it comes from', content: 'ROAS is revenue divided by ad spend. Gross profit is revenue multiplied by gross margin. A campaign breaks even when gross profit exactly covers ad spend, that is when revenue × margin = ad spend. Rearranging, revenue / ad spend = 1 / margin, and revenue / ad spend is ROAS. So break-even ROAS = 1 / gross margin, with the margin written as a decimal. The margin must be measured before ad spend but after the direct costs of the sale: product cost, shipping you absorb, packaging, payment processing fees and an allowance for returns. If you leave those costs out, your margin looks bigger than it is, your break-even ROAS looks lower than it is, and you will scale campaigns that quietly lose money.', formula: 'Break-Even ROAS = 1 / Gross Margin (as a decimal)\nExample: 1 / 0.40 = 2.50x', table: { headers: ['Gross margin', 'Break-even ROAS', 'At 3.00x ROAS'], rows: [['25%','4.00x','Losing money'],['40%','2.50x','Profitable before overheads'],['60%','1.67x','Profitable before overheads']] } },
+      { heading: 'Worked example', content: 'Suppose you sell a product for $80. The product costs $38, shipping you pay costs $7, packaging is $2 and payment fees are about $2.60, so direct costs total $49.60 and gross profit is $30.40 per order. Your gross margin is $30.40 / $80 = 38%. Your break-even ROAS is 1 / 0.38 = 2.63x. Now suppose a campaign spends $1,000 and brings in $3,000 of revenue, a 3.00x ROAS. Gross profit on that revenue is $3,000 × 38% = $1,140. Subtract the $1,000 ad spend and the campaign contributed $140 before rent, salaries and software. If the same campaign had returned only $2,400, a 2.40x ROAS that still sounds respectable, gross profit would be $912 and the campaign would have lost $88. The threshold, not the headline ROAS, tells you which side of the line you are on.' },
+      { heading: 'Common mistakes', content: 'The first mistake is using markup instead of margin. A 100% markup is a 50% margin, and using 100% in the formula would tell you a 1.00x ROAS breaks even, which is wrong by a factor of two. The second mistake is forgetting returns and refunds: if 10% of orders come back, your effective revenue and margin are both lower. The third is judging a campaign on platform-reported ROAS alone when attribution windows overlap between channels, double-counting the same sale. A useful cross-check is blended ROAS, sometimes called marketing efficiency ratio: total store revenue divided by total ad spend across all channels. It is less precise per campaign but harder to fool. Finally, remember break-even means zero contribution: a campaign exactly at break-even ROAS pays for its ads and product costs but contributes nothing to overheads or profit, so your target should sit comfortably above the threshold.', bulletPoints: ['Use margin, not markup, in the formula.', 'Include shipping, fees, packaging and returns in direct costs.', 'Set your target above break-even, not on it.'] },
+      { heading: 'Put it into practice', content: 'Work out your margin per product with the profit margin calculator, divide 1 by that margin to get your break-even ROAS, and write the number where you will see it before opening your ads manager. Then check each campaign against it with the ROAS calculator. If a campaign sits below the threshold, you have three levers: raise prices or margin, improve the campaign so revenue per dollar of spend rises, or stop spending. If it sits well above, you can test increasing budget in small steps while watching whether ROAS holds. Revisit the threshold whenever product costs, shipping rates or prices change, because a margin that slips from 40% to 32% moves your break-even ROAS from 2.50x to 3.13x, and campaigns that used to be safe may no longer be.' },
+    ],
+  },
+{
+  "id": "article-20",
+  "slug": "stripe-fee-gross-up-receive-100",
+  "title": "Stripe Fee Gross-Up: What to Charge to Receive $100",
+  "category": "PAYMENTS",
+  "readTime": "",
+  "snippet": "To receive exactly $100 through Stripe at standard US pricing, charge $103.30 — not $103.20, because the fee applies to the larger amount too.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PAYMENTS,
+  "relatedToolIds": [
+    "calc-fees",
+    "calc-margin"
+  ],
+  "relatedArticleSlugs": [
+    "stripe-fee-on-1000",
+    "paypal-vs-stripe-fees-on-500"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "sources": [
+    {
+      "label": "Stripe official pricing (US), checked 21 December 2026",
+      "url": "https://stripe.com/pricing"
+    }
+  ],
+  "disclaimer": "Standard US pricing checked 21 December 2026. General information, not financial or legal advice.",
+  "faqs": [
+    {
+      "q": "What do I charge to receive $100 after Stripe fees?",
+      "a": "Charge $103.30 at 2.9% + $0.30 standard US pricing."
+    },
+    {
+      "q": "Why is adding $3.20 not enough?",
+      "a": "Stripe charges 2.9% on the new total as well, so you would keep slightly less than $100."
+    },
+    {
+      "q": "Can I pass the fee to customers?",
+      "a": "Only where card rules and local law allow surcharging; many sellers build fees into prices instead."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "To receive exactly $100 after Stripe standard US fee of 2.9% + $0.30, charge $103.30. Check: 2.9% of $103.30 is $3.00 (rounded), plus $0.30 gives a $3.30 fee, leaving $100.00. Simply adding the $3.20 fee on $100 gives $103.20, but Stripe then charges 2.9% of $103.20, which is $2.99, plus $0.30, a $3.29 fee, leaving $99.91. The nine-cent gap is small on one sale and real money across thousands of sales."
+    },
+    {
+      "heading": "The gross-up formula",
+      "content": "Divide the amount you want to keep, plus the fixed fee, by one minus the percentage rate. The formula works for any gateway once you know its percentage and fixed fee. Our Payment Gateway Fees Calculator at /tools/payment-gateway-fees/ performs this gross-up for you.",
+      "formula": "Charge = (Amount to keep + $0.30) / (1 - 0.029)",
+      "table": {
+        "headers": [
+          "You want to keep",
+          "Charge",
+          "Fee"
+        ],
+        "rows": [
+          [
+            "$50",
+            "$51.80",
+            "$1.80"
+          ],
+          [
+            "$100",
+            "$103.30",
+            "$3.30"
+          ],
+          [
+            "$250",
+            "$257.78",
+            "$7.78"
+          ],
+          [
+            "$500",
+            "$515.24",
+            "$15.24"
+          ],
+          [
+            "$1,000",
+            "$1,030.18",
+            "$30.18"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "A consultant agrees a $250 fee and wants $250 to land in the account. Charge = ($250 + $0.30) / 0.971 = $257.78. Stripe fee on $257.78 is $7.48 + $0.30 = $7.78, leaving $250.00. If instead she charged $250 flat, the fee would be $7.25 + $0.30 = $7.55 and she would keep $242.45. The choice is not really about arithmetic; it is about who absorbs the cost of card payment. Quoting one all-in price and building an allowance for fees into it is usually cleaner than adding a visible surcharge, and in some places surcharging is restricted by law or card-network rules."
+    },
+    {
+      "heading": "Before you surcharge",
+      "content": "Check three things: your local law, the card-network rules for the cards you accept, and your contract with the client. If any of them forbids passing the fee on, build it into your price instead. Also remember international cards and currency conversion raise the percentage, so a gross-up based on the domestic rate will fall short on those payments.",
+      "bulletPoints": [
+        "Verify surcharging rules before adding fees on top.",
+        "Use your own account rate, not only the headline rate.",
+        "Revisit prices when your average payment size changes."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-21",
+  "slug": "roas-3x-vs-4x-profit",
+  "title": "ROAS 3x vs 4x: What the Difference Means in Profit",
+  "category": "MARKETING",
+  "readTime": "",
+  "snippet": "At a 40% gross margin and $1,000 ad spend, 3x ROAS contributes $200 before overheads while 4x contributes $600 — three times the profit, not one third more.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+  "relatedToolIds": [
+    "calc-roas",
+    "calc-margin",
+    "calc-breakeven"
+  ],
+  "relatedArticleSlugs": [
+    "break-even-roas-calculator-guide",
+    "how-to-calculate-roas"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Worked examples in USD; margin is before ad spend.",
+  "faqs": [
+    {
+      "q": "How much profit is 3x ROAS?",
+      "a": "It depends on margin. At 40% margin on $3,000 revenue from $1,000 spend, gross profit is $1,200 and contribution after ads is $200."
+    },
+    {
+      "q": "Is 4x ROAS good?",
+      "a": "At most margins yes, but a 20% margin business breaks even at 5x, so 4x would still lose money."
+    },
+    {
+      "q": "Why does profit jump so fast?",
+      "a": "Ad spend is fixed in the comparison, so extra gross profit falls straight to contribution."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "Suppose your gross margin is 40% and you spend $1,000 on ads. At 3x ROAS you make $3,000 revenue, $1,200 gross profit, and $200 contribution after ad spend. At 4x ROAS you make $4,000 revenue, $1,600 gross profit, and $600 contribution. Revenue rose by one third, but contribution tripled, because the $1,000 ad bill stayed the same while every extra sale carried its margin with it. This leverage works in reverse too: slipping from 3x to 2.5x at a 40% margin takes contribution from $200 to zero."
+    },
+    {
+      "heading": "The comparison in numbers",
+      "content": "Break-even ROAS at a 40% margin is 1 / 0.40 = 2.50x. Everything above that line is contribution; everything below it is a loss before overheads. Use the ROAS calculator at /tools/roas-calculator/ with your own spend and revenue.",
+      "formula": "Contribution = (Revenue x Gross Margin) - Ad Spend",
+      "table": {
+        "headers": [
+          "ROAS",
+          "Revenue on $1,000 spend",
+          "Gross profit at 40%",
+          "Contribution"
+        ],
+        "rows": [
+          [
+            "2.50x",
+            "$2,500",
+            "$1,000",
+            "$0"
+          ],
+          [
+            "3.00x",
+            "$3,000",
+            "$1,200",
+            "$200"
+          ],
+          [
+            "4.00x",
+            "$4,000",
+            "$1,600",
+            "$600"
+          ],
+          [
+            "5.00x",
+            "$5,000",
+            "$2,000",
+            "$1,000"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example with a thinner margin",
+      "content": "Now take a store with a 25% gross margin. Break-even ROAS is 4.00x. At 3x on $1,000 spend, revenue is $3,000, gross profit is $750, and the campaign loses $250 before overheads. At 4x it exactly breaks even. At 5x it contributes $250. The same ROAS numbers that looked healthy for the 40% margin business are marginal here, which is why no universal good ROAS exists. Your margin sets the bar; the campaign only tells you whether you cleared it."
+    },
+    {
+      "heading": "What to do with this",
+      "content": "Calculate your margin honestly, including shipping, packaging, payment fees and returns, then set your target ROAS comfortably above break-even to leave room for overheads and profit. When a campaign beats the target, scale budget in small steps and watch whether ROAS holds. When it misses, improve the offer, the landing page or the margin before spending more.",
+      "bulletPoints": [
+        "Margin first, ROAS second.",
+        "Small ROAS changes near break-even swing profit hard.",
+        "Recompute when costs or prices change."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-22",
+  "slug": "50-percent-markup-not-50-percent-margin",
+  "title": "50% Markup Is Not 50% Margin — Here Is the Math",
+  "category": "PRICING",
+  "readTime": "",
+  "snippet": "A 50% markup on a $60 cost gives a $90 price and only a 33.3% margin. For a true 50% margin you must charge $120.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PRICING,
+  "relatedToolIds": [
+    "calc-margin",
+    "calc-breakeven"
+  ],
+  "relatedArticleSlugs": [
+    "margin-vs-markup-guide",
+    "how-to-price-a-product"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Worked examples in USD.",
+  "faqs": [
+    {
+      "q": "What margin does a 50% markup give?",
+      "a": "33.3%: profit $30 on a $90 price."
+    },
+    {
+      "q": "What markup gives a 50% margin?",
+      "a": "A 100% markup: double the cost."
+    },
+    {
+      "q": "Which should I use?",
+      "a": "Either, if you know which one you are using. Margin is easier to compare with costs stated as a share of revenue."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "Markup and margin measure the same profit against different bases. Markup divides profit by cost. Margin divides profit by selling price. Take a product that costs $60. A 50% markup adds $30 and sets the price at $90. Profit is $30, but margin is $30 / $90 = 33.3%, not 50%. To earn a true 50% margin on a $60 cost, the price must be $120, which is a 100% markup. Confusing the two is one of the most common and most expensive pricing errors in small business."
+    },
+    {
+      "heading": "The two formulas",
+      "content": "Price from markup multiplies cost. Price from target margin divides cost. Our profit margin calculator at /tools/profit-margin/ converts between them instantly.",
+      "formula": "Price (markup) = Cost x (1 + Markup %)\nPrice (margin) = Cost / (1 - Margin %)",
+      "table": {
+        "headers": [
+          "Cost $60",
+          "Price",
+          "Profit",
+          "Margin"
+        ],
+        "rows": [
+          [
+            "50% markup",
+            "$90",
+            "$30",
+            "33.3%"
+          ],
+          [
+            "100% markup",
+            "$120",
+            "$60",
+            "50.0%"
+          ],
+          [
+            "150% markup",
+            "$150",
+            "$90",
+            "60.0%"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Why it matters in money",
+      "content": "Suppose you plan prices assuming a 50% margin but actually apply a 50% markup. On every $90 sale you expected $45 of gross profit and receive $30. Across 1,000 sales that is $15,000 of expected profit that never arrives, while rent, ads and wages were budgeted against it. The error also distorts break-even: fixed costs divided by a contribution you overestimated gives a sales target that is too low, so you can hit your target and still lose money."
+    },
+    {
+      "heading": "A safe habit",
+      "content": "State which one you mean every time: 50% markup on cost, or 50% margin on price. When a supplier or a course quotes a percentage, ask which base it uses. Then verify with the calculator before printing prices.",
+      "bulletPoints": [
+        "Markup is measured on cost.",
+        "Margin is measured on price.",
+        "Margin is always the smaller number for the same profit."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-23",
+  "slug": "units-to-cover-5000-fixed-costs",
+  "title": "How Many Units Must You Sell to Cover $5,000 in Fixed Costs?",
+  "category": "PRICING",
+  "readTime": "",
+  "snippet": "With a $50 price and $30 variable cost, each unit contributes $20, so you must sell 250 units to cover $5,000 of fixed costs.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PRICING,
+  "relatedToolIds": [
+    "calc-breakeven",
+    "calc-margin"
+  ],
+  "relatedArticleSlugs": [
+    "how-to-calculate-break-even",
+    "50-percent-markup-not-50-percent-margin"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Worked examples in USD.",
+  "faqs": [
+    {
+      "q": "How is break-even units calculated?",
+      "a": "Fixed costs divided by contribution per unit: $5,000 / $20 = 250 units."
+    },
+    {
+      "q": "What revenue is that?",
+      "a": "250 units at $50 is $12,500 of revenue."
+    },
+    {
+      "q": "What if price rises to $55?",
+      "a": "Contribution becomes $25 and break-even falls to 200 units."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "Divide fixed costs by contribution per unit. If you sell at $50 and each unit costs $30 in variable costs, contribution is $20. Covering $5,000 of fixed costs needs $5,000 / $20 = 250 units, which is $12,500 of revenue. Sell 251 units and the business starts making operating profit; sell 200 and it loses $1,000. Our break-even calculator at /tools/break-even/ does this for any combination."
+    },
+    {
+      "heading": "The formula",
+      "content": "Fixed costs are the bills you pay even at zero sales: rent, salaries, software, insurance. Variable costs rise with each unit: product, packaging, shipping you absorb, payment fees.",
+      "formula": "Break-Even Units = Fixed Costs / (Price - Variable Cost per Unit)",
+      "table": {
+        "headers": [
+          "Price",
+          "Variable cost",
+          "Contribution",
+          "Units to cover $5,000"
+        ],
+        "rows": [
+          [
+            "$45",
+            "$30",
+            "$15",
+            "334 units"
+          ],
+          [
+            "$50",
+            "$30",
+            "$20",
+            "250 units"
+          ],
+          [
+            "$55",
+            "$30",
+            "$25",
+            "200 units"
+          ],
+          [
+            "$50",
+            "$25",
+            "$25",
+            "200 units"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "A small workshop pays $5,000 a month in rent, one salary and software. It sells a product at $50 with $30 of materials, packaging and fees per unit. Contribution is $20, so break-even is 250 units a month, roughly 9 units a day over 28 selling days. If the owner negotiates materials down so variable cost falls to $25, contribution rises to $25 and break-even falls to 200 units. A $5 cost saving is worth as much as a $5 price rise here, and often easier to win."
+    },
+    {
+      "heading": "Watch the assumptions",
+      "content": "Break-even assumes price and variable cost stay constant and that everything produced is sold. Discounts, returns and waste all reduce real contribution. Recalculate whenever a major cost changes, and treat break-even as a floor to clear with room to spare, not a target to aim at exactly.",
+      "bulletPoints": [
+        "Include payment fees in variable cost.",
+        "Round units up; you cannot sell part of a unit.",
+        "Fixed costs step up when you hire or expand."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-24",
+  "slug": "freelance-75-hour-salary",
+  "title": "Freelance Rate to Salary: What $75 an Hour Really Means",
+  "category": "FREELANCE",
+  "readTime": "",
+  "snippet": "$75 an hour at 1,000 billable hours is $75,000 of revenue before tax, costs and unpaid time — not a $75,000 salary.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FREELANCE,
+  "relatedToolIds": [
+    "calc-freelance",
+    "calc-salary"
+  ],
+  "relatedArticleSlugs": [
+    "freelancer-pricing-formula",
+    "salary-to-hourly-and-take-home-pay"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Illustrative figures in USD; tax depends on country and status.",
+  "faqs": [
+    {
+      "q": "What salary is $75 an hour?",
+      "a": "At 1,000 billable hours it is $75,000 revenue; after tax and business costs, take-home is far lower."
+    },
+    {
+      "q": "Why not multiply by 2,080 hours?",
+      "a": "Freelancers cannot bill every working hour; marketing, admin and holidays are unpaid."
+    },
+    {
+      "q": "How many billable hours is realistic?",
+      "a": "Many freelancers bill 800 to 1,200 hours a year; use your own tracked number."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "$75 an hour sounds like a strong salary until you count billable hours. Employees are paid for roughly 2,080 hours a year including holidays and sick days. A freelancer bills only the hours clients pay for. At 1,000 billable hours, $75 an hour produces $75,000 of revenue. From that come income tax, health insurance, retirement saving, software, equipment and the unpaid hours spent marketing and doing admin. The rate is not the salary; it is the top line of a small business."
+    },
+    {
+      "heading": "From rate to revenue",
+      "content": "Our freelance rate calculator at /tools/freelance-rate/ works backwards from the income you need to the rate you must charge.",
+      "formula": "Annual Revenue = Hourly Rate x Billable Hours",
+      "table": {
+        "headers": [
+          "Billable hours",
+          "Revenue at $75/hour"
+        ],
+        "rows": [
+          [
+            "800 hours",
+            "$60,000"
+          ],
+          [
+            "1,000 hours",
+            "$75,000"
+          ],
+          [
+            "1,200 hours",
+            "$90,000"
+          ],
+          [
+            "1,500 hours",
+            "$112,500"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "Suppose a designer bills 1,000 hours at $75, earning $75,000. Business costs are $6,000, leaving $69,000 before tax. If tax and social charges take an effective 25% of that, take-home is about $51,750. Compare an employee on a $60,000 salary whose employer also pays payroll taxes, insurance and pension contributions on top. The freelancer at $75 an hour and the employee at $60,000 may end in a similar place, which surprises people who compare the hourly rate directly with a salary divided by 2,080."
+    },
+    {
+      "heading": "Setting your rate properly",
+      "content": "Start from the take-home income you need, add tax and business costs, add a buffer for quiet months, then divide by realistic billable hours. If the resulting rate looks high, the honest levers are more billable hours, lower costs, or higher-value work — not pretending every hour is billable.",
+      "bulletPoints": [
+        "Track billable hours for a month before trusting an estimate.",
+        "Price in holidays and sick days yourself; no employer does it.",
+        "Review the rate yearly as costs change."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-25",
+  "slug": "landed-cost-12-dollar-product",
+  "title": "Landed Cost Example: From $12 Product to True Unit Cost",
+  "category": "E-COMMERCE",
+  "readTime": "",
+  "snippet": "A $12 factory product can cost $16.64 landed once freight, duty, insurance and packaging are added — price from $16.64, not $12.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES['E-COMMERCE'],
+  "relatedToolIds": [
+    "calc-landed-cost",
+    "calc-margin"
+  ],
+  "relatedArticleSlugs": [
+    "landed-cost-and-tariffs-guide",
+    "how-to-price-a-product"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Example rates only; confirm duty and freight for your shipment.",
+  "faqs": [
+    {
+      "q": "What is landed cost?",
+      "a": "The full cost of getting one unit ready to sell: product, freight, duty, insurance and packaging."
+    },
+    {
+      "q": "How much above factory price is typical?",
+      "a": "In this example 38.7% above; it varies by lane, duty rate and order size."
+    },
+    {
+      "q": "Why does order size matter?",
+      "a": "Fixed shipment costs spread over more units lower the per-unit freight and fees."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "A product quoted at $12 from the factory rarely costs $12 by the time it sits in your stockroom. Add freight of $2.40 per unit, import duty of $1.20 (10% of the $12 value in this example), insurance of $0.24 and packaging of $0.80, and the true landed cost is $16.64 per unit. Pricing from $12 instead of $16.64 overstates your margin by $4.64 on every sale. Our landed cost calculator at /tools/landed-cost/ builds this up line by line."
+    },
+    {
+      "heading": "The build-up",
+      "content": "Duty rates and freight quotes are specific to product, origin and destination; the percentages here are an example, so confirm your own with your carrier and customs authority.",
+      "formula": "Landed Cost = Product + Freight + Duty + Insurance + Packaging",
+      "table": {
+        "headers": [
+          "Cost line",
+          "Per unit"
+        ],
+        "rows": [
+          [
+            "Factory price",
+            "$12.00"
+          ],
+          [
+            "Freight",
+            "$2.40"
+          ],
+          [
+            "Import duty (10% example)",
+            "$1.20"
+          ],
+          [
+            "Insurance",
+            "$0.24"
+          ],
+          [
+            "Packaging",
+            "$0.80"
+          ],
+          [
+            "Total landed cost",
+            "$16.64"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "Order 500 units. Total landed spend is 500 x $16.64 = $8,320, against a factory invoice of $6,000. If you price for a 50% margin from the true cost, price is $16.64 / 0.50 = $33.28. If you mistakenly price for 50% margin from $12, you charge $24.00 and your real margin is ($24.00 - $16.64) / $24.00 = 30.7%. The product did not change; only the honesty of the cost base did."
+    },
+    {
+      "heading": "Reducing landed cost",
+      "content": "Larger orders spread fixed fees, slower freight usually costs less per unit, and correct tariff classification avoids overpaying duty. Each saving drops straight into margin if price stays put.",
+      "bulletPoints": [
+        "Get freight quotes per unit at your real order size.",
+        "Confirm duty classification before shipping.",
+        "Reprice when freight rates move."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-26",
+  "slug": "late-payment-interest-2000-invoice",
+  "title": "Late Payment Interest on a $2,000 Invoice, 30 Days Late",
+  "category": "FINANCE",
+  "readTime": "",
+  "snippet": "At an agreed 12.75% annual rate, a $2,000 invoice paid 30 days late accrues $20.96 of interest, before any recovery fee.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
+  "relatedToolIds": [
+    "calc-late-interest",
+    "calc-freelance"
+  ],
+  "relatedArticleSlugs": [
+    "late-payment-interest-and-commercial-debt",
+    "net-30-payment-terms-explained"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "sources": [
+    {
+      "label": "UK late payment legislation (GOV.UK)",
+      "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery"
+    }
+  ],
+  "disclaimer": "General information, not legal advice; verify rates and rights locally.",
+  "faqs": [
+    {
+      "q": "How much interest on $2,000 for 30 days?",
+      "a": "At 12.75% a year: $2,000 x 0.1275 x 30/365 = $20.96."
+    },
+    {
+      "q": "What is the daily amount?",
+      "a": "About $0.70 per day at that rate."
+    },
+    {
+      "q": "Can I always charge it?",
+      "a": "Only if your contract allows it or local law grants statutory interest; agree terms before work starts."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "Interest on a late invoice is principal multiplied by the annual rate, scaled by the fraction of the year overdue. For a $2,000 invoice, 30 days late, at an agreed 12.75% annual rate: $2,000 x 0.1275 x 30 / 365 = $20.96. The daily accrual is about $0.70. If your contract also allows a fixed recovery fee, that is added on top. Our late payment interest calculator at /tools/late-payment-interest/ computes exact figures for your dates and rate."
+    },
+    {
+      "heading": "The formula",
+      "content": "Use the rate in your contract or the statutory rate where one applies. In the UK, for example, statutory interest for late commercial payments is the Bank of England base rate plus 8%, with fixed compensation tiers; other countries differ, so check official guidance.",
+      "formula": "Interest = Principal x Annual Rate x Days Late / 365",
+      "table": {
+        "headers": [
+          "Days late",
+          "Interest at 12.75% on $2,000"
+        ],
+        "rows": [
+          [
+            "15 days",
+            "$10.48"
+          ],
+          [
+            "30 days",
+            "$20.96"
+          ],
+          [
+            "60 days",
+            "$41.92"
+          ],
+          [
+            "90 days",
+            "$62.88"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "A freelancer invoices $2,000 on Net 30 terms with a written late-interest clause at 12.75% a year. The client pays 30 days after the due date. Interest is $20.96, so the correct settlement is $2,020.96 plus any agreed recovery fee. The amount is modest; the real value of the clause is behavioural. Clients who know interest accrues daily tend to pay closer to the due date, and the clause gives you a professional, pre-agreed basis for the conversation instead of an awkward surprise."
+    },
+    {
+      "heading": "Protect yourself before the invoice",
+      "content": "Agree payment terms and late interest in writing before work begins, print the exact due date on the invoice, and send reminders before and on the due date. Interest you never had the right to charge helps nobody.",
+      "bulletPoints": [
+        "Written terms first, invoice second.",
+        "Remind before the due date, not only after.",
+        "Check statutory rights in your country."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-27",
+  "slug": "compound-interest-10000-10-years",
+  "title": "Compound Interest: $10,000 at 8% for 10 Years, With and Without Monthly Saving",
+  "category": "INVESTING",
+  "readTime": "",
+  "snippet": "$10,000 at 8% for 10 years grows to about $21,589 alone; adding $500 a month takes it to about $113,669.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.INVESTING,
+  "relatedToolIds": [
+    "calc-compound",
+    "calc-salary"
+  ],
+  "relatedArticleSlugs": [
+    "compound-interest-explained"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Illustration only, not investment advice; returns are not guaranteed.",
+  "faqs": [
+    {
+      "q": "What does $10,000 become at 8% in 10 years?",
+      "a": "About $21,589 with monthly compounding and no additions."
+    },
+    {
+      "q": "What does adding $500 a month do?",
+      "a": "It brings the total to about $113,669, of which $70,000 is money paid in."
+    },
+    {
+      "q": "Is 8% guaranteed?",
+      "a": "No. It is an illustration; real returns vary and can be negative."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "Compound growth rewards time and regular additions. $10,000 invested at an assumed 8% annual return, compounded monthly, becomes about $21,589 after 10 years with nothing added. Add $500 every month and the same account reaches about $113,669. Of that, $70,000 is money paid in ($10,000 initial plus 120 payments of $500) and about $43,669 is growth. The monthly habit contributes more than the starting lump sum, which is encouraging news for people starting small. Our compound interest calculator at /tools/compound-interest/ models your own numbers."
+    },
+    {
+      "heading": "The formula",
+      "content": "Each month the balance grows by the monthly rate, then your contribution is added. Small rate differences compound into large gaps over long periods.",
+      "formula": "Future Value = P(1+r)^n + PMT x [((1+r)^n - 1) / r]",
+      "table": {
+        "headers": [
+          "Scenario",
+          "Paid in",
+          "Value after 10 years"
+        ],
+        "rows": [
+          [
+            "$10,000 only",
+            "$10,000",
+            "About $21,589"
+          ],
+          [
+            "$10,000 + $250/month",
+            "$40,000",
+            "About $67,629"
+          ],
+          [
+            "$10,000 + $500/month",
+            "$70,000",
+            "About $113,669"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "Why does the $500-a-month version grow so much faster? Because contributions made early compound for almost the full decade, and growth itself starts earning growth. By the final years, the annual increase on a balance above $100,000 at 8% is over $8,000, more than the $6,000 contributed that year. That crossover, where growth out-earns contributions, is the point compounding becomes visible. Starting five years earlier usually beats doubling contributions later, because time is the one input money cannot buy back."
+    },
+    {
+      "heading": "Honest caveats",
+      "content": "An 8% return is an assumption, not a promise. Markets fall as well as rise, fees and tax reduce returns, and inflation erodes purchasing power. Use the calculator to compare habits and timelines, not to forecast a guaranteed balance.",
+      "bulletPoints": [
+        "Start early; time does heavy lifting.",
+        "Automate contributions so they survive busy months.",
+        "Keep fees low; they compound too."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-28",
+  "slug": "loan-20000-monthly-payment",
+  "title": "Borrowing $20,000: What the Monthly Payment Really Costs",
+  "category": "FINANCE",
+  "readTime": "",
+  "snippet": "A $20,000 loan at 6% over 5 years costs $386.66 a month and $3,199.36 in total interest.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
+  "relatedToolIds": [
+    "calc-loan-emi",
+    "calc-compound"
+  ],
+  "relatedArticleSlugs": [
+    "understanding-loan-amortization-emi"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Illustrative figures; your lender quote governs.",
+  "faqs": [
+    {
+      "q": "What is the payment on $20,000 at 6% for 5 years?",
+      "a": "$386.66 per month over 60 payments."
+    },
+    {
+      "q": "How much interest in total?",
+      "a": "About $3,199.36 over the life of the loan."
+    },
+    {
+      "q": "Does a longer term help?",
+      "a": "It lowers the payment but raises total interest; compare both numbers."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "A $20,000 loan at 6% annual interest repaid over 5 years costs $386.66 a month. Over 60 payments you hand back $23,199.36, meaning interest totals $3,199.36. The monthly payment is the number lenders advertise; the total interest is the number that tells you what borrowing actually cost. Our loan EMI calculator at /tools/loan-emi/ shows both for any amount, rate and term."
+    },
+    {
+      "heading": "How the payment is set",
+      "content": "Each payment covers that month interest on the remaining balance plus a slice of principal. Early payments are interest-heavy; later payments mostly repay principal.",
+      "formula": "EMI = P x r x (1+r)^n / ((1+r)^n - 1)",
+      "table": {
+        "headers": [
+          "Term at 6% on $20,000",
+          "Monthly payment",
+          "Total interest"
+        ],
+        "rows": [
+          [
+            "3 years",
+            "$608.44",
+            "About $1,903.84"
+          ],
+          [
+            "5 years",
+            "$386.66",
+            "About $3,199.36"
+          ],
+          [
+            "7 years",
+            "$292.17",
+            "About $4,542.28"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "Stretching the same loan from 5 years to 7 years drops the payment by about $94 a month, which can feel like relief. But total interest rises from about $3,199 to about $4,542, an extra $1,343 for the same $20,000. Shortening to 3 years raises the payment to $608.44 and cuts interest to about $1,904. Neither choice is automatically right; the question is whether the lower payment protects your cash flow enough to justify the extra interest. Compare total cost, not only the monthly figure, and check for arrangement fees and early-repayment charges that sit outside the interest rate."
+    },
+    {
+      "heading": "Before you sign",
+      "content": "Confirm the APR, total repayable amount, fees and early-repayment terms in writing. If you can overpay without penalty, even small extra payments early in the term cut interest disproportionately, because they reduce the balance every later month interest is charged on.",
+      "bulletPoints": [
+        "Compare total repayable, not just monthly payment.",
+        "Check fees and early-repayment penalties.",
+        "Overpay early if the contract allows it free."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-29",
+  "slug": "conversion-rate-cpa-example",
+  "title": "Conversion Rate and CPA: 10,000 Visitors, 250 Sales",
+  "category": "MARKETING",
+  "readTime": "",
+  "snippet": "10,000 visitors producing 250 sales is a 2.5% conversion rate; $1,500 of ad spend for those sales is a $6.00 cost per acquisition.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+  "relatedToolIds": [
+    "calc-cr-cpa",
+    "calc-roas"
+  ],
+  "relatedArticleSlugs": [
+    "conversion-rate-and-cpa-guide",
+    "roas-3x-vs-4x-profit"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Worked examples in USD.",
+  "faqs": [
+    {
+      "q": "What is a 2.5% conversion rate?",
+      "a": "250 sales from 10,000 visitors: 250 / 10,000 = 2.5%."
+    },
+    {
+      "q": "How is CPA calculated?",
+      "a": "Ad spend divided by sales: $1,500 / 250 = $6.00 per sale."
+    },
+    {
+      "q": "What CPA can I afford?",
+      "a": "Less than gross profit per order; at $32 gross profit, a $6 CPA leaves room for overheads."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "Conversion rate is sales divided by visitors. If 10,000 visitors produce 250 sales, conversion rate is 2.5%. Cost per acquisition (CPA) is ad spend divided by sales: $1,500 of spend for 250 sales is $6.00 per sale. Together these two numbers tell you whether traffic is turning into customers and what each customer costs. Our conversion rate and CPA calculator at /tools/conversion-rate-cpa/ computes both from your figures."
+    },
+    {
+      "heading": "The formulas",
+      "content": "Judge CPA against gross profit per order, not revenue. A $6 CPA is excellent on an order with $32 of gross profit and fatal on one with $4.",
+      "formula": "Conversion Rate = Sales / Visitors\nCPA = Ad Spend / Sales",
+      "table": {
+        "headers": [
+          "Visitors",
+          "Sales",
+          "Conversion rate",
+          "CPA on $1,500 spend"
+        ],
+        "rows": [
+          [
+            "10,000",
+            "250",
+            "2.5%",
+            "$6.00"
+          ],
+          [
+            "10,000",
+            "500",
+            "5.0%",
+            "$3.00"
+          ],
+          [
+            "20,000",
+            "250",
+            "1.25%",
+            "$6.00"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "A store sells an $80 product with $48 of direct costs, leaving $32 gross profit per order. Ads bring 10,000 visitors and 250 sales for $1,500. Revenue is $20,000, gross profit is $8,000, and after ad spend contribution is $6,500. Now improve the product page so conversion rises from 2.5% to 3.5% on the same traffic: sales become 350, CPA falls to about $4.29, and contribution rises to $9,700. No extra ad spend was needed; the same visitors simply bought more often. That is why conversion work often beats buying more traffic."
+    },
+    {
+      "heading": "Improving the numbers",
+      "content": "Match the ad promise to the landing page, show price and delivery clearly, remove checkout friction, and test one change at a time so you know what worked. Measure over enough visitors that a handful of sales cannot swing the rate wildly.",
+      "bulletPoints": [
+        "Compare CPA with gross profit per order.",
+        "Conversion gains multiply existing traffic.",
+        "Avoid judging on tiny visitor counts."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-30",
+  "slug": "customer-ltv-example",
+  "title": "Customer Lifetime Value Example: What One Customer Is Worth",
+  "category": "MARKETING",
+  "readTime": "",
+  "snippet": "A customer spending $60 four times a year for three years at 40% margin is worth $288 of gross profit — that caps what you can pay to acquire them.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+  "relatedToolIds": [
+    "calc-ltv",
+    "calc-cr-cpa"
+  ],
+  "relatedArticleSlugs": [
+    "customer-ltv-guide",
+    "conversion-rate-cpa-example"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Worked examples in USD.",
+  "faqs": [
+    {
+      "q": "How is LTV calculated here?",
+      "a": "Average order $60 x 4 orders a year x 3 years x 40% margin = $288 gross profit."
+    },
+    {
+      "q": "Why use margin, not revenue?",
+      "a": "Revenue overstates value; only gross profit can pay for acquisition and overheads."
+    },
+    {
+      "q": "What acquisition cost is safe?",
+      "a": "Well below $288; many businesses target LTV at least three times acquisition cost."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "Customer lifetime value should be measured in gross profit, not revenue. Take a customer who spends $60 per order, orders 4 times a year, stays 3 years, and buys at a 40% gross margin. Lifetime revenue is $60 x 4 x 3 = $720, but lifetime gross profit is $720 x 40% = $288. That $288 is the ceiling on what acquiring this customer can cost before you lose money, and a sensible business stays far below the ceiling. Our customer LTV calculator at /tools/customer-ltv/ runs your own inputs."
+    },
+    {
+      "heading": "The formula",
+      "content": "Each input is an average, so LTV is a planning number, not a promise about any individual customer.",
+      "formula": "LTV (gross profit) = Average Order x Orders per Year x Years x Gross Margin",
+      "table": {
+        "headers": [
+          "Customer type",
+          "Lifetime revenue",
+          "LTV at 40% margin"
+        ],
+        "rows": [
+          [
+            "$60 x 4/year x 3 years",
+            "$720",
+            "$288"
+          ],
+          [
+            "$60 x 2/year x 2 years",
+            "$240",
+            "$96"
+          ],
+          [
+            "$90 x 4/year x 3 years",
+            "$1,080",
+            "$432"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "Suppose acquiring a customer costs $50 in ads. Against an LTV of $288, the ratio is 5.76 to 1, leaving room for overheads and profit. If acquisition cost rises to $150, the ratio falls to 1.92 to 1 and the same customer barely covers overheads. Notice the levers: raising average order value, order frequency, retention or margin all lift LTV, and retention is often cheapest because existing customers need no acquisition spend. A small improvement in years retained beats a large discount to win new buyers who leave quickly."
+    },
+    {
+      "heading": "Using LTV well",
+      "content": "Segment customers before averaging; a few heavy buyers can hide many one-time purchasers. Revisit LTV as cohorts age, and never spend against revenue-based LTV as if it were profit.",
+      "bulletPoints": [
+        "Measure LTV in gross profit.",
+        "Retention lifts LTV without ad spend.",
+        "Watch cohort behaviour, not only averages."
+      ]
+    }
+  ]
+},
+{
+  "id": "article-31",
+  "slug": "salary-60000-hourly-rate",
+  "title": "What Is $60,000 a Year Per Hour?",
+  "category": "PAYROLL",
+  "readTime": "",
+  "snippet": "$60,000 a year over 2,080 working hours is $28.85 an hour before tax; take-home depends on your effective tax rate.",
+  tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PAYROLL,
+  "relatedToolIds": [
+    "calc-salary",
+    "calc-freelance"
+  ],
+  "relatedArticleSlugs": [
+    "salary-to-hourly-and-take-home-pay",
+    "freelance-75-hour-salary"
+  ],
+  "publishedDate": "21 December 2026",
+  "lastReviewedDate": "21 December 2026",
+  "disclaimer": "Illustrative figures; tax depends on country and circumstances.",
+  "faqs": [
+    {
+      "q": "What is $60,000 a year hourly?",
+      "a": "$60,000 / 2,080 = $28.85 per hour before tax."
+    },
+    {
+      "q": "What is take-home at 20% effective tax?",
+      "a": "$48,000 a year, about $23.08 per working hour."
+    },
+    {
+      "q": "Why 2,080 hours?",
+      "a": "40 hours a week for 52 weeks, the standard full-time year."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Direct answer",
+      "content": "Divide annual salary by working hours. A full-time year at 40 hours a week for 52 weeks is 2,080 hours, so $60,000 a year is $60,000 / 2,080 = $28.85 an hour before tax. Take-home is lower: at an effective tax and deductions rate of 20%, net pay is $48,000 a year, or about $23.08 per working hour. Our net salary calculator at /tools/salary-tax/ applies your own effective rate."
+    },
+    {
+      "heading": "The conversion",
+      "content": "Effective rate means total deductions divided by gross pay; it is usually lower than your top marginal tax band because lower bands are taxed less or not at all.",
+      "formula": "Hourly Rate = Annual Salary / 2,080",
+      "table": {
+        "headers": [
+          "Annual salary",
+          "Gross per hour",
+          "Net at 20% effective rate"
+        ],
+        "rows": [
+          [
+            "$40,000",
+            "$19.23",
+            "$32,000 a year"
+          ],
+          [
+            "$60,000",
+            "$28.85",
+            "$48,000 a year"
+          ],
+          [
+            "$80,000",
+            "$38.46",
+            "$64,000 a year"
+          ],
+          [
+            "$100,000",
+            "$48.08",
+            "$80,000 a year"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Worked example",
+      "content": "Comparing a job offer with freelance work needs care. The $60,000 employee receives $28.85 an hour for all 2,080 hours including holidays, plus whatever the employer adds in pension, insurance and payroll taxes. A freelancer charging $28.85 an hour but billing only 1,000 hours earns $28,850 of revenue before tax and costs. That gap is why freelance rates look high beside salaries: the rate must cover unpaid time and benefits the employer normally funds. Use the salary figure for job comparisons and the freelance formula for pricing client work; mixing the two understates what self-employment must charge."
+    },
+    {
+      "heading": "Check your own numbers",
+      "content": "Use your contracted hours if they differ from 40 a week, and your real effective deduction rate from a payslip rather than a headline tax band. Overtime, bonuses and benefits change the comparison again.",
+      "bulletPoints": [
+        "2,080 hours is the standard full-time year.",
+        "Effective rate beats marginal band for take-home.",
+        "Benefits are part of employee pay."
+      ]
+    }
+  ]
+},
 ];
+
+const OFFICIAL_SOURCES: Record<string, { label: string; url: string }[]> = {
+  PAYMENTS: [
+    { label: 'Stripe official pricing (US)', url: 'https://stripe.com/pricing' },
+    { label: 'PayPal merchant fees (US)', url: 'https://www.paypal.com/us/webapps/mpp/merchant-fees' },
+  ],
+  FINANCE: [
+    { label: 'UK late payment legislation (GOV.UK)', url: 'https://www.gov.uk/late-commercial-payments-interest-debt-recovery' },
+  ],
+};
 
 export const ARTICLES_DATA: ArticleItem[] = RAW_ARTICLES_DATA.map((article) => ({
   ...article,
   readTime: '',
+  lastReviewedDate: article.lastReviewedDate || '21 December 2026',
+  sources: article.sources || OFFICIAL_SOURCES[article.category.toUpperCase()],
   tagColorClass:
     ARTICLE_CATEGORY_BADGE_CLASSES[article.category.toUpperCase()] || article.tagColorClass,
 }));

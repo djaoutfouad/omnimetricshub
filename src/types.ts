@@ -87,6 +87,7 @@ export interface ArticleItem {
   faqs?: ToolFaq[];
   publishedDate?: string;
   lastReviewedDate?: string;
+  sources?: { label: string; url: string }[];
 }
 
 export interface FaqItem {

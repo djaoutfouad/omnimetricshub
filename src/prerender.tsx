@@ -285,8 +285,11 @@ ${indexableRoutes
     const loc = getAbsoluteUrl(r);
     const priority = r === '/' ? '1.0' : r.startsWith('/tools/') ? '0.9' : r.startsWith('/blog/') ? '0.8' : '0.6';
     const changefreq = r === '/' || r === '/calculators' || r === '/blog' ? 'weekly' : 'monthly';
+    const lastmod = r.startsWith('/blog/') || r === '/calculators' || r === '/about' || r === '/blog'
+      ? '\n    <lastmod>2026-12-21</lastmod>'
+      : '';
     return `  <url>
-    <loc>${loc}</loc>
+    <loc>${loc}</loc>${lastmod}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;

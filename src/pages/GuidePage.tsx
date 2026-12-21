@@ -77,8 +77,12 @@ export const GuidePage: React.FC = () => {
   );
 
   // Cross-linked articles
-  const relatedArticles = ARTICLES_DATA.filter(
-    (a) => a.id !== article.id && a.category === article.category
+  const relatedBySlug = (article.relatedArticleSlugs || [])
+    .map((slug) => ARTICLES_DATA.find((a) => a.slug === slug))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const relatedArticles = (relatedBySlug.length > 0
+    ? relatedBySlug
+    : ARTICLES_DATA.filter((a) => a.id !== article.id && a.category === article.category)
   ).slice(0, 2);
 
   const handleShare = async () => {
@@ -214,8 +218,7 @@ export const GuidePage: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-y border-slate-200/80 py-3">
             <div>
-              <span className="font-medium text-slate-400">Author: </span>
-              <span className="font-bold text-slate-700">Fouad D., Founder &amp; Editor</span>
+              <span className="font-bold text-slate-700">By Fouad D., Founder &amp; Editor</span>
             </div>
             {article.publishedDate && (
               <div>
@@ -334,6 +337,19 @@ export const GuidePage: React.FC = () => {
                   </div>
                 ))}
               </div>
+            </section>
+          )}
+
+          {article.sources && article.sources.length > 0 && (
+            <section className="space-y-2 pt-4 border-t border-slate-100">
+              <h2 className="text-base font-bold text-slate-900">Sources</h2>
+              <ul className="space-y-1">
+                {article.sources.map((s) => (
+                  <li key={s.url}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-emerald-700 underline hover:text-emerald-800">{s.label}</a>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 

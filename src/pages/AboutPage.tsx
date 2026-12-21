@@ -139,6 +139,9 @@ export const AboutPage: React.FC = () => {
                 OmniMetrics Hub was founded and is edited by Fouad D., an independent web publisher who builds free online calculators for business owners, freelancers, and marketers.
               </p>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Fouad built OmniMetrics Hub to answer the money questions small sellers, freelancers and marketers face every week — what a payment really costs, what price protects a margin, and whether an ad campaign is actually profitable — with free tools that show their formulas instead of hiding them. Articles are written and reviewed by Fouad D. himself: each formula is checked against its published definition, worked examples are recalculated by hand, and fee rates are checked against the providers official pricing pages with the date noted on the article. If you find an error, contact us and it will be corrected.
+              </p>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Contact:{' '}
                 <a
                   href={`mailto:${SITE_CONFIG.contactEmail}`}

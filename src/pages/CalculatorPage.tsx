@@ -179,7 +179,7 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
         url: getAbsoluteUrl(`/tools/${tool.slug}`),
         author: {
           '@type': 'Organization',
-          name: 'OmniMetrics Editorial & Analytical Desk',
+          name: 'Fouad D., Founder & Editor',
           url: getAbsoluteUrl('/about/'),
         },
       },
@@ -289,7 +289,7 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-y border-slate-200/80 py-2.5">
             <div>
               <span className="font-medium text-slate-400">Review Desk: </span>
-              <span className="font-semibold text-slate-700">OmniMetrics Editorial & Analytical Desk</span>
+              <span className="font-semibold text-slate-700">Fouad D., Founder & Editor</span>
             </div>
             <div>
               <span className="font-medium text-slate-400">Standards: </span>

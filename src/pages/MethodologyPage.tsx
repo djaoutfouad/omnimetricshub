@@ -211,11 +211,11 @@ export const MethodologyPage: React.FC = () => {
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-6 h-6 text-emerald-400 shrink-0" />
             <h2 id="transparency-heading" className="text-xl font-bold">
-              Formula Transparency & Peer Review
+              Formula Transparency & Owner Review
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            We publish complete formula breakdowns and educational step-by-step guides for every single calculator in our Knowledge Base. If you notice any discrepancy or wish to propose an updated merchant rate schedule, contact the OmniMetrics Editorial & Analytical Desk.
+            We publish complete formula breakdowns and educational step-by-step guides for every single calculator in our Knowledge Base. If you notice any discrepancy or wish to propose an updated merchant rate schedule, contact the Fouad D., Founder & Editor.
           </p>
         </section>
 

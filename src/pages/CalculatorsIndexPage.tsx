@@ -99,7 +99,10 @@ export const CalculatorsIndexPage: React.FC<Props> = ({ currency }) => {
             Financial & Business Calculators Directory
           </h1>
           <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
-            Browse our complete collection of mathematically rigorous calculators. Every tool operates 100% in your browser without tracking or data harvesting.
+            Choose by the decision in front of you, not by the formula name. Selling online? Start with payment fees, margin and landed cost. Running ads? Check ROAS and conversion cost before you scale a campaign. Freelancing? Work out your hourly rate first, then late-payment interest when an invoice slips. Importing or borrowing? Landed cost and loan EMI show the true total before you commit. Every calculator runs in your browser, shows its formula, and links to a worked guide — for example{' '}
+            <Link to="/blog/stripe-fee-on-1000/" className="font-semibold text-emerald-700 underline">how much Stripe takes from $1,000</Link>,{' '}
+            <Link to="/blog/paypal-vs-stripe-fees-on-500/" className="font-semibold text-emerald-700 underline">PayPal vs Stripe fees on $500</Link>, and{' '}
+            <Link to="/blog/break-even-roas-calculator-guide/" className="font-semibold text-emerald-700 underline">the break-even ROAS your ads must beat</Link>.
           </p>
         </header>
 
