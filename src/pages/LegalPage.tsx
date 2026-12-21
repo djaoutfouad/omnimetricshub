@@ -225,7 +225,7 @@ export const LegalPage: React.FC = () => {
                   4. Advertising Policy
                 </h2>
                 <p>
-                  Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and other sites on the Internet. Users may opt out of personalised advertising by visiting{' '}
+                  Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and other sites on the Internet. Users may opt out of personalized advertising by visiting{' '}
                   <a
                     href="https://adssettings.google.com"
                     target="_blank"

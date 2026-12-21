@@ -172,7 +172,7 @@ If the manufacturer wants a true 70% profit margin on a $40.00 item:
     fullTitle: 'Break-Even Point & Unit Volume Analysis Calculator',
     category: 'Finance & Margins',
     guideArticleSlug: 'how-to-calculate-break-even',
-    description: 'Determine the minimum unit sales volume required under your cost assumptions and gross revenue needed to cover fixed operating overheads and per-unit variable costs.',
+    description: 'Determine the minimum unit sales volume required under your cost assumptions and gross revenue needed to cover fixed operating overhead and per-unit variable costs.',
     metaDescription: 'Calculate your business break-even point in units and revenue. Analyze fixed overhead, variable unit costs, and contribution margin ratios.',
     keywords: [
       'break even calculator',

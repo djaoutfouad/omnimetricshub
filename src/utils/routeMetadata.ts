@@ -88,7 +88,7 @@ const TOOL_METADATA_MAP: Record<string, { title: string; description: string }> 
   'landed-cost': {
     title: 'Total Landed Cost & Duty Calculator | OmniMetrics',
     description:
-      'Calculate total landed cost for imported inventory including manufacturing FOB, ocean shipping, customs tariffs, port fees, and retail markup targets.',
+      'Calculate total landed cost for imported inventory including manufacturing FOB, ocean shipping, customs tariffs, packaging, and retail margin targets.',
   },
   'freelance-rate': {
     title: 'Freelance Hourly & Day Rate Tool | OmniMetrics',
@@ -103,7 +103,7 @@ const TOOL_METADATA_MAP: Record<string, { title: string; description: string }> 
   'compound-interest': {
     title: 'Compound Interest Growth Calculator | OmniMetrics',
     description:
-      'Forecast long-term investment growth with monthly contributions and annual compounding interest. Project principal versus compound returns over time.',
+      'Forecast long-term investment growth with monthly contributions and monthly compounding. Project principal versus compound returns over time.',
   },
   'loan-emi': {
     title: 'Loan EMI & Amortization Calculator | OmniMetrics',

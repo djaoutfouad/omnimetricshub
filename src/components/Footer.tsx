@@ -105,6 +105,21 @@ export const Footer: React.FC<Props> = ({
                 Net Salary & Tax Payout
               </Link>
             </li>
+            <li>
+              <Link to="/tools/discount-calculator/" className="py-1 inline-block hover:text-white transition">
+                Discount & Sale Price
+              </Link>
+            </li>
+            <li>
+              <Link to="/tools/roi-calculator/" className="py-1 inline-block hover:text-white transition">
+                ROI & Annualized Return
+              </Link>
+            </li>
+            <li>
+              <Link to="/tools/sales-tax-vat-calculator/" className="py-1 inline-block hover:text-white transition">
+                Sales Tax & VAT
+              </Link>
+            </li>
           </ul>
         </div>
 

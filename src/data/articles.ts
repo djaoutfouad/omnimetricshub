@@ -255,7 +255,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     sections: [
       {
         heading: '1. Why Standard Salaried Hourly Math Fails',
-        content: 'When an employee earning $75,000/year decides to freelance, they frequently divide $75,000 by 2,080 salaried hours (40 hrs/week × 52 weeks) to arrive at $36/hour. Charging $36/hour as a freelancer results in severe financial deficit because solopreneurs must fund their own taxes, health insurance, paid vacation, and business overheads.',
+        content: 'When an employee earning $75,000/year decides to freelance, they frequently divide $75,000 by 2,080 salaried hours (40 hrs/week × 52 weeks) to arrive at $36/hour. Charging $36/hour as a freelancer results in a severe financial shortfall because solopreneurs must fund their own taxes, health insurance, paid vacation, and business overhead.',
       },
       {
         heading: '2. Accounting for Hidden Solopreneur Overhead',
@@ -263,7 +263,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         table: {
           headers: ['Expense Category', 'Illustrative Annual Cost (USD)', 'Share of a $100,000 Gross Example', 'Why It Matters'],
           rows: [
-            ['Self-Employment & Income Tax', '$20,000 – $35,000', '25% – 35%', 'Covers federal, state, and FICA/SE taxes'],
+            ['Self-Employment & Income Tax', '$20,000 – $35,000', '20% – 35%', 'Covers federal, state, and FICA/SE taxes'],
             ['Healthcare & Disability', '$6,000 – $12,000', '6% – 12%', 'Zero employer healthcare subsidies'],
             ['Software, Gear & Office', '$4,000 – $8,000', '4% – 8%', 'Design tools, web hosting, equipment, accounting'],
             ['Unpaid Time Off & Sickness', 'Equivalent to 4 – 6 weeks', '8% – 12%', 'Must be pre-funded across billable weeks'],
@@ -993,9 +993,9 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     ],
     sections: [
       { heading: 'Direct answer', content: 'Your break-even ROAS is 1 divided by your gross margin. If your gross margin is 25%, you need a ROAS of 4.00x just to break even. At a 40% margin you need 2.50x. At a 60% margin you need only 1.67x. This is why comparing ROAS numbers between businesses is meaningless without the margin: a 3x ROAS is comfortably profitable for a digital product with a 60% margin and a money-loser for a store working on a 25% margin. Before you judge any campaign, calculate the one number it must beat. Our ROAS calculator at /tools/roas-calculator/ does this from your revenue and ad spend, and the profit margin calculator at /tools/profit-margin/ gives you the margin to start from.' },
-      { heading: 'The formula and where it comes from', content: 'ROAS is revenue divided by ad spend. Gross profit is revenue multiplied by gross margin. A campaign breaks even when gross profit exactly covers ad spend, that is when revenue × margin = ad spend. Rearranging, revenue / ad spend = 1 / margin, and revenue / ad spend is ROAS. So break-even ROAS = 1 / gross margin, with the margin written as a decimal. The margin must be measured before ad spend but after the direct costs of the sale: product cost, shipping you absorb, packaging, payment processing fees and an allowance for returns. If you leave those costs out, your margin looks bigger than it is, your break-even ROAS looks lower than it is, and you will scale campaigns that quietly lose money.', formula: 'Break-Even ROAS = 1 / Gross Margin (as a decimal)\nExample: 1 / 0.40 = 2.50x', table: { headers: ['Gross margin', 'Break-even ROAS', 'At 3.00x ROAS'], rows: [['25%','4.00x','Losing money'],['40%','2.50x','Profitable before overheads'],['60%','1.67x','Profitable before overheads']] } },
+      { heading: 'The formula and where it comes from', content: 'ROAS is revenue divided by ad spend. Gross profit is revenue multiplied by gross margin. A campaign breaks even when gross profit exactly covers ad spend, that is when revenue × margin = ad spend. Rearranging, revenue / ad spend = 1 / margin, and revenue / ad spend is ROAS. So break-even ROAS = 1 / gross margin, with the margin written as a decimal. The margin must be measured before ad spend but after the direct costs of the sale: product cost, shipping you absorb, packaging, payment processing fees and an allowance for returns. If you leave those costs out, your margin looks bigger than it is, your break-even ROAS looks lower than it is, and you will scale campaigns that quietly lose money.', formula: 'Break-Even ROAS = 1 / Gross Margin (as a decimal)\nExample: 1 / 0.40 = 2.50x', table: { headers: ['Gross margin', 'Break-even ROAS', 'At 3.00x ROAS'], rows: [['25%','4.00x','Losing money'],['40%','2.50x','Profitable before overhead'],['60%','1.67x','Profitable before overhead']] } },
       { heading: 'Worked example', content: 'Suppose you sell a product for $80. The product costs $38, shipping you pay costs $7, packaging is $2 and payment fees are about $2.60, so direct costs total $49.60 and gross profit is $30.40 per order. Your gross margin is $30.40 / $80 = 38%. Your break-even ROAS is 1 / 0.38 = 2.63x. Now suppose a campaign spends $1,000 and brings in $3,000 of revenue, a 3.00x ROAS. Gross profit on that revenue is $3,000 × 38% = $1,140. Subtract the $1,000 ad spend and the campaign contributed $140 before rent, salaries and software. If the same campaign had returned only $2,400, a 2.40x ROAS that still sounds respectable, gross profit would be $912 and the campaign would have lost $88. The threshold, not the headline ROAS, tells you which side of the line you are on.' },
-      { heading: 'Common mistakes', content: 'The first mistake is using markup instead of margin. A 100% markup is a 50% margin, and using 100% in the formula would tell you a 1.00x ROAS breaks even, which is wrong by a factor of two. The second mistake is forgetting returns and refunds: if 10% of orders come back, your effective revenue and margin are both lower. The third is judging a campaign on platform-reported ROAS alone when attribution windows overlap between channels, double-counting the same sale. A useful cross-check is blended ROAS, sometimes called marketing efficiency ratio: total store revenue divided by total ad spend across all channels. It is less precise per campaign but harder to fool. Finally, remember break-even means zero contribution: a campaign exactly at break-even ROAS pays for its ads and product costs but contributes nothing to overheads or profit, so your target should sit comfortably above the threshold.', bulletPoints: ['Use margin, not markup, in the formula.', 'Include shipping, fees, packaging and returns in direct costs.', 'Set your target above break-even, not on it.'] },
+      { heading: 'Common mistakes', content: 'The first mistake is using markup instead of margin. A 100% markup is a 50% margin, and using 100% in the formula would tell you a 1.00x ROAS breaks even, which is wrong by a factor of two. The second mistake is forgetting returns and refunds: if 10% of orders come back, your effective revenue and margin are both lower. The third is judging a campaign on platform-reported ROAS alone when attribution windows overlap between channels, double-counting the same sale. A useful cross-check is blended ROAS, sometimes called marketing efficiency ratio: total store revenue divided by total ad spend across all channels. It is less precise per campaign but harder to fool. Finally, remember break-even means zero contribution: a campaign exactly at break-even ROAS pays for its ads and product costs but contributes nothing to overhead or profit, so your target should sit comfortably above the threshold.', bulletPoints: ['Use margin, not markup, in the formula.', 'Include shipping, fees, packaging and returns in direct costs.', 'Set your target above break-even, not on it.'] },
       { heading: 'Put it into practice', content: 'Work out your margin per product with the profit margin calculator, divide 1 by that margin to get your break-even ROAS, and write the number where you will see it before opening your ads manager. Then check each campaign against it with the ROAS calculator. If a campaign sits below the threshold, you have three levers: raise prices or margin, improve the campaign so revenue per dollar of spend rises, or stop spending. If it sits well above, you can test increasing budget in small steps while watching whether ROAS holds. Revisit the threshold whenever product costs, shipping rates or prices change, because a margin that slips from 40% to 32% moves your break-even ROAS from 2.50x to 3.13x, and campaigns that used to be safe may no longer be.' },
     ],
   },
@@ -1103,7 +1103,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
   "title": "ROAS 3x vs 4x: What the Difference Means in Profit",
   "category": "MARKETING",
   "readTime": "",
-  "snippet": "At a 40% gross margin and $1,000 ad spend, 3x ROAS contributes $200 before overheads while 4x contributes $600 — three times the profit, not one third more.",
+  "snippet": "At a 40% gross margin and $1,000 ad spend, 3x ROAS contributes $200 before overhead while 4x contributes $600 — three times the profit, not one third more.",
   tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
   "relatedToolIds": [
     "calc-roas",
@@ -1124,7 +1124,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "q": "Is 4x ROAS good?",
-      "a": "It depends on margin: 4x is profitable before overheads when gross margin is above 25%, breaks even at 25%, and loses money below 25% — a 20% margin business needs 5x just to break even."
+      "a": "It depends on margin: 4x is profitable before overhead when gross margin is above 25%, breaks even at 25%, and loses money below 25% — a 20% margin business needs 5x just to break even."
     },
     {
       "q": "Why does profit jump so fast?",
@@ -1138,7 +1138,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "heading": "The comparison in numbers",
-      "content": "Break-even ROAS at a 40% margin is 1 / 0.40 = 2.50x. Everything above that line is contribution; everything below it is a loss before overheads. Use the ROAS calculator at /tools/roas-calculator/ with your own spend and revenue.",
+      "content": "Break-even ROAS at a 40% margin is 1 / 0.40 = 2.50x. Everything above that line is contribution; everything below it is a loss before overhead. Use the ROAS calculator at /tools/roas-calculator/ with your own spend and revenue.",
       "formula": "Contribution = (Revenue x Gross Margin) - Ad Spend",
       "table": {
         "headers": [
@@ -1177,11 +1177,11 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "heading": "Worked example with a thinner margin",
-      "content": "Now take a store with a 25% gross margin. Break-even ROAS is 4.00x. At 3x on $1,000 spend, revenue is $3,000, gross profit is $750, and the campaign loses $250 before overheads. At 4x it exactly breaks even. At 5x it contributes $250. The same ROAS numbers that looked healthy for the 40% margin business are marginal here, which is why no universal good ROAS exists. Your margin sets the bar; the campaign only tells you whether you cleared it."
+      "content": "Now take a store with a 25% gross margin. Break-even ROAS is 4.00x. At 3x on $1,000 spend, revenue is $3,000, gross profit is $750, and the campaign loses $250 before overhead. At 4x it exactly breaks even. At 5x it contributes $250. The same ROAS numbers that looked healthy for the 40% margin business are marginal here, which is why no universal good ROAS exists. Your margin sets the bar; the campaign only tells you whether you cleared it."
     },
     {
       "heading": "What to do with this",
-      "content": "Calculate your margin honestly, including shipping, packaging, payment fees and returns, then set your target ROAS comfortably above break-even to leave room for overheads and profit. When a campaign beats the target, scale budget in small steps and watch whether ROAS holds. When it misses, improve the offer, the landing page or the margin before spending more.",
+      "content": "Calculate your margin honestly, including shipping, packaging, payment fees and returns, then set your target ROAS comfortably above break-even to leave room for overhead and profit. When a campaign beats the target, scale budget in small steps and watch whether ROAS holds. When it misses, improve the offer, the landing page or the margin before spending more.",
       "bulletPoints": [
         "Margin first, ROAS second.",
         "Small ROAS changes near break-even swing profit hard.",
@@ -1615,7 +1615,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "heading": "Worked example",
-      "content": "A freelancer invoices $2,000 on Net 30 terms with a written late-interest clause at 12.75% a year. The client pays 30 days after the due date. Interest is $20.96, so the correct settlement is $2,020.96 plus any agreed recovery fee. The amount is modest; the real value of the clause is behavioural. Clients who know interest accrues daily tend to pay closer to the due date, and the clause gives you a professional, pre-agreed basis for the conversation instead of an awkward surprise."
+      "content": "A freelancer invoices $2,000 on Net 30 terms with a written late-interest clause at 12.75% a year. The client pays 30 days after the due date. Interest is $20.96, so the correct settlement is $2,020.96 plus any agreed recovery fee. The amount is modest; the real value of the clause is behavioral. Clients who know interest accrues daily tend to pay closer to the due date, and the clause gives you a professional, pre-agreed basis for the conversation instead of an awkward surprise."
     },
     {
       "heading": "Protect yourself before the invoice",
@@ -1820,7 +1820,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "q": "What CPA can I afford?",
-      "a": "Less than gross profit per order; at $32 gross profit, a $6 CPA leaves room for overheads."
+      "a": "Less than gross profit per order; at $32 gross profit, a $6 CPA leaves room for overhead."
     }
   ],
   "sections": [
@@ -1902,7 +1902,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "q": "Why use margin, not revenue?",
-      "a": "Revenue overstates value; only gross profit can pay for acquisition and overheads."
+      "a": "Revenue overstates value; only gross profit can pay for acquisition and overhead."
     },
     {
       "q": "What acquisition cost is safe?",
@@ -1945,7 +1945,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "heading": "Worked example",
-      "content": "Suppose acquiring a customer costs $50 in ads. Against an LTV of $288, the ratio is 5.76 to 1, leaving room for overheads and profit. If acquisition cost rises to $150, the ratio falls to 1.92 to 1 and the same customer barely covers overheads. Notice the levers: raising average order value, order frequency, retention or margin all lift LTV, and retention is often cheapest because existing customers need no acquisition spend. A small improvement in years retained beats a large discount to win new buyers who leave quickly."
+      "content": "Suppose acquiring a customer costs $50 in ads. Against an LTV of $288, the ratio is 5.76 to 1, leaving room for overhead and profit. If acquisition cost rises to $150, the ratio falls to 1.92 to 1 and the same customer barely covers overhead. Notice the levers: raising average order value, order frequency, retention or margin all lift LTV, and retention is often cheapest because existing customers need no acquisition spend. A small improvement in years retained beats a large discount to win new buyers who leave quickly."
     },
     {
       "heading": "Using LTV well",
@@ -1953,7 +1953,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       "bulletPoints": [
         "Measure LTV in gross profit.",
         "Retention lifts LTV without ad spend.",
-        "Watch cohort behaviour, not only averages."
+        "Watch cohort behavior, not only averages."
       ]
     }
   ]
@@ -2068,10 +2068,10 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       { q: 'How do I calculate any percent off?', a: 'Multiply the price by (1 minus the discount rate). For 25% off, multiply by 0.75.' },
     ],
     sections: [
-      { heading: 'Direct answer', content: '25% off $120 is $90 before tax: you save $30. The quick way to see it is that 25% is one quarter, and one quarter of $120 is $30, so you pay the remaining three quarters, $90. If 8% sales tax applies to the discounted price, tax is $90 × 0.08 = $7.20 and the total at the till is $97.20. Our discount calculator at /tools/discount-calculator/ does this for any price, discount and tax rate.' },
+      { heading: 'Direct answer', content: '25% off $120 is $90 before tax: you save $30. The quick way to see it is that 25% is one quarter, and one quarter of $120 is $30, so you pay the remaining three quarters, $90. If 8% sales tax applies to the discounted price, tax is $90 × 0.08 = $7.20 and the total at checkout is $97.20. Our discount calculator at /tools/discount-calculator/ does this for any price, discount and tax rate.' },
       { heading: 'The formula', content: 'Savings equal the original price times the discount rate. The sale price equals the original price times one minus the discount rate — for 25% off, multiply by 0.75. Tax is then worked out on the sale price, not the original price, in most US states. That ordering matters: taxing $120 instead of $90 at 8% would add $9.60 instead of $7.20, overcharging by $2.40.', formula: 'Sale Price = Original Price × (1 − Discount % / 100)\nTotal = Sale Price × (1 + Tax % / 100)', table: { headers: ['Discount on $120', 'You save', 'Sale price'], rows: [['10% off', '$12.00', '$108.00'], ['20% off', '$24.00', '$96.00'], ['25% off', '$30.00', '$90.00'], ['30% off', '$36.00', '$84.00'], ['50% off', '$60.00', '$60.00']] } },
       { heading: 'Worked example', content: 'A jacket is marked $120 with a 25% off promotion and your local sales tax is 8%. Step 1: savings = $120 × 0.25 = $30. Step 2: sale price = $120 − $30 = $90. Step 3: tax = $90 × 0.08 = $7.20. Step 4: total = $97.20. Sellers should run the same numbers from the other side: if the jacket cost $60 landed, the $90 sale price leaves $30 gross profit, a 33.3% margin, before payment fees and shipping. The profit margin calculator at /tools/profit-margin/ checks whether a promotion still leaves enough margin.' },
-      { heading: 'Common mistakes', content: 'The most common error is treating "25% off" as "pay 25%", which would give $30 instead of $90. The second is adding stacked discounts together: an extra 10% off at the till does not make 35% off in total. The third is forgetting tax entirely when comparing a tax-inclusive price with a before-tax price.', bulletPoints: ['25% off means pay 75% of the price.', 'Stacked discounts multiply, they do not add.', 'Compare totals including tax, not shelf prices alone.'] },
+      { heading: 'Common mistakes', content: 'The most common error is treating "25% off" as "pay 25%", which would give $30 instead of $90. The second is adding stacked discounts together: an extra 10% off at checkout does not make 35% off in total. The third is forgetting tax entirely when comparing a tax-inclusive price with a before-tax price.', bulletPoints: ['25% off means pay 75% of the price.', 'Stacked discounts multiply, they do not add.', 'Compare totals including tax, not shelf prices alone.'] },
     ],
   },
   {
@@ -2233,7 +2233,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     sources: [
       { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
     ],
-    disclaimer: 'Worked example in USD using gross margin before overheads, fees and tax.',
+    disclaimer: 'Worked example in USD using gross margin before overhead, fees and tax.',
     faqs: [
       { q: 'How does a 10% price increase affect margin?', a: 'On a $60 cost and $100 price, margin rises from 40% to 45.5% at $110, and profit per unit rises from $40 to $50 — a 25% increase in profit.' },
       { q: 'What does a 10% price cut do?', a: 'Price falls to $90, profit falls to $30 and margin drops to 33.3%. You must sell 33.3% more units just to make the same total profit.' },
@@ -2270,7 +2270,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     sections: [
       { heading: 'Direct answer', content: 'Average order value (AOV) is total revenue divided by the number of orders. A store taking $15,000 from 200 orders has a $75 AOV. If those orders came from $3,000 of ad spend, cost per acquisition is $3,000 / 200 = $15 per order and ROAS is $15,000 / $3,000 = 5.00x. AOV is the bridge between marketing costs and profitability: it tells you what each order is worth before you decide what you can pay to win it. Check your funnel with the conversion rate and CPA calculator at /tools/conversion-rate-cpa/.' },
       { heading: 'The formula', content: 'AOV uses orders, not customers and not units. Revenue should be measured consistently — most stores use revenue after discounts and before tax, and the honest version also nets off refunds. A 5% refund rate on $15,000 removes $750, cutting true AOV to $71.25.', formula: 'AOV = Total Revenue / Number of Orders\nCPA = Ad Spend / Orders\nROAS = Revenue / Ad Spend', table: { headers: ['Scenario', 'Orders', 'Revenue', 'AOV'], rows: [['Current', '200', '$15,000', '$75.00'], ['AOV up 10%', '200', '$16,500', '$82.50'], ['Orders up 10%', '220', '$16,500', '$75.00'], ['After 5% refunds', '200', '$14,250', '$71.25']] } },
-      { heading: 'Worked example', content: 'Suppose 10,000 visitors produced the 200 orders: conversion rate is 200 / 10,000 = 2%. Revenue checks out as 10,000 × 2% × $75 = $15,000. At a 40% gross margin, each $75 order contributes $30 before ad spend, so the $15 CPA leaves $15 per order toward overheads and profit. Raising AOV 10% to $82.50 through bundles or a free-shipping threshold adds $1,500 of revenue from the same traffic and the same ad spend — often cheaper than buying 10% more visitors.' },
+      { heading: 'Worked example', content: 'Suppose 10,000 visitors produced the 200 orders: conversion rate is 200 / 10,000 = 2%. Revenue checks out as 10,000 × 2% × $75 = $15,000. At a 40% gross margin, each $75 order contributes $30 before ad spend, so the $15 CPA leaves $15 per order toward overhead and profit. Raising AOV 10% to $82.50 through bundles or a free-shipping threshold adds $1,500 of revenue from the same traffic and the same ad spend — often cheaper than buying 10% more visitors.' },
       { heading: 'Using AOV well', content: 'Segment AOV by channel and by new versus returning customers; a blended figure can hide a weak channel. Watch margin alongside AOV, because discount-driven AOV growth can shrink profit per order. And compare CPA against margin per order, not against AOV itself, when setting ad budgets with the ROAS calculator at /tools/roas-calculator/.', bulletPoints: ['AOV = revenue / orders, measured consistently.', 'Net off refunds for an honest AOV.', 'Judge CPA against margin per order, not AOV.'] },
     ],
   },
@@ -2299,7 +2299,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     sections: [
       { heading: 'Direct answer', content: 'Payback period is how long an investment takes to return its cost in net cash. A $12,000 machine, website or ad campaign that generates $1,500 a month of net cash pays back in $12,000 / $1,500 = 8 months. It is the simplest investment test there is, and the right first question for small business spending: how long until this has paid for itself? Compare it with total return using the ROI calculator at /tools/roi-calculator/.' },
       { heading: 'The formula', content: 'With even monthly cash flows, payback is investment divided by monthly net cash. With uneven flows, accumulate them until the running total covers the investment. Net cash means after the running costs of the project, not gross revenue — using revenue instead of net cash is the classic way payback gets understated.', formula: 'Payback (months) = Initial Investment / Monthly Net Cash Inflow', table: { headers: ['Month', 'Net cash in', 'Cumulative', 'Still to recover'], rows: [['1', '$2,000', '$2,000', '$10,000'], ['2', '$3,000', '$5,000', '$7,000'], ['3', '$3,000', '$8,000', '$4,000'], ['4', '$4,000', '$12,000', '$0 — paid back']] } },
-      { heading: 'Worked example', content: 'A bakery spends $12,000 on a second oven. Extra sales bring in $1,500 a month after ingredients, energy and extra labour, so payback is 8 months and every month after that is contribution to profit. If instead the oven ramps up — $2,000, then $3,000, $3,000 and $4,000 of net cash — cumulative cash reaches $12,000 at the end of month 4. Same investment, faster payback, because early cash was stronger. For the sales volume needed to cover fixed costs each month, see the break-even calculator at /tools/break-even/.' },
+      { heading: 'Worked example', content: 'A bakery spends $12,000 on a second oven. Extra sales bring in $1,500 a month after ingredients, energy and extra labor, so payback is 8 months and every month after that is contribution to profit. If instead the oven ramps up — $2,000, then $3,000, $3,000 and $4,000 of net cash — cumulative cash reaches $12,000 at the end of month 4. Same investment, faster payback, because early cash was stronger. For the sales volume needed to cover fixed costs each month, see the break-even calculator at /tools/break-even/.' },
       { heading: 'Limits of payback', content: 'Payback ignores the time value of money, so a dollar in month 8 counts the same as a dollar today, and it ignores everything earned after payback. A project paying back in 8 months then stopping can be worse than one paying back in 12 months and running for years. Use payback for risk and cash-flow timing, and ROI for total return.', bulletPoints: ['Use net cash flow, not revenue, in the calculation.', 'Accumulate uneven flows month by month.', 'Pair payback with ROI before committing large sums.'] },
     ],
   },
