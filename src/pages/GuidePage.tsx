@@ -379,7 +379,7 @@ export const GuidePage: React.FC = () => {
                 Interactive Calculators for This Topic
               </h3>
               <Link to="/calculators/" className="text-xs font-bold text-slate-600 hover:text-slate-900 transition">
-                All 12 Tools →
+                All 15 Tools →
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -166,7 +166,7 @@ export const LegalPage: React.FC = () => {
                   <span>1. Information We Do NOT Collect</span>
                 </h2>
                 <p>
-                  When you use any of the 12 calculators on OmniMetrics Hub (such as Payment Gateway Fees, Profit Margins, Break-Even, ROAS, Freelance Rates, Loan EMI, Compound Interest, or Salary Tax), your computational inputs and results are processed exclusively in your device’s local JavaScript runtime. Contact Form submissions are sent securely via EmailJS solely to answer user inquiries.
+                  When you use any of the 15 calculators on OmniMetrics Hub (such as Payment Gateway Fees, Profit Margins, Break-Even, ROAS, Freelance Rates, Loan EMI, Compound Interest, or Salary Tax), your computational inputs and results are processed exclusively in your device’s local JavaScript runtime. Contact Form submissions are sent securely via EmailJS solely to answer user inquiries.
                 </p>
                 <ul className="list-disc pl-5 space-y-1 text-slate-600">
                   <li>We do not record your revenues, invoice amounts, profit margins, or ad spend figures.</li>
@@ -211,7 +211,7 @@ export const LegalPage: React.FC = () => {
                       <code>omni_privacy_consent</code>: Remembers your interaction with our transparency notice (stores <code>'accepted'</code> or <code>'essential_only'</code>).
                     </li>
                     <li>
-                      <code>omni_preferred_currency</code>: Remembers your active currency symbol preference across all 12 calculators (e.g., $, €, £, C$, A$, ¥, ₹).
+                      <code>omni_preferred_currency</code>: Remembers your active currency symbol preference across all 15 calculators (e.g., $, €, £, C$, A$, ¥, ₹).
                     </li>
                   </ul>
                   <p className="text-slate-500 text-[11px]">

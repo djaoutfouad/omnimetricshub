@@ -51,6 +51,11 @@ export const TOOL_ALIAS_MAP: Record<string, string> = {
   'clv': 'customer-ltv',
   'late-interest': 'late-payment-interest',
   'invoice-late-interest': 'late-payment-interest',
+  discount: 'discount-calculator',
+  'sale-price': 'discount-calculator',
+  roi: 'roi-calculator',
+  vat: 'sales-tax-vat-calculator',
+  'sales-tax': 'sales-tax-vat-calculator',
 };
 
 // Strict, high-precision metadata maps calibrated for SEO [Title 45-58 chars, Desc 130-155 chars]
@@ -114,6 +119,21 @@ const TOOL_METADATA_MAP: Record<string, { title: string; description: string }> 
     title: 'Net Salary & Take-Home Pay Tool | OmniMetrics',
     description:
       'Estimate annual and monthly net take-home salary after federal and state income tax deductions, social security withholdings, and payroll taxes.',
+  },
+  'discount-calculator': {
+    title: 'Discount & Sale Price Calculator | OmniMetrics',
+    description:
+      'Calculate the sale price after any percentage discount, how much you save, and the total to pay once sales tax is added to the discounted price.',
+  },
+  'roi-calculator': {
+    title: 'ROI & Annualized Return Calculator | OmniMetrics',
+    description:
+      'Calculate total return on investment and annualized ROI per year from an initial investment, final value, and holding period in years.',
+  },
+  'sales-tax-vat-calculator': {
+    title: 'Sales Tax & VAT Calculator | OmniMetrics',
+    description:
+      'Add sales tax or VAT to a net price or remove the tax hidden inside a tax-inclusive gross price, using your own local tax rate.',
   },
 };
 
@@ -242,7 +262,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
     return {
       title: 'Free Business Calculators Directory | OmniMetrics',
       description:
-        'Explore our directory of 12 free financial, e-commerce, marketing, freelance, and loan calculators with real-time math and detailed formula guides.',
+        'Explore our directory of 15 free financial, e-commerce, marketing, freelance, and loan calculators with real-time math and detailed formula guides.',
       canonicalPath: '/calculators/',
       ogType: 'website',
       schemaData: {
@@ -250,7 +270,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
         '@type': 'CollectionPage',
         name: 'Free Business Calculators Directory | OmniMetrics',
         description:
-          'Browse all 12 free financial, e-commerce, marketing, freelance, and investment calculators.',
+          'Browse all 15 free financial, e-commerce, marketing, freelance, and investment calculators.',
         url: getAbsoluteUrl('/calculators/'),
         hasPart: TOOLS_DATA.map((tool) => ({
           '@type': 'WebApplication',

@@ -66,7 +66,7 @@ const OG_IMAGE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 
   </g>
   <text x="415" y="290" fill="#FFFFFF" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="68" font-weight="700">OmniMetrics Hub</text>
   <text x="415" y="362" fill="#34D399" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="32" font-weight="600">Financial &amp; Business Calculators</text>
-  <text x="415" y="424" fill="#CBD5E1" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="24">12 Free Precision Tools &amp; Formula Guides • omnimetricshub.com</text>
+  <text x="415" y="424" fill="#CBD5E1" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="24">15 Free Precision Tools &amp; Formula Guides • omnimetricshub.com</text>
 </svg>
 `;
 

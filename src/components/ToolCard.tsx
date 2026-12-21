@@ -14,6 +14,9 @@ import {
   Package,
   CalendarClock,
   Landmark,
+  Tag,
+  Percent,
+  ReceiptText,
   ArrowUpRight,
   ExternalLink,
 } from 'lucide-react';
@@ -53,6 +56,12 @@ export const ToolCard: React.FC<Props> = ({ tool, onLaunch }) => {
         return <CalendarClock className="w-5 h-5" />;
       case 'Landmark':
         return <Landmark className="w-5 h-5" />;
+      case 'Tag':
+        return <Tag className="w-5 h-5" />;
+      case 'Percent':
+        return <Percent className="w-5 h-5" />;
+      case 'ReceiptText':
+        return <ReceiptText className="w-5 h-5" />;
       default:
         return <CreditCard className="w-5 h-5" />;
     }

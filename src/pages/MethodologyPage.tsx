@@ -172,12 +172,12 @@ export const MethodologyPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Formula & Guide Section Links for All 12 Calculators */}
+        {/* Formula & Guide Section Links for All 15 Calculators */}
         <section aria-labelledby="calculator-formulas-heading" className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-5 shadow-2xs">
           <div className="space-y-1.5">
             <h2 id="calculator-formulas-heading" className="text-xl font-bold text-slate-900 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-emerald-600 shrink-0" />
-              <span>Calculator Formulas & Guides Directory (All 12 Tools)</span>
+              <span>Calculator Formulas & Guides Directory (All 15 Tools)</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Select any calculator below to jump directly to the mathematical formula and guide section on that calculator&apos;s page:
@@ -226,7 +226,7 @@ export const MethodologyPage: React.FC = () => {
               Ready to calculate?
             </h2>
             <p className="text-xs text-slate-500">
-              Explore all 12 precision tools built on these computational standards.
+              Explore all 15 precision tools built on these computational standards.
             </p>
           </div>
           <Link

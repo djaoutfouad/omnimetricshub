@@ -204,7 +204,7 @@ export const AboutPage: React.FC = () => {
               Transparent Formulas & Full Tool Directory
             </h3>
             <p className="text-xs text-slate-300">
-              Read our verified methodology or explore all 12 interactive financial tools.
+              Read our verified methodology or explore all 15 interactive financial tools.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -220,7 +220,7 @@ export const AboutPage: React.FC = () => {
               className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs transition shadow-sm flex items-center gap-1.5 whitespace-nowrap"
             >
               <Calculator className="w-4 h-4" />
-              <span>All 12 Calculators</span>
+              <span>All 15 Calculators</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

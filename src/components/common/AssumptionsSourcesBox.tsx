@@ -13,7 +13,10 @@ export type CalculatorModelId =
   | 'compound-interest'
   | 'loan-emi'
   | 'customer-ltv'
-  | 'salary-tax';
+  | 'salary-tax'
+  | 'discount-calculator'
+  | 'roi-calculator'
+  | 'sales-tax-vat-calculator';
 
 interface OfficialReferenceLink {
   label: string;
@@ -133,6 +136,35 @@ const MODEL_SPECS: Record<CalculatorModelId, ModelSpec> = {
     references: [
       { label: 'US IRS Tax Withholding & Rates', url: 'https://www.irs.gov/' },
       { label: 'UK GOV.UK Income Tax Rates', url: 'https://www.gov.uk/income-tax-rates' },
+    ],
+  },
+  'discount-calculator': {
+    methodologyLabel: 'Percentage Discount & Sale Price Standard',
+    assumptions: [
+      'Computes Savings as Original Price × Discount % and Sale Price as Original Price × (1 − Discount %).',
+      'Sales tax, when entered, is calculated on the discounted sale price; set it to 0 if tax is included or does not apply.',
+      'Stacked discounts multiply rather than add: 20% off then 10% off equals 28% off in total.',
+    ],
+  },
+  'roi-calculator': {
+    methodologyLabel: 'Return on Investment & Annualized Return Standard',
+    assumptions: [
+      'Computes Total ROI as (Final Value − Initial Investment) / Initial Investment × 100.',
+      'Annualized ROI is the compound yearly rate: (Final / Initial)^(1 / Years) − 1.',
+      'Excludes taxes, fees, inflation, dividends, and any cash added or withdrawn during the period.',
+    ],
+    references: [
+      { label: 'Investor.gov (SEC)', url: 'https://www.investor.gov/' },
+    ],
+  },
+  'sales-tax-vat-calculator': {
+    methodologyLabel: 'Sales Tax / VAT Add-and-Remove Standard',
+    assumptions: [
+      'Adding tax: Gross = Net × (1 + Rate). Removing tax: Net = Gross / (1 + Rate); the tax inside a gross price is Gross − Net.',
+      'Uses only the rate you enter; it does not look up jurisdiction rates, reduced rates, or exemptions.',
+    ],
+    references: [
+      { label: 'GOV.UK VAT Rates', url: 'https://www.gov.uk/vat-rates' },
     ],
   },
 };

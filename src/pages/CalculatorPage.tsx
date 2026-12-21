@@ -25,7 +25,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 
-// Import All 12 Calculators
+// Import All 15 Calculators
 import { PaymentFeesCalc } from '../components/calculators/PaymentFeesCalc';
 import { ProfitMarginCalc } from '../components/calculators/ProfitMarginCalc';
 import { BreakEvenCalc } from '../components/calculators/BreakEvenCalc';
@@ -38,6 +38,9 @@ import { CompoundInterestCalc } from '../components/calculators/CompoundInterest
 import { LoanEmiCalc } from '../components/calculators/LoanEmiCalc';
 import { CustomerLtvCalc } from '../components/calculators/CustomerLtvCalc';
 import { SalaryTaxCalc } from '../components/calculators/SalaryTaxCalc';
+import { DiscountCalc } from '../components/calculators/DiscountCalc';
+import { RoiCalc } from '../components/calculators/RoiCalc';
+import { SalesTaxVatCalc } from '../components/calculators/SalesTaxVatCalc';
 import { CalculatorDisclaimer, DisclaimerDomain } from '../components/CalculatorDisclaimer';
 
 interface Props {
@@ -117,6 +120,12 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
         return <CustomerLtvCalc key={calcInstanceKey} currency={currency} />;
       case 'calc-salary':
         return <SalaryTaxCalc key={calcInstanceKey} currency={currency} />;
+      case 'calc-discount':
+        return <DiscountCalc key={calcInstanceKey} currency={currency} />;
+      case 'calc-roi':
+        return <RoiCalc key={calcInstanceKey} currency={currency} />;
+      case 'calc-vat':
+        return <SalesTaxVatCalc key={calcInstanceKey} currency={currency} />;
       default:
         return <div className="p-4 text-xs text-slate-500">Calculator under maintenance.</div>;
     }
@@ -136,6 +145,9 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
       case 'calc-loan-emi': return 'loan-emi';
       case 'calc-ltv': return 'ltv';
       case 'calc-salary': return 'salary';
+      case 'calc-discount': return 'discount';
+      case 'calc-roi': return 'roi';
+      case 'calc-vat': return 'vat';
       default: return 'general';
     }
   };

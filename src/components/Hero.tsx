@@ -64,7 +64,7 @@ export const Hero: React.FC<Props> = ({ selectedCategory, onSelectCategory }) =>
           </span>
         </h1>
         <p className="text-slate-300 text-sm sm:text-base font-medium max-w-xl mx-auto leading-relaxed mb-8">
-          12 real-time calculators for freelancers, founders, and digital marketers — no spreadsheets or signups required.
+          15 real-time calculators for freelancers, founders, and digital marketers — no spreadsheets or signups required.
         </p>
 
         {/* Category Filter Pills */}

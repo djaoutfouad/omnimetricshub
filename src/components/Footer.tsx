@@ -42,7 +42,7 @@ export const Footer: React.FC<Props> = ({
         {/* Calculators Quick Access */}
         <div>
           <h3 className="font-bold text-white uppercase tracking-wider text-[11px] mb-3">
-            Core Calculators (12 Tools)
+            Core Calculators (15 Tools)
           </h3>
           <ul className="space-y-1 text-xs text-slate-300">
             <li>
@@ -132,7 +132,7 @@ export const Footer: React.FC<Props> = ({
             </li>
             <li>
               <Link to="/calculators/" className="py-1 inline-block hover:text-white transition">
-                All 12 Calculators
+                All 15 Calculators
               </Link>
             </li>
             <li>

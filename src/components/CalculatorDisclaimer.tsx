@@ -14,6 +14,9 @@ export type DisclaimerDomain =
   | 'loan-emi'
   | 'ltv'
   | 'salary'
+  | 'discount'
+  | 'roi'
+  | 'vat'
   | 'general';
 
 interface Props {
@@ -83,6 +86,21 @@ export const CalculatorDisclaimer: React.FC<Props> = ({ domain, className = '' }
         return {
           title: 'Payroll & Tax Estimation Notice',
           body: 'This tool provides general take-home salary estimates. Actual net pay depends on your specific filing status, state/local income taxes, standard/itemized deductions, W-4 elections, and employer benefit plan contributions. It is not an official tax filing calculation.',
+        };
+      case 'discount':
+        return {
+          title: 'Discount & Sale Price Estimate',
+          body: 'Sale prices, stacked-discount rules, and whether sales tax applies to the discounted price vary by store policy and jurisdiction. Verify the final total at checkout.',
+        };
+      case 'roi':
+        return {
+          title: 'Investment Return Notice',
+          body: 'ROI figures exclude taxes, fees, inflation, and risk, and assume no money was added or withdrawn during the period. Past performance does not guarantee future results.',
+        };
+      case 'vat':
+        return {
+          title: 'Sales Tax & VAT Notice',
+          body: 'Tax rates, reduced rates, and exemptions vary by country, state, and product type. Enter your confirmed local rate and verify obligations with official guidance or a qualified tax professional.',
         };
       case 'general':
       default:

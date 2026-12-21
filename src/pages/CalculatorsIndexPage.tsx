@@ -23,7 +23,7 @@ export const CalculatorsIndexPage: React.FC<Props> = ({ currency }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const categories: { label: string; value: CategoryType }[] = [
-    { label: 'All 12 Calculators', value: 'ALL' },
+    { label: 'All 15 Calculators', value: 'ALL' },
     { label: 'E-Commerce', value: 'E-Commerce' },
     { label: 'Finance & Margins', value: 'Finance & Margins' },
     { label: 'Marketing & Ads', value: 'Marketing & Ads' },
@@ -54,7 +54,7 @@ export const CalculatorsIndexPage: React.FC<Props> = ({ currency }) => {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'All Financial & Business Calculators Directory | OmniMetrics Hub',
-    description: 'Browse all 12 free financial, e-commerce, marketing, freelance, and investment calculators.',
+    description: 'Browse all 15 free financial, e-commerce, marketing, freelance, and investment calculators.',
     url: getAbsoluteUrl('/calculators'),
     hasPart: TOOLS_DATA.map((tool) => ({
       '@type': 'WebApplication',
@@ -68,7 +68,7 @@ export const CalculatorsIndexPage: React.FC<Props> = ({ currency }) => {
     <ContentWithRails maxWidthClass="max-w-5xl 2xl:max-w-6xl">
       <SeoHead
         title="Free Business Calculators Directory | OmniMetrics"
-        description="Explore our directory of 12 free financial, e-commerce, marketing, freelance, and loan calculators with real-time math and detailed formula guides."
+        description="Explore our directory of 15 free financial, e-commerce, marketing, freelance, and loan calculators with real-time math and detailed formula guides."
         canonicalPath="/calculators/"
         schemaData={schemaData}
       />

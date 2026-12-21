@@ -14,6 +14,9 @@ import { CompoundInterestCalc } from '../calculators/CompoundInterestCalc';
 import { LoanEmiCalc } from '../calculators/LoanEmiCalc';
 import { CustomerLtvCalc } from '../calculators/CustomerLtvCalc';
 import { SalaryTaxCalc } from '../calculators/SalaryTaxCalc';
+import { DiscountCalc } from '../calculators/DiscountCalc';
+import { RoiCalc } from '../calculators/RoiCalc';
+import { SalesTaxVatCalc } from '../calculators/SalesTaxVatCalc';
 import { CalculatorDisclaimer, DisclaimerDomain } from '../CalculatorDisclaimer';
 
 interface Props {
@@ -68,6 +71,9 @@ export const CalculatorModal: React.FC<Props> = ({ tool, currency, onClose }) =>
       case 'calc-loan-emi': return 'loan-emi';
       case 'calc-ltv': return 'ltv';
       case 'calc-salary': return 'salary';
+      case 'calc-discount': return 'discount';
+      case 'calc-roi': return 'roi';
+      case 'calc-vat': return 'vat';
       default: return 'general';
     }
   };
@@ -98,6 +104,12 @@ export const CalculatorModal: React.FC<Props> = ({ tool, currency, onClose }) =>
         return <CustomerLtvCalc currency={currency} />;
       case 'calc-salary':
         return <SalaryTaxCalc currency={currency} />;
+      case 'calc-discount':
+        return <DiscountCalc currency={currency} />;
+      case 'calc-roi':
+        return <RoiCalc currency={currency} />;
+      case 'calc-vat':
+        return <SalesTaxVatCalc currency={currency} />;
       default:
         return <div className="text-xs text-slate-500 py-4">Calculator in active development.</div>;
     }

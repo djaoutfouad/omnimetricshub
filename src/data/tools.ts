@@ -965,4 +965,156 @@ Where:
       ],
     },
   },
+  {
+    id: 'calc-discount',
+    slug: 'discount-calculator',
+    name: 'Discount & Sale Price',
+    fullTitle: 'Discount & Sale Price Calculator (With Sales Tax)',
+    category: 'E-Commerce',
+    guideArticleSlug: 'discount-25-percent-off-120',
+    description: 'Work out the sale price after a percentage discount, how much you save, and the total to pay once sales tax is added to the discounted price.',
+    metaDescription: 'Free discount calculator: enter the original price and discount percentage to see the sale price, your savings, sales tax and total to pay.',
+    keywords: ['discount calculator', 'sale price calculator', 'percent off calculator', 'how much is 25 percent off', 'discount with tax calculator'],
+    tags: ['Percent Off', 'Sale Price', 'Savings', 'Sales Tax'],
+    iconName: 'Tag',
+    iconBgColor: 'bg-rose-950/80 border border-rose-800/40',
+    iconColor: 'text-rose-400',
+    tagColor: 'text-rose-700',
+    relatedToolIds: ['calc-margin', 'calc-vat', 'calc-fees', 'calc-breakeven'],
+    detailedGuide: {
+      whatIsIt: 'A percentage discount removes a share of the original price. A 25% discount means you pay 75% of the original price and save 25% of it. Sales tax, where it applies, is normally calculated on the discounted sale price, not the original price.',
+      howItWorks: 'Enter the original price, the discount percentage, and your sales tax rate (or 0 if tax is included or does not apply). The calculator shows how much you save, the sale price before tax, the tax amount, and the total to pay.',
+      formulaExplanation: 'Savings are the original price multiplied by the discount rate. The sale price is the original price minus the savings, which is the same as multiplying by (1 minus the discount rate). Tax is the sale price multiplied by the tax rate.',
+      formulaMath: `Savings = Original Price × (Discount % / 100)
+Sale Price = Original Price − Savings = Original Price × (1 − Discount % / 100)
+Sales Tax = Sale Price × (Tax % / 100)
+Total to Pay = Sale Price + Sales Tax`,
+      stepByStepExample: `Example: An item costs $120.00 with 25% off and 8% sales tax.
+
+1. Savings = $120.00 × 0.25 = $30.00.
+2. Sale Price = $120.00 − $30.00 = $90.00.
+3. Sales Tax = $90.00 × 0.08 = $7.20.
+4. Total to Pay = $90.00 + $7.20 = $97.20.`,
+      whenToUse: [
+        'Checking a sale price before you buy, including the tax you will actually pay.',
+        'Planning a promotion and seeing the customer-facing price at each discount level.',
+        'Comparing two offers, such as 25% off versus a fixed amount off.',
+      ],
+      commonMistakes: [
+        'Adding two discounts together: 20% off followed by an extra 10% off is a 28% total discount, not 30%, because the second discount applies to the already reduced price.',
+        'Calculating sales tax on the original price instead of the discounted sale price.',
+        'Confusing "25% off" (pay 75%) with "pay 25%" — they are opposites.',
+      ],
+      practicalTips: [
+        'To undo a discount and find the original price, divide the sale price by (1 − Discount %).',
+        'Sellers: check the margin left after the discount with the profit margin calculator before advertising the offer.',
+      ],
+      faqs: [
+        { q: 'How much is 25% off $120?', a: 'You save $30.00 and pay $90.00 before tax. With 8% sales tax on the sale price, the total is $97.20.' },
+        { q: 'Is sales tax charged on the discounted price?', a: 'In most US states, sales tax is calculated on the discounted selling price. Rules vary by jurisdiction and by whether a coupon is a store or manufacturer coupon, so check your local rules.' },
+        { q: 'How do I find the original price from a sale price?', a: 'Divide the sale price by (1 minus the discount rate). A $90 sale price after 25% off means the original was $90 / 0.75 = $120.' },
+      ],
+    },
+  },
+  {
+    id: 'calc-roi',
+    slug: 'roi-calculator',
+    name: 'ROI & Annualized Return',
+    fullTitle: 'Return on Investment (ROI) & Annualized ROI Calculator',
+    category: 'Investing',
+    guideArticleSlug: 'roi-10000-to-13500',
+    description: 'Calculate total return on investment and the annualized return per year from an initial amount, a final value, and the holding period.',
+    metaDescription: 'Free ROI calculator: enter initial investment, final value and years to see profit, total ROI percentage and annualized return per year.',
+    keywords: ['roi calculator', 'return on investment calculator', 'annualized roi calculator', 'investment return percentage', 'roi formula'],
+    tags: ['ROI', 'Annualized', 'Profit', 'Investing'],
+    iconName: 'Percent',
+    iconBgColor: 'bg-teal-950/80 border border-teal-800/40',
+    iconColor: 'text-teal-400',
+    tagColor: 'text-teal-700',
+    relatedToolIds: ['calc-compound', 'calc-breakeven', 'calc-roas', 'calc-ltv'],
+    detailedGuide: {
+      whatIsIt: 'Return on investment (ROI) measures profit relative to the amount invested. Total ROI covers the whole holding period; annualized ROI converts it into an equivalent per-year rate so investments held for different lengths of time can be compared fairly.',
+      howItWorks: 'Enter the initial investment, the final value (what you received or what it is worth now), and the holding period in years. The calculator shows profit or loss, total ROI, the money multiple, and the annualized ROI.',
+      formulaExplanation: 'Total ROI is profit divided by the initial investment. Annualized ROI is the compound yearly rate that turns the initial amount into the final value over the holding period.',
+      formulaMath: `Profit = Final Value − Initial Investment
+Total ROI (%) = (Profit / Initial Investment) × 100
+Annualized ROI (%) = ((Final Value / Initial Investment) ^ (1 / Years) − 1) × 100
+Money Multiple = Final Value / Initial Investment`,
+      stepByStepExample: `Example: You invest $10,000.00 and it grows to $13,500.00 over 3 years.
+
+1. Profit = $13,500.00 − $10,000.00 = $3,500.00.
+2. Total ROI = $3,500.00 / $10,000.00 × 100 = 35.00%.
+3. Annualized ROI = (1.35 ^ (1/3) − 1) × 100 = 10.52% per year.
+4. Money Multiple = $13,500.00 / $10,000.00 = 1.35x.`,
+      whenToUse: [
+        'Comparing two investments held for different lengths of time.',
+        'Judging whether a business project, equipment purchase, or marketing spend paid back.',
+        'Checking a quoted return: a 50% total ROI means very different yearly rates over 2 years versus 5 years.',
+      ],
+      commonMistakes: [
+        'Comparing total ROI figures without adjusting for time — always annualize when periods differ.',
+        'Forgetting fees, taxes, and inflation, which reduce the real return below the headline ROI.',
+        'Counting money you added during the period as profit.',
+      ],
+      practicalTips: [
+        'Use annualized ROI to compare against annual rates such as savings interest or loan APR.',
+        'For regular monthly investing, the compound interest calculator models contributions over time.',
+      ],
+      faqs: [
+        { q: 'What is the ROI formula?', a: 'ROI = (Final Value − Initial Investment) / Initial Investment × 100. Growing $10,000 to $13,500 is a 35% ROI.' },
+        { q: 'What is annualized ROI?', a: 'The equivalent compound return per year. A 35% total ROI over 3 years equals 10.52% per year, because 1.1052 cubed is about 1.35.' },
+        { q: 'Can ROI be negative?', a: 'Yes. If the final value is below the initial investment, profit and ROI are negative — for example $10,000 falling to $9,000 is a −10% ROI.' },
+      ],
+    },
+  },
+  {
+    id: 'calc-vat',
+    slug: 'sales-tax-vat-calculator',
+    name: 'Sales Tax & VAT',
+    fullTitle: 'Sales Tax & VAT Calculator (Add or Remove Tax)',
+    category: 'Finance & Margins',
+    guideArticleSlug: 'vat-20-percent-add-remove',
+    description: 'Add sales tax or VAT to a net price, or remove the tax hidden inside a gross price, using your own local tax rate.',
+    metaDescription: 'Free sales tax and VAT calculator: add tax to a net amount or extract the tax from a tax-inclusive price at any rate.',
+    keywords: ['sales tax calculator', 'vat calculator', 'add vat calculator', 'remove vat calculator', 'tax inclusive price calculator'],
+    tags: ['VAT', 'Sales Tax', 'Net', 'Gross'],
+    iconName: 'ReceiptText',
+    iconBgColor: 'bg-cyan-950/80 border border-cyan-800/40',
+    iconColor: 'text-cyan-400',
+    tagColor: 'text-cyan-700',
+    relatedToolIds: ['calc-discount', 'calc-margin', 'calc-salary', 'calc-fees'],
+    detailedGuide: {
+      whatIsIt: 'Sales tax and VAT are charged as a percentage of the net (before-tax) price. Adding tax multiplies the net amount by (1 + rate). Removing tax from a tax-inclusive gross price divides by (1 + rate) — it never means subtracting that percentage from the gross amount.',
+      howItWorks: 'Choose "Add tax" if your amount is before tax, or "Remove tax" if tax is already included. Enter the amount and your local rate. The calculator shows the net amount, the tax amount, and the gross total.',
+      formulaExplanation: 'Gross equals net multiplied by one plus the rate. Net equals gross divided by one plus the rate. The tax amount is the difference between gross and net.',
+      formulaMath: `Add Tax:    Gross = Net × (1 + Rate % / 100)
+Remove Tax: Net = Gross / (1 + Rate % / 100)
+Tax Amount = Gross − Net`,
+      stepByStepExample: `Example at a 20% VAT rate:
+
+Adding tax: Net $200.00 × 1.20 = $240.00 gross. Tax = $40.00.
+Removing tax: Gross $240.00 / 1.20 = $200.00 net. Tax = $40.00.
+
+Note the trap: 20% of $240.00 is $48.00, but the tax inside $240.00 is $40.00, because the 20% was charged on the $200.00 net amount.`,
+      whenToUse: [
+        'Pricing products where the shelf price must include VAT.',
+        'Extracting the tax from receipts and invoices for bookkeeping.',
+        'Quoting a client a tax-inclusive total from a net fee.',
+      ],
+      commonMistakes: [
+        'Subtracting the rate percentage from the gross price to "remove" tax — divide by (1 + rate) instead.',
+        'Using another country or state rate: rates and rules are local, so enter your own.',
+        'Applying tax before a discount when your local rules tax the discounted price.',
+      ],
+      practicalTips: [
+        'Keep net, tax, and gross as three separate lines on invoices so customers and accountants can verify each figure.',
+        'Check your official local rate before quoting; this tool calculates with the rate you enter and does not look rates up.',
+      ],
+      faqs: [
+        { q: 'How do I add 20% VAT to $200?', a: 'Multiply by 1.20: $200 × 1.20 = $240 gross, of which $40 is VAT.' },
+        { q: 'How much VAT is inside a $240 price at 20%?', a: 'Divide by 1.20 to get the $200 net amount; the VAT inside is $240 − $200 = $40, not $48.' },
+        { q: 'Does this calculator know my local tax rate?', a: 'No. Enter your own local sales tax or VAT rate; the calculator does the arithmetic for any rate you give it.' },
+      ],
+    },
+  },
 ];
