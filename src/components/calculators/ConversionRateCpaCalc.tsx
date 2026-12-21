@@ -98,15 +98,15 @@ export const ConversionRateCpaCalc: React.FC<Props> = ({ currency }) => {
       ? roundToDecimals((safeConversions / safeVisitors) * 100, 2)
       : null;
 
-  // CPA: requires conversions > 0 and adSpend > 0
+  // CPA: requires conversions > 0 (zero spend correctly gives a $0 CPA)
   const cpa =
-    isFormValid && safeConversions > 0 && safeAdSpend > 0
+    isFormValid && safeConversions > 0
       ? roundToDecimals(safeAdSpend / safeConversions, 2)
       : null;
 
-  // CPC: requires visitors > 0 and adSpend > 0
+  // CPC: requires visitors > 0 (zero spend correctly gives a $0 CPC)
   const cpc =
-    isFormValid && safeVisitors > 0 && safeAdSpend > 0
+    isFormValid && safeVisitors > 0
       ? roundToDecimals(safeAdSpend / safeVisitors, 2)
       : null;
 

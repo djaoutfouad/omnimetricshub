@@ -136,7 +136,7 @@ export const ContactPage: React.FC = () => {
     '@type': 'ContactPage',
     name: 'Contact OmniMetrics Hub',
     description:
-      'Get in touch with the OmniMetrics Hub team for mathematical feedback, advertising inquiries, or calculation suggestions.',
+      'Get in touch with Fouad D., who runs OmniMetrics Hub for mathematical feedback, advertising inquiries, or calculation suggestions.',
     url: getAbsoluteUrl('/contact/'),
     mainEntity: {
       '@type': 'Organization',
@@ -149,8 +149,8 @@ export const ContactPage: React.FC = () => {
   return (
     <ContentWithRails maxWidthClass="max-w-3xl 2xl:max-w-4xl">
       <SeoHead
-        title="Contact Support & Inquiries Team | OmniMetrics"
-        description="Get in touch with the OmniMetrics Hub team for financial formula feedback, mathematical inquiries, calculator suggestions, or editorial support."
+        title="Contact OmniMetrics Hub | OmniMetrics"
+        description="Get in touch with Fouad D., who runs OmniMetrics Hub for financial formula feedback, mathematical inquiries, calculator suggestions, or editorial support."
         canonicalPath="/contact/"
         schemaData={schemaData}
       />
@@ -200,7 +200,7 @@ export const ContactPage: React.FC = () => {
               Send a Message
             </h2>
             <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
-              Fill out the form below to reach the OmniMetrics Hub team.
+              Fill out the form below to reach Fouad D., who runs OmniMetrics Hub.
             </p>
           </div>
         </div>
@@ -214,7 +214,7 @@ export const ContactPage: React.FC = () => {
             <div className="space-y-1">
               <h3 className="text-base font-extrabold text-emerald-950">Message Sent Successfully!</h3>
               <p className="text-xs text-emerald-800 max-w-md mx-auto leading-relaxed">
-                Thank you for contacting OmniMetrics Hub. Our support team has received your message and will review it promptly.
+                Thank you for contacting OmniMetrics Hub. Your message has been sent. Fouad D. reads messages himself, so response times can vary.
               </p>
             </div>
             <button

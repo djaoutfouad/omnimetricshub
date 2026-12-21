@@ -3,12 +3,12 @@ import { FaqItem } from '../types';
 export const FAQS_DATA: FaqItem[] = [
   {
     question: 'How accurate are the payment gateway fee calculations?',
-    answer: 'Our calculators use standard published 2026 rates for domestic transactions (e.g., Stripe standard 2.9% + $0.30, PayPal standard 3.49% + $0.49). Custom interchange rates and flat fees can also be adjusted directly to match your specific merchant account tier.',
+    answer: 'Our calculators use standard published 2026 rates for domestic transactions (e.g., Stripe standard 2.9% + $0.30, PayPal Checkout 3.49% + $0.49). Custom interchange rates and flat fees can also be adjusted directly to match your specific merchant account tier.',
     category: 'Payments',
   },
   {
     question: 'Is my financial data stored or transmitted to external servers?',
-    answer: 'No. 100% of calculations execute directly in your browser client-side. OmniMetrics Hub does not log, track, or transmit your entered balance figures or company metrics to external databases.',
+    answer: 'Calculations execute in your browser and inputs are not sent to our servers. If you copy a shareable link, that link contains the inputs, so only send it where you are comfortable sharing those numbers.',
     category: 'Privacy',
   },
   {
@@ -23,12 +23,12 @@ export const FAQS_DATA: FaqItem[] = [
   },
   {
     question: 'Can I export or copy the calculation results?',
-    answer: 'Yes, every calculator modal includes a 1-click "Copy Summary" button that creates a formatted breakdown ready to paste into client proposals, Slack, or financial spreadsheets.',
+    answer: 'Yes, every calculator includes a 1-click "Copy Summary" button that creates a formatted breakdown ready to paste into client proposals, Slack, or financial spreadsheets.',
     category: 'General',
   },
   {
     question: 'How does ROAS differ from Net Ad ROI?',
-    answer: 'ROAS (Return on Ad Spend) measures gross revenue generated per dollar spent on advertising (e.g. $4 revenue on $1 ad spend = 4.0x or 400%). Net Ad Profit subtracts the ad spend from revenue ($3 net profit).',
+    answer: 'ROAS (Return on Ad Spend) measures gross revenue generated per dollar spent on advertising (e.g. $4 revenue on $1 ad spend = 4.0x or 400%). Revenue minus ad spend is $3 before product costs; true campaign profit also subtracts COGS and other direct costs.',
     category: 'Marketing',
   },
 ];

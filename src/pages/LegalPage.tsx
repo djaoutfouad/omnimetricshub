@@ -134,14 +134,14 @@ export const LegalPage: React.FC = () => {
                 Official Compliance Document
               </span>
               <span className="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full font-bold">
-                Updated October 2026
+                Updated December 2026
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               {meta.heading}
             </h1>
             <p className="text-xs text-slate-500">
-              Effective Date: February 1, 2026 • Last Reviewed: October 2026
+              Last Reviewed: 21 December 2026
             </p>
           </header>
 
@@ -156,7 +156,7 @@ export const LegalPage: React.FC = () => {
                   <span>Privacy Summary: 100% Client-Side Computation</span>
                 </div>
                 <p className="text-xs text-emerald-900 leading-relaxed">
-                  OmniMetrics Hub computes all financial, e-commerce, and business calculations directly inside your web browser. No numbers, rates, salaries, or financial figures entered into any calculator are ever collected, logged, or transmitted to any server. Standard HTTP connection headers (IP address and browser user-agent) are transmitted only to our hosting edge CDN and the disclosed static asset hosts listed in Section 5 (Google Fonts, Unsplash CDN for selected editorial images, and EmailJS when you voluntarily submit the Contact form).
+                  OmniMetrics Hub computes all financial, e-commerce, and business calculations directly inside your web browser. Numbers entered into a calculator are not sent to our servers. Two exceptions are under your control: a shareable calculator link contains the inputs in its URL, so opening or sending that link exposes those inputs to the hosting service and to whoever receives the link; and the Contact form sends your message through EmailJS. Standard connection data (IP address and browser user-agent) is also processed by our hosting CDN, Google Fonts, Unsplash for selected editorial images, and Google AdSense where advertising is shown, as described below.
                 </p>
               </div>
 
@@ -202,7 +202,7 @@ export const LegalPage: React.FC = () => {
                   <span>3. Local Storage, Caching & Cookie Preferences</span>
                 </h2>
                 <p>
-                  OmniMetrics Hub does not deploy tracking pixels or third-party user fingerprinting. Advertising cookies are used only as described in Section 4 and subject to the visitor&apos;s consent choices. Browser cache and <code>localStorage</code> are used on your local client device for core usability preferences:
+                  OmniMetrics Hub itself does not set advertising cookies. Third-party advertising (Google AdSense) may use cookies as described in Section 4. Browser cache and <code>localStorage</code> are used on your local client device for core usability preferences:
                 </p>
                 <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2 text-xs">
                   <div className="font-bold text-slate-800">Local Storage Keys Used (Client-Side Only):</div>
@@ -328,7 +328,7 @@ export const LegalPage: React.FC = () => {
               <section className="space-y-3 pt-4 border-t border-slate-100">
                 <h2 className="text-base font-extrabold text-slate-900">2. Informational & Estimation Purpose</h2>
                 <p>
-                  All computational engines, models, formulas, and educational guides on OmniMetrics Hub are provided strictly for informational, educational, and preliminary planning purposes. While our formulas follow established accounting and quantitative standards, real-world business outcomes are subject to external variables, contract terms, market volatility, and jurisdictional tax laws.
+                  All computational engines, models, formulas, and educational guides on OmniMetrics Hub are provided strictly for informational, educational, and preliminary planning purposes. While our formulas are stated and checked on each page, real-world business outcomes are subject to external variables, contract terms, market volatility, and jurisdictional tax laws.
                 </p>
               </section>
 
@@ -349,7 +349,7 @@ export const LegalPage: React.FC = () => {
                     <strong>Prohibited Activities:</strong> You may not engage in automated scraping, bulk data harvesting, denial-of-service attacks, reverse engineering of client scripts, or unauthorized iframe framing of our tools without prior written consent.
                   </li>
                   <li>
-                    <strong>Copyright:</strong> All editorial text, guide explanations, user interface designs, custom graphics, and software code are the intellectual property of OmniMetrics Hub and protected by copyright and intellectual property laws.
+                    <strong>Copyright:</strong> The editorial text, guide explanations, user interface designs, and software code created for OmniMetrics Hub are its intellectual property; third-party names, logos, and stock photography remain the property of their respective owners and protected by copyright and intellectual property laws.
                   </li>
                 </ul>
               </section>
@@ -459,7 +459,7 @@ export const LegalPage: React.FC = () => {
               <section className="space-y-3 pt-4 border-t border-slate-100">
                 <h2 className="text-base font-extrabold text-slate-900">4. Editorial & Formula Inquiries</h2>
                 <p>
-                  We are committed to mathematical accuracy and transparency. If you identify a formula edge case, typographical issue, or have a suggestion for improving our documentation, please contact our research team at:{' '}
+                  We are committed to mathematical accuracy and transparency. If you identify a formula edge case, typographical issue, or have a suggestion for improving our documentation, please contact Fouad D. at:{' '}
                   <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-emerald-600 font-semibold underline">
                     {SITE_CONFIG.contactEmail}
                   </a>

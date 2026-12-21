@@ -43,7 +43,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         heading: '2. Standard Schedule Comparison (Domestic Rates)',
         content: 'Here is how standard published US domestic online transaction rates compare across two major tier-1 payment gateways for typical transaction sizes (illustrative examples in USD; check each provider\'s official pricing page for current schedules):',
         table: {
-          headers: ['Transaction Tier', 'Stripe Standard (2.9% + $0.30)', 'PayPal Standard (3.49% + $0.49)', 'Difference (Merchant Savings)'],
+          headers: ['Transaction Tier', 'Stripe Standard (2.9% + $0.30)', 'PayPal Checkout (3.49% + $0.49)', 'Difference (Merchant Savings)'],
           rows: [
             ['$25 Micro-sale', '$1.03 (Net: $23.97)', '$1.36 (Net: $23.64)', '+$0.33 saved on Stripe'],
             ['$100 Retail Order', '$3.20 (Net: $96.80)', '$3.98 (Net: $96.02)', '+$0.78 saved on Stripe'],
@@ -261,11 +261,11 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         heading: '2. Accounting for Hidden Solopreneur Overhead',
         content: 'A sustainable freelance rate must factor in four critical cost layers (illustrative US ranges; actual figures vary widely by country, tax bracket, and personal circumstances):',
         table: {
-          headers: ['Expense Category', 'Illustrative Annual Cost (USD)', 'Typical Share of Gross Income (Estimates Vary)', 'Why It Matters'],
+          headers: ['Expense Category', 'Illustrative Annual Cost (USD)', 'Share of a $100,000 Gross Example', 'Why It Matters'],
           rows: [
             ['Self-Employment & Income Tax', '$20,000 – $35,000', '25% – 35%', 'Covers federal, state, and FICA/SE taxes'],
-            ['Healthcare & Disability', '$6,000 – $12,000', '8% – 12%', 'Zero employer healthcare subsidies'],
-            ['Software, Gear & Office', '$4,000 – $8,000', '5% – 8%', 'Design tools, web hosting, equipment, accounting'],
+            ['Healthcare & Disability', '$6,000 – $12,000', '6% – 12%', 'Zero employer healthcare subsidies'],
+            ['Software, Gear & Office', '$4,000 – $8,000', '4% – 8%', 'Design tools, web hosting, equipment, accounting'],
             ['Unpaid Time Off & Sickness', 'Equivalent to 4 – 6 weeks', '8% – 12%', 'Must be pre-funded across billable weeks'],
           ],
         },
@@ -507,7 +507,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '4. Critical Sourcing and Pricing Rules',
-        content: 'In this example, the true landed cost is $18.99—nearly 58% higher than the initial $12.00 FOB quote. Pricing the item at $24.00 expecting a 50% margin would actually yield a dangerously thin 20.8% gross margin ($5.01 gross profit).',
+        content: 'In this example, the true landed cost is $18.99—nearly 58% higher than the initial $12.00 FOB quote. Pricing the item at $24.00 expecting a 50% margin would actually yield a dangerously thin 20.9% gross margin ($5.01 gross profit).',
         bulletPoints: [
           'Always verify the exact Harmonized Tariff Schedule (HTS / HS code) with your customs authority or a licensed customs broker before finalizing purchase orders.',
           'Consolidate sea freight shipments into Full Container Loads (FCL) where volume allows to reduce per-unit freight costs compared to LCL.',
@@ -586,7 +586,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     faqs: [
       {
         q: 'What is the difference between marginal tax rate and effective tax rate?',
-        a: 'Your marginal tax rate is the highest bracket applied to your last dollar of income. Your effective tax rate is the actual percentage of total income paid in taxes (Total Tax Paid / Total Gross Income), which is always lower than your marginal rate due to progressive brackets and deductions.',
+        a: 'Your marginal tax rate is the highest bracket applied to your last dollar of income. Your effective tax rate is the actual percentage of total income paid in taxes (Total Tax Paid / Total Gross Income), which is usually lower than your top marginal rate where progressive brackets and deductions apply.',
       },
       {
         q: 'How many work hours are in a standard salaried year?',
@@ -596,7 +596,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     sections: [
       {
         heading: '1. Why Gross Salary Does Not Match Take-Home Cash',
-        content: 'When accepting an employment offer or planning a personal budget, evaluating compensation solely on top-line gross salary is misleading. Mandatory payroll withholdings (income taxes, social security, medicare) and pre-tax benefit deductions (health insurance, retirement contributions) significantly reduce the actual cash deposited into your bank account.',
+        content: 'When accepting an employment offer or planning a personal budget, evaluating compensation solely on top-line gross salary is misleading. Mandatory payroll withholdings (income taxes, Social Security, Medicare) and pre-tax benefit deductions (health insurance, retirement contributions) significantly reduce the actual cash deposited into your bank account.',
       },
       {
         heading: '2. The Salary Paycheck Conversion Math',
@@ -680,7 +680,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         content: 'To increase conversion rates without inflating media spend:',
         bulletPoints: [
           'Eliminate checkout friction: enable one-click digital wallets (Apple Pay, Google Pay, Shop Pay) to reduce mobile cart abandonment.',
-          'Optimize mobile page load speed: industry performance reports (such as Akamai retail speed studies) have estimated that even a 100ms delay can reduce conversion rates by up to ~7%, though exact impact varies by store and audience.',
+          'Optimize mobile page load speed and checkout usability, and measure the effect on your own store rather than relying on generic benchmarks.',
           'Align ad headline messaging with landing page copy to maintain clear continuity and reduce bounce rates.',
         ],
       },
@@ -702,7 +702,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     faqs: [
       {
         q: 'Which processor has the lowest standard published online card fee?',
-        a: 'Based on standard published US domestic online checkout schedules, Stripe (2.9% + $0.30) and Square Online standard checkout (2.9% + $0.30) share a lower baseline rate than PayPal Standard Online Checkout (3.49% + $0.49). However, custom volume pricing, card-present rates, invoicing tiers, and regional schedules differ—always check each provider\'s official pricing page for current rates.',
+        a: 'Based on standard published US domestic online checkout schedules, Stripe (2.9% + $0.30) and Square Plus/Premium online payments (2.9% + $0.30, before the Square plan subscription) share a lower per-transaction rate than PayPal Checkout (3.49% + $0.49) and Square Free online payments (3.3% + $0.30). However, plan subscriptions, custom volume pricing, card-present rates, and regional schedules differ—always check each provider\'s official pricing page for current rates.',
       },
       {
         q: 'Why do small transactions have a much higher effective processing rate?',
@@ -717,9 +717,9 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           headers: ['Processor (Standard Published US Online Rate)', 'Published Fee Formula (Example)', 'Fee on $100.00 Sale', 'Fee on $1,000.00 Sale'],
           rows: [
             ['Stripe Standard Online', '2.90% + $0.30', '$3.20 (Net: $96.80 • 3.20% eff.)', '$29.30 (Net: $970.70 • 2.93% eff.)'],
-            ['Square Online Standard Checkout', '2.90% + $0.30', '$3.20 (Net: $96.80 • 3.20% eff.)', '$29.30 (Net: $970.70 • 2.93% eff.)'],
-            ['Square Online Invoices (Example Tier)', '3.30% + $0.30', '$3.60 (Net: $96.40 • 3.60% eff.)', '$33.30 (Net: $966.70 • 3.33% eff.)'],
-            ['PayPal Standard Online Checkout', '3.49% + $0.49', '$3.98 (Net: $96.02 • 3.98% eff.)', '$35.39 (Net: $964.61 • 3.54% eff.)'],
+            ['Square Free Online / Invoice', '3.30% + $0.30', '$3.60 (Net: $96.40 • 3.60% eff.)', '$33.30 (Net: $966.70 • 3.33% eff.)'],
+            ['Square Plus / Premium Online / Invoice', '2.90% + $0.30', '$3.20 (Net: $96.80 • 3.20% eff.)', '$29.30 (Net: $970.70 • 2.93% eff.)'],
+            ['PayPal Checkout', '3.49% + $0.49', '$3.98 (Net: $96.02 • 3.98% eff.)', '$35.39 (Net: $964.61 • 3.54% eff.)'],
           ],
         },
       },
@@ -730,7 +730,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '3. How Fixed Fees Impact Small Transactions (Worked Example)',
-        content: 'Headline percentage rates can hide the true cost of low-ticket sales because the fixed fee does not shrink on small orders. Consider a $10.00 digital download (worked example in USD using standard published rates):\n\n• Stripe / Square Online (2.9% + $0.30): ($10.00 × 0.029) + $0.30 = $0.29 + $0.30 = $0.59 fee → 5.90% effective rate ($9.41 net).\n• PayPal Standard Checkout (3.49% + $0.49): ($10.00 × 0.0349) + $0.49 = $0.35 + $0.49 = $0.84 fee → 8.39% effective rate ($9.16 net).\n\nCompare that to a $1,000.00 invoice on Stripe ($29.30 fee = 2.93% effective rate): as ticket size rises, the fixed fee becomes negligible and the effective rate converges toward the percentage rate.',
+        content: 'Headline percentage rates can hide the true cost of low-ticket sales because the fixed fee does not shrink on small orders. Consider a $10.00 digital download (worked example in USD using standard published rates):\n\n• Stripe, and Square Plus/Premium online (2.9% + $0.30): ($10.00 × 0.029) + $0.30 = $0.29 + $0.30 = $0.59 fee → 5.90% effective rate ($9.41 net).\n• PayPal Checkout (3.49% + $0.49): ($10.00 × 0.0349) + $0.49 = $0.349 + $0.49 = $0.839 fee (rounded to $0.84) → 8.39% effective rate ($9.16 net).\n\nCompare that to a $1,000.00 invoice on Stripe ($29.30 fee = 2.93% effective rate): as ticket size rises, the fixed fee becomes negligible and the effective rate converges toward the percentage rate.',
       },
       {
         heading: '4. Choosing the Right Gateway for Your Business',
@@ -817,7 +817,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     faqs: [
       {
         q: 'Why should product pricing start with Total Landed Cost instead of factory cost?',
-        a: 'Factory (FOB) quotes exclude ocean or air freight, import customs tariffs, marine insurance, and retail packaging. Pricing solely off factory cost routinely overstates gross margin by 15 to 30 percentage points once shipping and duties arrive (estimates vary by shipping lane and product category).',
+        a: 'Factory (FOB) quotes exclude ocean or air freight, import customs tariffs, marine insurance, and retail packaging. Pricing solely off factory cost overstates gross margin once shipping and duties arrive; how much depends on the shipping lane and product category.',
       },
       {
         q: 'What is the difference between cost-plus markup pricing and target-margin pricing?',
@@ -902,7 +902,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       },
       {
         heading: '3. Worked Example & Polite Late-Fee Clause Sample',
-        content: 'Worked example in USD (illustrative contractual rate example only):\nSuppose a $4,000.00 Net 30 invoice goes unpaid for 45 calendar days past its due date under an agreed 12.0% annual late-interest rate (1.0% per month):\n• Daily Interest = $4,000.00 × (0.12 / 365) = $1.3151 per day\n• Accrued Interest (45 days) = $4,000.00 × (0.12 / 365) × 45 = $59.18\n• Total Balance Due = $4,000.00 + $59.18 = $4,059.18\n\nPolite Sample Late-Fee Clause (Illustrative Template — Not Legal Advice):\n"Payment is due within 30 calendar days of the invoice date (Net 30). Invoices remaining unpaid after the due date may accrue simple late interest at [X]% per annum (or the maximum rate permitted by applicable law, whichever is lower) from the due date until paid in full. Please reach out prior to the due date if you need to coordinate payment timing."',
+        content: 'Worked example in USD (illustrative contractual rate example only):\nSuppose a $4,000.00 Net 30 invoice goes unpaid for 45 calendar days past its due date under an agreed 12.0% annual simple late-interest rate:\n• Daily Interest = $4,000.00 × (0.12 / 365) = $1.3151 per day\n• Accrued Interest (45 days) = $4,000.00 × (0.12 / 365) × 45 = $59.18\n• Total Balance Due = $4,000.00 + $59.18 = $4,059.18\n\nPolite Sample Late-Fee Clause (Illustrative Template — Not Legal Advice):\n"Payment is due within 30 calendar days of the invoice date (Net 30). Invoices remaining unpaid after the due date may accrue simple late interest at [X]% per annum (or the maximum rate permitted by applicable law, whichever is lower) from the due date until paid in full. Please reach out prior to the due date if you need to coordinate payment timing."',
       },
       {
         heading: '4. Practical Tips for Getting Paid on Time',
@@ -949,7 +949,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     title: 'PayPal vs Stripe Fees on $500: Which Costs Less?',
     category: 'PAYMENTS',
     readTime: '',
-    snippet: 'On a $500 US domestic online payment, Stripe standard pricing costs $14.80 and you keep $485.20, while PayPal standard pricing costs $17.94 and you keep $482.06 — a $3.14 difference.',
+    snippet: 'On a $500 US domestic online payment, Stripe standard pricing costs $14.80 and you keep $485.20, while PayPal Checkout pricing costs $17.94 and you keep $482.06 — a $3.14 difference.',
     tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.PAYMENTS,
     relatedToolIds: ['calc-fees', 'calc-margin', 'calc-freelance'],
     relatedArticleSlugs: ['stripe-fee-on-1000', 'payment-gateway-fees-breakdown'],
@@ -966,10 +966,10 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       { q: 'Are these rates the same in every country?', a: 'No. Both providers publish country-specific pricing, and international cards and currency conversion usually add percentage points.' },
     ],
     sections: [
-      { heading: 'Direct answer', content: 'On a $500 payment at standard published US domestic online rates, Stripe costs less. Stripe charges 2.9% + $0.30, which is $14.50 + $0.30 = $14.80, so you keep $485.20. PayPal charges 3.49% + $0.49, which is $17.45 + $0.49 = $17.94, so you keep $482.06. The difference is $3.14 on this one payment. That sounds small until you repeat it: a freelancer or store taking twenty $500 payments a month would keep about $62.80 more per month at the Stripe rate, before any other costs. Fees are not the only reason to choose a payment provider — checkout conversion, payout speed, dispute handling and where your customers already have accounts all matter — but the fee itself is the one part you can calculate exactly before you decide, and that is what this page does.' },
+      { heading: 'Direct answer', content: 'On a $500 payment at standard published US domestic online rates, Stripe costs less. Stripe charges 2.9% + $0.30, which is $14.50 + $0.30 = $14.80, so you keep $485.20. PayPal Checkout charges 3.49% + $0.49, which is $17.45 + $0.49 = $17.94, so you keep $482.06. The difference is $3.14 on this one payment. That sounds small until you repeat it: a freelancer or store taking twenty $500 payments a month would keep about $62.80 more per month at the Stripe rate, before any other costs. Fees are not the only reason to choose a payment provider — checkout conversion, payout speed, dispute handling and where your customers already have accounts all matter — but the fee itself is the one part you can calculate exactly before you decide, and that is what this page does.' },
       { heading: 'The $500 calculation, step by step', content: 'Both fees have the same shape: a percentage of the amount the customer pays, plus a fixed fee per successful transaction. For Stripe, multiply $500 by 0.029 to get $14.50, then add $0.30 for a total fee of $14.80 and a payout of $485.20. For PayPal, multiply $500 by 0.0349 to get $17.45, then add $0.49 for a total fee of $17.94 and a payout of $482.06. Notice that the percentage part creates most of the gap: the rate difference is 0.59 percentage points, which is $2.95 on $500, and the fixed-fee difference adds another $0.19. On larger payments the percentage gap matters even more, while on very small payments the fixed fee is the bigger burden for both providers.', formula: 'Fee = (Amount × Percentage rate) + Fixed fee\nYou keep = Amount − Fee', table: { headers: ['Provider (US standard)', 'Rate', 'Fee on $500', 'You keep'], rows: [['Stripe','2.9% + $0.30','$14.80','$485.20'],['PayPal','3.49% + $0.49','$17.94','$482.06'],['Difference','—','$3.14 less with Stripe','—']] } },
       { heading: 'What to charge to receive exactly $500', content: 'Sometimes the question runs the other way: you have agreed a $500 fee and want $500 to land in your account. Adding the percentage on top does not work, because the provider charges its percentage on the new, larger amount too. The correct method is the gross-up formula: divide the amount you want plus the fixed fee by one minus the percentage rate. For Stripe that is ($500 + $0.30) / 0.971 = $515.24. For PayPal it is ($500 + $0.49) / 0.9651 = $518.59. Before charging a client extra for card payment, check card-network rules and your local law, because surcharging is restricted in some places and for some payment methods. Many businesses simply build an allowance for fees into their normal prices instead, which avoids the conversation entirely.', formula: 'Charge amount = (Amount you want to keep + Fixed fee) / (1 − Percentage rate)' },
-      { heading: 'When the standard rate does not apply', content: 'The rates above are the standard published US rates for domestic online payments, checked on 21 December 2026. Real fees can be higher. International cards usually add a percentage point or more, currency conversion adds another charge, and manually keyed card numbers cost extra because the fraud risk is higher. PayPal also has different rates for some checkout products, invoicing, and payments funded in particular ways, and Stripe has separate pricing for in-person payments, ACH debits and additional services such as billing and fraud tools. If most of your customers are outside the United States, look up both providers pricing for your own country and your customers countries before comparing, because the ranking can change. Our Payment Gateway Fees Calculator lets you enter your own percentage and fixed fee, so you can model the exact rate on your account rather than the headline rate.', bulletPoints: ['International cards and currency conversion usually add percentage points.', 'In-person, ACH and invoicing products often have different rates.', 'Always compare using your own country pricing pages.'] },
+      { heading: 'When the standard rate does not apply', content: 'The rates above are the standard published US rates for domestic online payments, checked on 21 December 2026. Real fees can be higher. International cards usually add a percentage point or more, currency conversion adds another charge, and manually keyed card numbers cost extra because the fraud risk is higher. PayPal also has different rates for some checkout products, invoicing, and payments funded in particular ways, and Stripe has separate pricing for in-person payments, ACH debits and additional services such as billing and fraud tools. If most of your customers are outside the United States, look up both providers\' pricing for your own country and your customers\' countries before comparing, because the ranking can change. Our Payment Gateway Fees Calculator lets you enter your own percentage and fixed fee, so you can model the exact rate on your account rather than the headline rate.', bulletPoints: ['International cards and currency conversion usually add percentage points.', 'In-person, ACH and invoicing products often have different rates.', 'Always compare using your own country pricing pages.'] },
       { heading: 'How to decide', content: 'Start with the arithmetic: run your typical payment size through the Payment Gateway Fees Calculator at /tools/payment-gateway-fees/ for both providers and look at what you keep, not just the headline percentage. Then weigh the things arithmetic cannot capture. If your customers already trust and use PayPal, offering it may win sales that a cheaper checkout would lose. If you sell subscriptions or need detailed developer control, Stripe tooling may matter more than a few dollars of fees. Many businesses offer both and let the customer choose, accepting the higher fee on some orders in exchange for not losing them. Whatever you choose, revisit the numbers when your average order value changes: a rate that is fine at $500 can be painful at $15, where the fixed fee dominates, and almost invisible at $5,000, where the percentage is nearly everything.' },
     ],
   },
@@ -1124,7 +1124,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "q": "Is 4x ROAS good?",
-      "a": "At most margins yes, but a 20% margin business breaks even at 5x, so 4x would still lose money."
+      "a": "It depends on margin: 4x is profitable before overheads when gross margin is above 25%, breaks even at 25%, and loses money below 25% — a 20% margin business needs 5x just to break even."
     },
     {
       "q": "Why does profit jump so fast?",
@@ -1271,7 +1271,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       "bulletPoints": [
         "Markup is measured on cost.",
         "Margin is measured on price.",
-        "Margin is always the smaller number for the same profit."
+        "For a positive profit, margin is the smaller percentage because it uses the larger base (price)."
       ]
     }
   ]
@@ -1634,7 +1634,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
   "title": "Compound Interest: $10,000 at 8% for 10 Years, With and Without Monthly Saving",
   "category": "INVESTING",
   "readTime": "",
-  "snippet": "$10,000 at 8% for 10 years grows to about $21,589 alone; adding $500 a month takes it to about $113,669.",
+  "snippet": "$10,000 at 8% for 10 years grows to about $22,196 alone; adding $500 a month takes it to about $113,669.",
   tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.INVESTING,
   "relatedToolIds": [
     "calc-compound",
@@ -1649,7 +1649,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
   "faqs": [
     {
       "q": "What does $10,000 become at 8% in 10 years?",
-      "a": "About $21,589 with monthly compounding and no additions."
+      "a": "About $22,196 with monthly compounding and no additions."
     },
     {
       "q": "What does adding $500 a month do?",
@@ -1663,7 +1663,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
   "sections": [
     {
       "heading": "Direct answer",
-      "content": "Compound growth rewards time and regular additions. $10,000 invested at an assumed 8% annual return, compounded monthly, becomes about $21,589 after 10 years with nothing added. Add $500 every month and the same account reaches about $113,669. Of that, $70,000 is money paid in ($10,000 initial plus 120 payments of $500) and about $43,669 is growth. The monthly habit contributes more than the starting lump sum, which is encouraging news for people starting small. Our compound interest calculator at /tools/compound-interest/ models your own numbers."
+      "content": "Compound growth rewards time and regular additions. $10,000 invested at an assumed 8% annual return, compounded monthly, becomes about $22,196 after 10 years with nothing added. Add $500 every month and the same account reaches about $113,669. Of that, $70,000 is money paid in ($10,000 initial plus 120 payments of $500) and about $43,669 is growth. The monthly habit contributes more than the starting lump sum, which is encouraging news for people starting small. Our compound interest calculator at /tools/compound-interest/ models your own numbers."
     },
     {
       "heading": "The formula",
@@ -1679,12 +1679,12 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           [
             "$10,000 only",
             "$10,000",
-            "About $21,589"
+            "About $22,196"
           ],
           [
             "$10,000 + $250/month",
             "$40,000",
-            "About $67,629"
+            "About $67,933"
           ],
           [
             "$10,000 + $500/month",
@@ -1748,7 +1748,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "heading": "How the payment is set",
-      "content": "Each payment covers that month interest on the remaining balance plus a slice of principal. Early payments are interest-heavy; later payments mostly repay principal.",
+      "content": "Each payment covers that month's interest on the remaining balance plus a slice of principal. Early payments are interest-heavy; later payments mostly repay principal.",
       "formula": "EMI = P x r x (1+r)^n / ((1+r)^n - 1)",
       "table": {
         "headers": [
@@ -1760,7 +1760,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           [
             "3 years",
             "$608.44",
-            "About $1,903.84"
+            "About $1,903.79"
           ],
           [
             "5 years",
@@ -1770,7 +1770,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           [
             "7 years",
             "$292.17",
-            "About $4,542.28"
+            "About $4,542.37"
           ]
         ]
       }
@@ -1781,7 +1781,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     },
     {
       "heading": "Before you sign",
-      "content": "Confirm the APR, total repayable amount, fees and early-repayment terms in writing. If you can overpay without penalty, even small extra payments early in the term cut interest disproportionately, because they reduce the balance every later month interest is charged on.",
+      "content": "Confirm the APR, total repayable amount, fees and early-repayment terms in writing. If you can overpay without penalty, even small extra payments early in the term cut interest disproportionately, because they reduce the balance on which every later month's interest is charged.",
       "bulletPoints": [
         "Compare total repayable, not just monthly payment.",
         "Check fees and early-repayment penalties.",
@@ -2109,7 +2109,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     title: 'How to Add and Remove 20% VAT (With Examples)',
     category: 'FINANCE',
     readTime: '',
-    snippet: 'To add 20% VAT, multiply the net price by 1.20: $200 becomes $240. To remove it, divide by 1.20: the VAT inside $240 is $40, not $48.',
+    snippet: 'To add 20% VAT, multiply the net price by 1.20: £200 becomes £240. To remove it, divide by 1.20: the VAT inside £240 is £40, not £48.',
     tagColorClass: ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
     relatedToolIds: ['calc-vat', 'calc-discount', 'calc-margin'],
     relatedArticleSlugs: ['sales-tax-8-percent-on-250', 'how-to-price-a-product'],
@@ -2121,14 +2121,14 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     ],
     disclaimer: '20% is the UK standard VAT rate used here as an example. Always confirm the rate that applies in your country and to your product.',
     faqs: [
-      { q: 'How do I add 20% VAT to $200?', a: 'Multiply by 1.20: $200 × 1.20 = $240, including $40 of VAT.' },
-      { q: 'How much VAT is in a $240 price?', a: 'Divide by 1.20 to get the $200 net price; the VAT inside is $40.' },
-      { q: 'Why is the VAT not 20% of $240?', a: 'Because VAT was charged on the $200 net price. 20% of $240 is $48, which overstates the tax by $8.' },
+      { q: 'How do I add 20% VAT to £200?', a: 'Multiply by 1.20: £200 × 1.20 = £240, including £40 of VAT.' },
+      { q: 'How much VAT is in a £240 price?', a: 'Divide by 1.20 to get the £200 net price; the VAT inside is £40.' },
+      { q: 'Why is the VAT not 20% of £240?', a: 'Because VAT was charged on the £200 net price. 20% of £240 is £48, which overstates the tax by £8.' },
     ],
     sections: [
-      { heading: 'Direct answer', content: 'Adding 20% VAT means multiplying the net price by 1.20, so $200 becomes $240 with $40 of VAT. Removing 20% VAT means dividing the gross price by 1.20, so a $240 tax-inclusive price contains $200 of net value and $40 of VAT. The single most common VAT mistake is subtracting 20% from the gross price: 20% of $240 is $48, but the tax inside $240 is $40. Our sales tax and VAT calculator at /tools/sales-tax-vat-calculator/ handles both directions at any rate.' },
-      { heading: 'The formula', content: 'VAT is charged on the net amount, so the gross amount is the net amount plus 20% of the net amount — that is 120% of net, or net × 1.20. Reversing it, net is gross divided by 1.20. The same pattern works for any rate: at 5% VAT multiply or divide by 1.05; at 10% by 1.10.', formula: 'Gross = Net × 1.20\nNet = Gross / 1.20\nVAT = Gross − Net', table: { headers: ['Net price', 'VAT at 20%', 'Gross price'], rows: [['$100', '$20', '$120'], ['$200', '$40', '$240'], ['$500', '$100', '$600'], ['$1,000', '$200', '$1,200']] } },
-      { heading: 'Worked example', content: 'A freelancer agrees a $500 net fee plus 20% VAT. The invoice total is $500 × 1.20 = $600, with $100 shown as VAT. Later, a receipt shows a $600 total including VAT and the bookkeeper needs the split: $600 / 1.20 = $500 net and $100 VAT. If she had wrongly taken 20% of $600, she would record $120 of VAT and $480 of net revenue, understating income by $20 and overstating tax by $20 on a single receipt.' },
+      { heading: 'Direct answer', content: 'Adding 20% VAT means multiplying the net price by 1.20, so £200 becomes £240 with £40 of VAT. Removing 20% VAT means dividing the gross price by 1.20, so a £240 tax-inclusive price contains £200 of net value and £40 of VAT. The single most common VAT mistake is subtracting 20% from the gross price: 20% of £240 is £48, but the tax inside £240 is £40. Our sales tax and VAT calculator at /tools/sales-tax-vat-calculator/ handles both directions at any rate.' },
+      { heading: 'The formula', content: 'VAT is charged on the net amount, so the gross amount is the net amount plus 20% of the net amount — that is 120% of net, or net × 1.20. Reversing it, net is gross divided by 1.20. The same pattern works for any rate: at 5% VAT multiply or divide by 1.05; at 10% by 1.10.', formula: 'Gross = Net × 1.20\nNet = Gross / 1.20\nVAT = Gross − Net', table: { headers: ['Net price', 'VAT at 20%', 'Gross price'], rows: [['£100', '£20', '£120'], ['£200', '£40', '£240'], ['£500', '£100', '£600'], ['£1,000', '£200', '£1,200']] } },
+      { heading: 'Worked example', content: 'A freelancer agrees a £500 net fee plus 20% VAT. The invoice total is £500 × 1.20 = £600, with £100 shown as VAT. Later, a receipt shows a £600 total including VAT and the bookkeeper needs the split: £600 / 1.20 = £500 net and £100 VAT. If she had wrongly taken 20% of £600, she would record £120 of VAT and £480 of net revenue, understating income by £20 and overstating tax by £20 on a single receipt.' },
       { heading: 'Practical notes', content: 'Show net, VAT and gross as separate lines on invoices so the arithmetic can be checked. Confirm which rate applies to your product and country before quoting — reduced rates and exemptions exist, and the calculator simply applies the rate you enter. When a discount and VAT both apply, check your local rules on whether VAT is charged on the discounted price.', bulletPoints: ['Add VAT: multiply by 1.20. Remove VAT: divide by 1.20.', 'Never subtract 20% of the gross price to find VAT.', 'Verify your local rate on an official source before invoicing.'] },
     ],
   },
@@ -2242,7 +2242,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     sections: [
       { heading: 'Direct answer', content: 'Small price changes move profit far more than they move price. With a $60 unit cost and a $100 price, you make $40 per sale at a 40% margin. Raise the price 10% to $110 and profit jumps to $50 — 25% more profit per unit — with margin at 45.5%. Cut the price 10% to $90 and profit falls to $30, margin 33.3%, and you need to sell a third more units to earn the same total profit. Model your own figures with the profit margin calculator at /tools/profit-margin/.' },
       { heading: 'The numbers', content: 'Margin is profit divided by price, so every dollar of price change flows straight into profit when cost stays fixed. That leverage is why discounting is dangerous and why modest price rises are powerful — provided sales volume holds.', formula: 'Margin % = (Price − Cost) / Price × 100', table: { headers: ['Price (cost $60)', 'Profit per unit', 'Margin'], rows: [['$90 (10% cut)', '$30', '33.3%'], ['$100 (current)', '$40', '40.0%'], ['$110 (10% rise)', '$50', '45.5%'], ['$120 (20% rise)', '$60', '50.0%']] } },
-      { heading: 'Worked example', content: 'A store sells 200 units a month at $100 with a $60 cost: monthly gross profit is 200 × $40 = $8,000. After a 10% price rise to $110, even if volume falls 10% to 180 units, gross profit is 180 × $50 = $9,000 — still $1,000 ahead. Volume would have to fall to 160 units, a 20% drop, before the rise stopped paying. Run the reverse before a sale: at $90 you need 267 units to match $8,000, which is 33.3% more volume, before counting extra shipping and support costs.' },
+      { heading: 'Worked example', content: 'A store sells 200 units a month at $100 with a $60 cost: monthly gross profit is 200 × $40 = $8,000. After a 10% price rise to $110, even if volume falls 10% to 180 units, gross profit is 180 × $50 = $9,000 — still $1,000 ahead. Volume would have to fall to 160 units, a 20% drop, before the rise stopped paying. Run the reverse before a sale: at $90 you need 267 whole units to match $8,000, about a third more volume, before counting extra shipping and support costs.' },
       { heading: 'Before you change prices', content: 'Test rises on part of your range first and watch conversion, not just revenue. Remember a cut is hard to undo: returning from $90 to $100 needs an 11.11% rise, not 10%. And check break-even volume at the new margin with the break-even calculator at /tools/break-even/ so fixed costs stay covered.', bulletPoints: ['Price changes hit profit dollar for dollar when cost is fixed.', 'A 10% cut needs 33.3% more volume at a 40% starting margin.', 'Undoing a 10% cut requires an 11.11% rise.'] },
     ],
   },
@@ -2264,7 +2264,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     disclaimer: 'Worked example in USD. Decide whether your AOV uses gross or net revenue after refunds, and stay consistent.',
     faqs: [
       { q: 'How do I calculate average order value?', a: 'Divide total revenue by the number of orders. $15,000 / 200 orders = $75 AOV.' },
-      { q: 'What CPA can a $75 AOV support?', a: 'It depends on margin. At a 40% gross margin each order contributes $30 before ads, so CPA must stay below $30 to break even on ads.' },
+      { q: 'What CPA can a $75 AOV support?', a: 'It depends on margin. At a 40% gross margin each order contributes $30 before ads, so CPA must stay at or below $30 to break even on ads, and below $30 to leave profit.' },
       { q: 'How does AOV relate to conversion rate?', a: 'Revenue equals visitors × conversion rate × AOV. Improving any one of the three lifts revenue without more traffic.' },
     ],
     sections: [
@@ -2334,21 +2334,61 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
   },
 ];
 
-const OFFICIAL_SOURCES: Record<string, { label: string; url: string }[]> = {
-  PAYMENTS: [
-    { label: 'Stripe official pricing (US)', url: 'https://stripe.com/pricing' },
-    { label: 'PayPal merchant fees (US)', url: 'https://www.paypal.com/us/webapps/mpp/merchant-fees' },
-  ],
-  FINANCE: [
-    { label: 'UK late payment legislation (GOV.UK)', url: 'https://www.gov.uk/late-commercial-payments-interest-debt-recovery' },
-  ],
+const METHODOLOGY_SOURCE = {
+  label: 'OmniMetrics Hub methodology and formula checks',
+  url: 'https://omnimetricshub.com/methodology/',
+};
+const STRIPE_SOURCE = { label: 'Stripe official pricing (US)', url: 'https://stripe.com/pricing' };
+const PAYPAL_SOURCE = {
+  label: 'PayPal merchant fees (US)',
+  url: 'https://www.paypal.com/us/webapps/mpp/merchant-fees',
+};
+const SQUARE_SOURCE = { label: 'Square official fees (US)', url: 'https://squareup.com/us/en/payments/our-fees' };
+const UK_LATE_SOURCE = {
+  label: 'UK late payment legislation (GOV.UK)',
+  url: 'https://www.gov.uk/late-commercial-payments-interest-debt-recovery',
+};
+const EU_LATE_SOURCE = {
+  label: 'EU Late Payment Directive 2011/7/EU (EUR-Lex)',
+  url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=legissum%3Ami0074',
 };
 
-export const ARTICLES_DATA: ArticleItem[] = RAW_ARTICLES_DATA.map((article) => ({
-  ...article,
-  readTime: '',
-  lastReviewedDate: article.lastReviewedDate || '21 December 2026',
-  sources: article.sources || OFFICIAL_SOURCES[article.category.toUpperCase()],
-  tagColorClass:
-    ARTICLE_CATEGORY_BADGE_CLASSES[article.category.toUpperCase()] || article.tagColorClass,
-}));
+// Sources are assigned per article, never by broad category: a loan or
+// break-even guide must not inherit a late-payment source, and every article
+// carries at least the methodology/formula-check reference.
+const SOURCE_OVERRIDES: Record<string, { label: string; url: string }[]> = {
+  'payment-gateway-fees-breakdown': [STRIPE_SOURCE, PAYPAL_SOURCE],
+  'payment-gateway-fees-compared': [STRIPE_SOURCE, PAYPAL_SOURCE, SQUARE_SOURCE],
+  'customer-ltv-guide': [
+    METHODOLOGY_SOURCE,
+    {
+      label: 'Bain & Company, Winning Customer Loyalty (Rigby, Reichheld & Dawson, 2003)',
+      url: 'https://media.bain.com/Images/Winning_customer_loyalty_key_winning_crm_strategy.pdf',
+    },
+  ],
+  'late-payment-interest-and-commercial-debt': [UK_LATE_SOURCE, EU_LATE_SOURCE],
+  'net-30-payment-terms-explained': [UK_LATE_SOURCE, EU_LATE_SOURCE],
+  'late-payment-interest-2000-invoice': [UK_LATE_SOURCE, EU_LATE_SOURCE],
+};
+
+// Generic homepages do not support a specific claim, so they are not listed
+// as sources; the methodology reference remains.
+const GENERIC_SOURCE_URLS = new Set([
+  'https://www.ftc.gov/',
+  'https://www.investor.gov/',
+  'https://www.sba.gov/',
+]);
+
+export const ARTICLES_DATA: ArticleItem[] = RAW_ARTICLES_DATA.map((article) => {
+  const explicit = (article.sources || []).filter((s) => !GENERIC_SOURCE_URLS.has(s.url));
+  return {
+    ...article,
+    readTime: '',
+    lastReviewedDate: article.lastReviewedDate || '21 December 2026',
+    sources:
+      (article.slug && SOURCE_OVERRIDES[article.slug]) ||
+      (explicit.length > 0 ? explicit : [METHODOLOGY_SOURCE]),
+    tagColorClass:
+      ARTICLE_CATEGORY_BADGE_CLASSES[article.category.toUpperCase()] || article.tagColorClass,
+  };
+});

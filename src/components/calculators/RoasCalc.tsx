@@ -98,9 +98,9 @@ export const RoasCalc: React.FC<Props> = ({ currency }) => {
 
   const netAdProfit = roundToDecimals(safeRevenue - safeAdSpend, 2);
 
-  // CPA requires conversions > 0 and ad spend > 0
+  // CPA requires conversions > 0 (zero spend correctly gives a $0 CPA)
   const cpa =
-    isFormValid && safeConversions > 0 && isAdSpendActive
+    isFormValid && safeConversions > 0
       ? roundToDecimals(safeAdSpend / safeConversions, 2)
       : null;
 

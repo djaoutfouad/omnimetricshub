@@ -120,7 +120,7 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
 
   // Forward calculations (Gateway A)
   const forwardCut = roundToDecimals((safeAmount * (safeFeePercent / 100)) + safeFixedFee, 2);
-  const forwardNet = roundToDecimals(Math.max(0, safeAmount - forwardCut), 2);
+  const forwardNet = roundToDecimals(safeAmount - forwardCut, 2);
   const forwardEffectiveFeePercent =
     safeAmount > 0 ? roundToDecimals((forwardCut / safeAmount) * 100, 2) : 0;
   const isFeeExceedingAmount =
@@ -128,7 +128,7 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
 
   // Forward calculations (Gateway B)
   const forwardCutB = roundToDecimals((safeAmount * (safeFeePercentB / 100)) + safeFixedFeeB, 2);
-  const forwardNetB = roundToDecimals(Math.max(0, safeAmount - forwardCutB), 2);
+  const forwardNetB = roundToDecimals(safeAmount - forwardCutB, 2);
   const forwardEffectiveFeePercentB =
     safeAmount > 0 ? roundToDecimals((forwardCutB / safeAmount) * 100, 2) : 0;
 

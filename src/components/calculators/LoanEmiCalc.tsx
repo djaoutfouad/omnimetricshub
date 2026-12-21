@@ -113,10 +113,12 @@ export const LoanEmiCalc: React.FC<Props> = ({ currency }) => {
   }
 
   const safeEmi = isOfferAValid ? roundToDecimals(emi, 2) : 0;
+  // Totals use the unrounded EMI so they reconcile with the amortization
+  // schedule; the final payment adjusts for cent rounding of the EMI.
   const totalRepayment = isOfferAValid
     ? monthlyRate === 0
       ? roundToDecimals(safePrincipal, 2)
-      : roundToDecimals(safeEmi * totalMonths, 2)
+      : roundToDecimals(emi * totalMonths, 2)
     : 0;
   const totalInterest = isOfferAValid
     ? monthlyRate === 0
@@ -148,7 +150,7 @@ export const LoanEmiCalc: React.FC<Props> = ({ currency }) => {
   const totalRepaymentB = isOfferBValid
     ? monthlyRateB === 0
       ? roundToDecimals(safePrincipal, 2)
-      : roundToDecimals(safeEmiB * totalMonthsB, 2)
+      : roundToDecimals(emiB * totalMonthsB, 2)
     : 0;
   const totalInterestB = isOfferBValid
     ? monthlyRateB === 0

@@ -132,7 +132,7 @@ export const CustomerLtvCalc: React.FC<Props> = ({ currency }) => {
   // Payback period (months to recover CAC from monthly gross profit contribution)
   const monthlyGrossProfitContribution = rawMonthlyRevenuePerCustomer * (safeMargin / 100);
   const paybackMonths =
-    monthlyGrossProfitContribution > 0 && safeCac > 0
+    monthlyGrossProfitContribution > 0
       ? roundToDecimals(safeCac / monthlyGrossProfitContribution, 1)
       : null;
 

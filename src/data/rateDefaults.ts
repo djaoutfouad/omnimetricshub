@@ -22,17 +22,17 @@ export const PAYMENT_GATEWAY_PRESETS: PaymentGatewayPreset[] = [
   },
   {
     id: 'paypal-standard',
-    name: 'PayPal (Merchant Rate)',
+    name: 'PayPal Checkout (US)',
     percentRate: 3.49,
     fixedFee: 0.49,
-    description: 'Standard online checkout merchant fee benchmark (3.49% + $0.49).',
+    description: 'PayPal Checkout benchmark (3.49% + $0.49); standard card payments have a different rate.',
   },
   {
     id: 'square-online',
-    name: 'Square (Online API/Store)',
+    name: 'Square (Online API)',
     percentRate: 2.9,
     fixedFee: 0.30,
-    description: 'Square online checkout benchmark (2.9% + $0.30).',
+    description: 'Square Online API benchmark (2.9% + $0.30); online store/invoice rates depend on your Square plan.',
   },
   {
     id: 'custom',

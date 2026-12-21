@@ -24,6 +24,9 @@ export const SuggestModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(`Calculator suggestion: ${name}`);
+    const body = encodeURIComponent(`Category: ${category}\n\n${description}`);
+    window.location.href = `mailto:omnimetricshub@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
     setTimeout(() => {
       onClose();
@@ -53,7 +56,7 @@ export const SuggestModal: React.FC<Props> = ({ isOpen, onClose }) => {
         </div>
         <h3 className="font-extrabold text-lg text-slate-900 mb-1">Suggest a Calculator</h3>
         <p className="text-xs text-slate-600 mb-4">
-          Need a specific financial formula or custom industry metric? Let our team know.
+          Need a specific financial formula or custom industry metric? Send the idea by email to Fouad D.
         </p>
 
         {submitted ? (
@@ -61,7 +64,7 @@ export const SuggestModal: React.FC<Props> = ({ isOpen, onClose }) => {
             <CheckCircle2 className="w-8 h-8 text-emerald-700 mx-auto" />
             <div className="font-bold text-sm text-emerald-950">Thank You!</div>
             <p className="text-xs text-emerald-800">
-              Your suggestion has been noted. The OmniMetrics Hub team reviews all calculator suggestions regularly.
+              Your email app should open with the suggestion ready to send. Nothing is submitted until you send that email.
             </p>
           </div>
         ) : (
@@ -112,7 +115,7 @@ export const SuggestModal: React.FC<Props> = ({ isOpen, onClose }) => {
               type="submit"
               className="w-full py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
             >
-              <Send className="w-3.5 h-3.5" /> Submit Suggestion
+              <Send className="w-3.5 h-3.5" /> Open Email to Send
             </button>
           </form>
         )}

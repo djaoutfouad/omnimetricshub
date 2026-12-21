@@ -103,7 +103,7 @@ export const ConsentBanner: React.FC = () => {
       </div>
 
       <p className="text-slate-300 text-[10.5px] leading-snug">
-        Calculations run 100% client-side in your browser. Local storage is used only to remember your currency and notice preferences.
+        Calculations run in your browser. Local storage remembers your currency and this notice choice; Google AdSense may use advertising cookies as described in the Privacy Policy.
       </p>
 
       <div className="flex items-center justify-between pt-0.5 gap-1.5">

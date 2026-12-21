@@ -58,7 +58,7 @@ export const TOOL_ALIAS_MAP: Record<string, string> = {
   'sales-tax': 'sales-tax-vat-calculator',
 };
 
-// Strict, high-precision metadata maps calibrated for SEO [Title 45-58 chars, Desc 130-155 chars]
+// Strict, metadata maps calibrated for SEO [Title 45-58 chars, Desc 130-155 chars]
 const TOOL_METADATA_MAP: Record<string, { title: string; description: string }> = {
   'payment-gateway-fees': {
     title: 'Payment Fee & Gross-Up Calculator | OmniMetrics',
@@ -220,6 +220,19 @@ const ARTICLE_METADATA_MAP: Record<string, { title: string; description: string 
   },
 };
 
+
+// Schema.org dates must be ISO format; article dates are stored for display
+// as e.g. "21 December 2026".
+export function toIsoDate(displayDate: string): string {
+  const months: Record<string, string> = {
+    January: '01', February: '02', March: '03', April: '04', May: '05', June: '06',
+    July: '07', August: '08', September: '09', October: '10', November: '11', December: '12',
+  };
+  const match = displayDate.match(/^(\d{1,2})\s+(\w+)\s+(\d{4})$/);
+  if (!match || !months[match[2]]) return displayDate;
+  return `${match[3]}-${months[match[2]]}-${match[1].padStart(2, '0')}`;
+}
+
 export function getRouteMetadata(rawPath: string): RouteMeta {
   const cleanPath = rawPath.replace(/\/+$/, '') || '/';
 
@@ -228,7 +241,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
     return {
       title: 'Financial & Business Calculators | OmniMetrics',
       description:
-        'Free high-precision financial calculators for founders, freelancers, and businesses. Calculate processing fees, profit margins, ROAS, and freelance rates.',
+        'Free financial calculators for founders, freelancers, and businesses. Calculate processing fees, profit margins, ROAS, and freelance rates.',
       canonicalPath: '/',
       ogType: 'website',
       schemaData: {
@@ -239,7 +252,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
             name: 'OmniMetrics Hub',
             url: `${SITE_URL}/`,
             description:
-              'High-precision financial, e-commerce, freelance, and marketing calculators for founders and creators.',
+              'financial, e-commerce, freelance, and marketing calculators for founders and creators.',
           },
           {
             '@type': 'Organization',
@@ -490,8 +503,8 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
                   url: SITE_CONFIG.logoUrl,
                 },
               },
-              ...(article.publishedDate ? { datePublished: article.publishedDate } : {}),
-              ...(article.lastReviewedDate ? { dateModified: article.lastReviewedDate } : {}),
+              ...(article.publishedDate ? { datePublished: toIsoDate(article.publishedDate) } : {}),
+              ...(article.lastReviewedDate ? { dateModified: toIsoDate(article.lastReviewedDate) } : {}),
               mainEntityOfPage: canonicalUrl,
             },
             {
@@ -528,7 +541,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
     return {
       title: 'About Our Financial Tools Mission | OmniMetrics',
       description:
-        'OmniMetrics Hub provides free, high-precision, client-side financial and business calculation tools for founders, digital creators, and freelancers.',
+        'OmniMetrics Hub provides free, client-side financial and business calculation tools for founders, digital creators, and freelancers.',
       canonicalPath: '/about/',
       ogType: 'website',
       schemaData: {
@@ -556,9 +569,9 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
   // 6. Contact Page
   if (cleanPath === '/contact') {
     return {
-      title: 'Contact Support & Inquiries Team | OmniMetrics',
+      title: 'Contact OmniMetrics Hub | OmniMetrics',
       description:
-        'Get in touch with the OmniMetrics Hub team for financial formula feedback, mathematical inquiries, calculator suggestions, or editorial support.',
+        'Get in touch with Fouad D., who runs OmniMetrics Hub for financial formula feedback, mathematical inquiries, calculator suggestions, or editorial support.',
       canonicalPath: '/contact/',
       ogType: 'website',
       schemaData: {
@@ -566,7 +579,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
         '@type': 'ContactPage',
         name: 'Contact OmniMetrics Hub',
         description:
-          'Get in touch with the OmniMetrics Hub team for mathematical feedback, advertising inquiries, or calculation suggestions.',
+          'Get in touch with Fouad D., who runs OmniMetrics Hub for mathematical feedback, advertising inquiries, or calculation suggestions.',
         url: getAbsoluteUrl('/contact/'),
         mainEntity: {
           '@type': 'Organization',
@@ -583,7 +596,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
     return {
       title: 'Privacy Policy & Data Protection | OmniMetrics',
       description:
-        'Read our privacy policy: 100% private client-side calculations, zero financial data tracking, local preference cache, and secure email delivery.',
+        'Read our privacy policy: calculations that run in your browser, local preference storage, advertising cookies, and contact-form delivery.',
       canonicalPath: '/privacy/',
       ogType: 'website',
       schemaData: {
@@ -591,7 +604,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
         '@type': 'WebPage',
         name: 'Privacy Policy | OmniMetrics Hub',
         description:
-          'Read our privacy policy: 100% private client-side calculations, zero financial data tracking, local preference cache, and secure email delivery.',
+          'Read our privacy policy: calculations that run in your browser, local preference storage, advertising cookies, and contact-form delivery.',
         url: getAbsoluteUrl('/privacy/'),
         publisher: {
           '@type': 'Organization',

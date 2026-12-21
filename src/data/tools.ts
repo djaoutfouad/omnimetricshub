@@ -27,7 +27,7 @@ export const TOOLS_DATA: ToolItem[] = [
     personaImageAlt: 'Card payment checkout terminal illustrating gateway processing fees',
     relatedToolIds: ['calc-margin', 'calc-freelance', 'calc-landed-cost', 'calc-breakeven'],
     detailedGuide: {
-      whatIsIt: 'Payment gateways charge a blended transaction fee consisting of a percentage of the total transaction value plus a fixed assessment fee per charge (such as standard US domestic benchmarks of 2.9% + $0.30 USD on Stripe or 3.49% + $0.49 USD on PayPal). When invoicing clients or setting digital product prices, estimating the processor deduction under your active fee schedule helps prevent unexpected margin erosion.',
+      whatIsIt: 'Payment gateways charge a blended transaction fee consisting of a percentage of the total transaction value plus a fixed assessment fee per charge (such as standard US domestic benchmarks of 2.9% + $0.30 USD on Stripe or 3.49% + $0.49 USD on PayPal Checkout). When invoicing clients or setting digital product prices, estimating the processor deduction under your active fee schedule helps prevent unexpected margin erosion.',
       howItWorks: 'The calculator operates in two modes: Forward mode subtracts the entered payment processor fee schedule from a customer invoice to estimate your net settled payout. Reverse mode (gross-up) solves the algebra in reverse to estimate the invoice total to charge so that the remaining amount after modeled processor deductions matches your target take-home figure.',
       formulaExplanation: 'In forward calculations, the processing fee equals the transaction amount multiplied by the percentage rate plus the fixed fee. In reverse gross-up calculations, the fixed fee is added to your net target and divided by (1 minus the decimal percentage rate).',
       formulaMath: `Forward Calculation (Net Payout):
@@ -40,7 +40,7 @@ Reverse Calculation (Gross-Up Target):
 Where:
 • Invoice Amount: Total charged to the customer card
 • Desired Net Payout: Target net cash balance you wish to retain
-• Rate%: Gateway percentage fee (e.g. 2.9% = 0.029)
+• Rate%: Gateway percentage fee as a percentage (e.g. 2.9 for 2.9%)
 • Fixed Fee: Gateway per-transaction flat fee (e.g. $0.30)`,
       stepByStepExample: `Example: You are billing a client for $1,000.00 of consulting work via Stripe standard processing (2.9% + $0.30) and wish to take home exactly $1,000.00 net.
 
@@ -65,7 +65,7 @@ Verification:
         'Forgetting that currency conversion fees (typically 1.0% to 2.0%) may apply if your payout bank account currency differs from the transaction currency.',
       ],
       practicalTips: [
-        'For domestic B2B transactions above $2,000, consider encouraging ACH direct debit or bank wires, which typically cap fees between $5.00 and $15.00.',
+        'For domestic B2B transactions above $2,000, consider encouraging ACH direct debit or bank wires, whose fees are often capped, depending on the provider.',
         'Check whether your transaction volume qualifies for Level 2 or Level 3 corporate card data processing, which can reduce interchange costs on B2B transactions.',
         'Remember that payment processing fees are standard ordinary business operating expenses and are generally tax deductible.',
       ],
@@ -156,7 +156,7 @@ If the manufacturer wants a true 70% profit margin on a $40.00 item:
         },
         {
           q: 'What is a typical healthy profit margin for e-commerce?',
-          a: 'Physical e-commerce stores typically aim for gross profit margins between 45% and 65% before accounting for marketing ad spend, payment fees, fulfillment, and returns.',
+          a: 'As an indicative example only, some physical e-commerce stores aim for gross profit margins between 45% and 65% before accounting for marketing ad spend, payment fees, fulfillment, and returns.',
         },
         {
           q: 'Can markup be higher than 100%?',
@@ -302,14 +302,14 @@ True Campaign ROI (%) = (True Net Profit / (Total Ad Spend + COGS)) × 100`,
         'Evaluating high-repeat subscription products solely on first-order ROAS without factoring in customer lifetime value (LTV).',
       ],
       practicalTips: [
-        'Always know your Break-Even ROAS before launching a paid campaign: Break-Even ROAS = 1 / Gross Margin %.',
+        'Always know your Break-Even ROAS before launching a paid campaign: Break-Even ROAS = 1 / Gross Margin (as a decimal, e.g. 1 / 0.40 = 2.50x).',
         'Track blended ROAS (Total Store Revenue / Total Ad Spend Across All Channels) to account for multi-touch customer journeys and organic spillover.',
         'Incorporate payment processing fees and return allowances when calculating net campaign profit.',
       ],
       faqs: [
         {
           q: 'What is considered a good ROAS in e-commerce?',
-          a: 'A 3.0x to 4.0x ROAS (300% to 400%) is typically considered healthy for physical e-commerce stores with 50% to 65% gross margins. Digital products and SaaS with 80%+ margins can operate profitably at a 1.5x to 2.0x ROAS.',
+          a: 'There is no universal good ROAS: compare yours with your break-even ROAS (1 / gross margin as a decimal). As indicative examples, a store with a 50% to 65% gross margin breaks even between 2.00x and 1.54x, while an 80% margin breaks even at 1.25x.',
         },
         {
           q: 'How does ROAS differ from ROI?',
@@ -371,18 +371,18 @@ Traffic Required for 100 Sales = 100 / (CR% / 100)`,
       ],
       commonMistakes: [
         'Evaluating traffic solely by volume without measuring conversion intent and quality.',
-        'Comparing lead-generation conversion rates (often 5% to 15%) directly with e-commerce transaction conversion rates (typically 1.5% to 3.5%).',
+        'Comparing lead-generation conversion rates directly with e-commerce transaction conversion rates; benchmarks vary widely by industry, offer, and traffic source.',
         'Overlooking mobile friction such as slow page load speeds or multi-step checkout forms that suppress mobile CR.',
       ],
       practicalTips: [
         'Increasing conversion rate from 2.0% to 3.0% reduces your customer acquisition cost (CPA) by 33.3% without spending an extra dollar on advertising.',
-        'Optimize page loading speeds: industry research indicates that every 1-second improvement in page speed can increase mobile conversion rates by 10% to 20%.',
+        'Optimize page loading speeds and checkout usability, then measure the effect on your own conversion rate.',
         'Simplify checkout: reducing form fields and providing express payment options (Apple Pay, Google Pay, Shop Pay) significantly lifts conversion rates.',
       ],
       faqs: [
         {
           q: 'What is a typical average website conversion rate?',
-          a: 'Average e-commerce conversion rates typically range between 1.8% and 3.2%. High-intent search campaigns often achieve 3% to 5%, while B2B lead generation forms can reach 5% to 12% depending on the offer.',
+          a: 'Benchmarks vary widely by industry, price point, traffic source, and device, so treat any published range as indicative only and compare mainly against your own history.',
         },
         {
           q: 'How are CPC and CPA mathematically linked?',
@@ -422,16 +422,14 @@ Traffic Required for 100 Sales = 100 / (CR% / 100)`,
     detailedGuide: {
       whatIsIt: 'Landed cost represents the complete, true expense required to manufacture, transport, clear through customs, insure, inspect, and package a physical product until it sits inside your fulfillment warehouse ready for dispatch to customers.',
       howItWorks: 'Enter your supplier unit FOB cost, international freight per unit, import customs tariff percentage, packaging cost, payment gateway fee schedule, and desired profit margin. The calculator computes the total landed cost per unit and solves for the required retail selling price that protects your target margin after payment processing deductions.',
-      formulaExplanation: 'Customs duty is calculated on the FOB unit cost. Total landed cost combines FOB cost, freight, customs duty, and packaging. The recommended retail price factors in both payment processing fees and your target profit margin.',
+      formulaExplanation: 'Customs duty is calculated on the duty basis you select: the FOB unit cost, or goods plus freight on the CIF basis. Total landed cost combines FOB cost, freight, customs duty, and packaging. The recommended retail price factors in both payment processing fees and your target profit margin.',
       formulaMath: `Customs Duty Cost = FOB Unit Cost × (Tariff % / 100)
 Total Landed Cost per Unit = FOB Cost + Freight/Unit + Customs Duty + Packaging
 
 Recommended Retail Price = (Total Landed Cost + Processor Fixed Fee per Txn) / (1 - (Processor Rate% / 100) - (Target Margin% / 100))
 Break-Even Retail Price = (Total Landed Cost + Processor Fixed Fee per Txn) / (1 - (Processor Rate% / 100))
 
-Note on Rounding Conventions:
-• Standard Half-Up Rounding: Rounds to nearest cent ($18.43 in default parameters).
-• Ceiling Rounding: Safely covers remaining fractions of a cent ($18.44). Both are mathematically grounded.`,
+Note on Rounding: duty and landed cost are rounded to the nearest cent (half-up) before the recommended price is solved.`,
       stepByStepExample: `Example: You import a product manufactured overseas with a $15.00 FOB price. Ocean freight is $3.00 per unit, customs tariff is 6.0%, and custom packaging is $1.50. You target a 55% gross profit margin and expect standard 2.9% + $0.30 payment processing fees (modeled per single-unit transaction).
 
 1. Customs Duty = $15.00 × 0.06 = $0.90 per unit.
@@ -472,7 +470,7 @@ Verification Check:
         },
         {
           q: 'How do customs tariffs affect retail pricing?',
-          a: 'Customs duties increase your baseline landed cost. If a tariff raises your unit cost by $2.00, keeping your margin steady requires raising the retail price by $4.00 or more depending on your margin target.',
+          a: 'Customs duties increase your baseline landed cost. If a tariff raises your unit cost by $2.00, keeping the same margin percentage requires raising the retail price by $2.00 / (1 − margin): $4.00 at a 50% margin, less at a lower margin.',
         },
       ],
     },
@@ -543,12 +541,12 @@ Where:
       practicalTips: [
         'The 1,000-Hour Rule: Full-time freelancers typically spend only 50% to 60% of their working week on billable deliverables; the rest is sales, invoicing, and admin.',
         'Require a 30% to 50% upfront retainer deposit before commencing milestone deliverables for new clients.',
-        'Review and increase your rates by 10% to 15% annually to adjust for inflation and reflect accumulated domain expertise.',
+        'Review your rates at least annually against inflation, costs, and the value of your expertise.',
       ],
       faqs: [
         {
           q: 'Why is 1,000 billable hours considered standard for full-time freelancing?',
-          a: 'A standard working year has 2,080 potential hours. However, taking 4 to 6 weeks for vacation, holidays, and sick days leaves about 1,840 hours. Spending 40% to 50% of your time on non-billable work (proposals, accounting, client acquisition) leaves roughly 1,000 actual billable hours.',
+          a: 'A standard working year has 2,080 potential hours. However, taking 4 to 6 weeks for vacation, holidays, and sick days leaves about 1,840 to 1,920 hours. Spending 40% to 50% of that time on non-billable work (proposals, accounting, client acquisition) leaves roughly 920 to 1,150 billable hours, so 1,000 is a round planning baseline.',
         },
         {
           q: 'Should I quote hourly rates or fixed project fees to clients?',
@@ -556,7 +554,7 @@ Where:
         },
         {
           q: 'How should I handle self-employment taxes as a freelancer?',
-          a: 'In the US, independent contractors pay Self-Employment (SE) tax (15.3% for Social Security and Medicare) in addition to regular income tax. It is best practice to set aside 25% to 30% of every invoice for taxes.',
+          a: 'In the US, independent contractors pay Self-Employment (SE) tax (15.3% for Social Security and Medicare) in addition to regular income tax. Many freelancers set aside a share of every invoice for taxes; the right share depends on income, deductions, and state, so confirm it with a tax professional.',
         },
       ],
     },
@@ -569,7 +567,7 @@ Where:
     category: 'Commercial Credit',
     guideArticleSlug: 'late-payment-interest-and-commercial-debt',
     description: 'Calculate statutory and contractual late payment interest, daily accrual amounts, and debt recovery compensation on overdue commercial invoices.',
-    metaDescription: 'Calculate late payment interest and statutory recovery fees on overdue commercial invoices under US, UK, and EU commercial payment regulations.',
+    metaDescription: 'Calculate late payment interest and recovery fees on overdue commercial invoices, with UK and EU statutory examples and your own contract rate.',
     keywords: [
       'late payment interest calculator',
       'overdue invoice interest calculator',
@@ -617,14 +615,14 @@ Where:
         'Compounding daily late payment interest unless specifically authorized by contract or local statutory regulations.',
       ],
       practicalTips: [
-        'Always include explicit payment terms in your contract: "Invoices payable within 30 days. Overdue balances subject to statutory late interest of 1.5% per month (18% per annum) plus recovery costs."',
+        'Always include explicit payment terms in your contract: "Invoices payable within 30 days. Overdue balances subject to late interest at [your agreed annual rate]% per annum, calculated as simple interest, plus recovery costs where permitted."',
         'Send courteous automated payment reminders 7 days before due date, on the due date, and at 7, 14, and 30 days past due.',
         'Attaching a recalculation statement showing accrued daily interest often motivates corporate accounts payable departments to expedite release of funds.',
       ],
       faqs: [
         {
           q: 'What is statutory compensation for late commercial debt?',
-          a: 'Under UK and EU commercial debt legislation, businesses are entitled to claim a tiered fixed compensation fee (e.g. £40 for debts under £1,000, £70 for £1,000-£10,000, £100 for £10,000+) to cover administrative collection costs.',
+          a: 'Under UK and EU commercial debt legislation, the UK scheme provides tiered fixed compensation (£40 for debts under £1,000, £70 for £1,000–£9,999.99, £100 for £10,000 or more), while the EU directive provides a minimum fixed sum of €40 per overdue invoice, in each case toward recovery costs.',
         },
         {
           q: 'Can I charge late payment interest if it was not written in my original contract?',
@@ -663,7 +661,7 @@ Where:
     relatedToolIds: ['calc-loan-emi', 'calc-salary', 'calc-ltv', 'calc-breakeven'],
     detailedGuide: {
       whatIsIt: 'Compound interest represents interest earned on both the initial principal investment and on all previously accumulated interest. Over multi-year and multi-decade time horizons, compounding transforms linear contributions into exponential wealth growth.',
-      howItWorks: 'Enter your starting principal, regular monthly contribution, expected annual return rate, compounding frequency (e.g. monthly or annually), and investment time horizon in years. The calculator computes your future investment value, total principal deposits, and total compound interest earnings.',
+      howItWorks: 'Enter your starting principal, regular monthly contribution, expected annual return rate, deposit timing (beginning or end of month), and investment time horizon; compounding is monthly in years. The calculator computes your future investment value, total principal deposits, and total compound interest earnings.',
       formulaExplanation: 'The future value formula combines the compound growth of the lump-sum starting principal with the future value of a recurring monthly deposit annuity stream.',
       formulaMath: `Future Value (FV) = P × (1 + r/n)^(n×t) + PMT × [((1 + r/n)^(n×t) - 1) / (r/n)]
 
@@ -671,7 +669,7 @@ Where:
 • P: Initial starting principal deposit
 • PMT: Monthly recurring contribution
 • r: Annual interest / return rate (as a decimal, e.g. 7% = 0.07)
-• n: Compounding frequency per year (12 for monthly)
+• n: Compounding frequency per year (this calculator uses n = 12, monthly, and the monthly contribution is added each month)
 • t: Time horizon in years
 • Total Principal Deposits = P + (PMT × 12 × t)
 • Total Compound Interest Earned = Future Value - Total Principal Deposits`,
@@ -764,8 +762,8 @@ Total Interest Payable = Total Repayment Amount - Principal Loan Amount`,
 2. Total Months n = 30 × 12 = 360 monthly installments.
 3. Compounding Factor (1 + r)^n = (1.0054167)^360 = 6.991798.
 4. Monthly EMI = [$250,000.00 × 0.0054167 × 6.991798] / [6.991798 - 1] = $1,580.17 / month (rounded half-up to currency cents).
-5. Total Repayment Amount = $1,580.17 × 360 = $568,861.20.
-6. Total Cumulative Interest = $568,861.20 - $250,000.00 = $318,861.20 (Interest represents 56.1% of total cumulative cash payments).`,
+5. Total Repayment Amount = unrounded EMI × 360 = $568,861.22 (the final payment adjusts for cent rounding).
+6. Total Cumulative Interest = $568,861.22 - $250,000.00 = $318,861.22 (Interest represents 56.1% of total cumulative cash payments).`,
       whenToUse: [
         'When evaluating commercial financing for equipment purchases, vehicle fleets, or business expansion.',
         'When comparing lending offers from different financial institutions with varied terms and rates.',
@@ -833,7 +831,7 @@ Gross Revenue LTV = Monthly Revenue × Customer Lifespan
 Gross Profit LTV = Gross Revenue LTV × (Gross Profit Margin % / 100)
 LTV:CAC Ratio = Gross Profit LTV / Customer Acquisition Cost (CAC)
 Recommended Maximum CAC (at 3:1 LTV:CAC) = Gross Profit LTV / 3
-CAC Payback Horizon (Months) = CAC / (Monthly Revenue × Gross Margin %)
+CAC Payback Horizon (Months) = CAC / (Monthly Revenue × Gross Margin as a decimal)
 
 Where:
 • AOV: Average revenue generated per checkout or monthly subscription invoice
@@ -863,7 +861,7 @@ Where:
       ],
       practicalTips: [
         'Target an LTV:CAC ratio between 3:1 and 4:1. A ratio under 2:1 indicates unprofitable acquisition, while a ratio above 5:1 may indicate you are under-investing in marketing growth.',
-        'A 5% increase in customer retention can increase overall profits by 25% to 95% according to research by Bain & Company.',
+        'Older Bain & Company research (Reichheld and co-authors) associated a 5% increase in customer retention with 25% to 95% higher profits in the businesses studied; treat it as an illustration, not a promise.',
         'Deploy cross-sells, annual billing discounts, and loyalty reward tiers to systematically lift both AOV and purchase frequency.',
       ],
       faqs: [
@@ -877,7 +875,7 @@ Where:
         },
         {
           q: 'What does a 3:1 LTV:CAC ratio mean in practice?',
-          a: 'A 3:1 ratio means that for every $1.00 invested in acquiring a customer, that customer generates $3.00 in net profit over their lifetime with your company. This provides ample margin to cover general overhead, R&D, and net business profit.',
+          a: 'A 3:1 ratio means that for every $1.00 invested in acquiring a customer, that customer generates $3.00 in gross profit over their lifetime with your company. This provides ample margin to cover general overhead, R&D, and net business profit.',
         },
       ],
     },
@@ -945,9 +943,9 @@ Where:
         'Overlooking state/provincial taxes or local municipal wage withholdings when estimating effective tax rates.',
       ],
       practicalTips: [
-        'Pre-tax retirement contributions (such as a 401(k) or traditional IRA) reduce your taxable gross income base, lowering your overall tax liability.',
+        'Pre-tax payroll retirement contributions (such as a traditional 401(k)) generally reduce income-tax wages, though some deductions do not reduce Social Security and Medicare wages, lowering your overall tax liability.',
         'Review your payroll withholding allowances (Form W-4 in the US) when major life events occur (marriage, birth of a child, purchasing a home).',
-        'Remember that bi-weekly payroll results in two months each year having three paychecks, which can provide an extra savings boost.',
+        'Remember that bi-weekly payroll usually results in two months each year having three paychecks, which can provide an extra savings boost.',
       ],
       faqs: [
         {
@@ -1006,7 +1004,7 @@ Total to Pay = Sale Price + Sales Tax`,
         'Confusing "25% off" (pay 75%) with "pay 25%" — they are opposites.',
       ],
       practicalTips: [
-        'To undo a discount and find the original price, divide the sale price by (1 − Discount %).',
+        'To undo a discount and find the original price, divide the sale price by (1 − discount rate as a decimal).',
         'Sellers: check the margin left after the discount with the profit margin calculator before advertising the offer.',
       ],
       faqs: [

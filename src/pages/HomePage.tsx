@@ -52,7 +52,7 @@ export const HomePage: React.FC<Props> = ({
     <ContentWithRails maxWidthClass="max-w-5xl 2xl:max-w-6xl">
       <SeoHead
         title="Financial & Business Calculators | OmniMetrics"
-        description="Free high-precision financial calculators for founders, freelancers, and businesses. Calculate processing fees, profit margins, ROAS, and freelance rates."
+        description="Free financial calculators for founders, freelancers, and businesses. Calculate processing fees, profit margins, ROAS, and freelance rates."
         canonicalPath="/"
       />
 

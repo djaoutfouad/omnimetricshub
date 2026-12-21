@@ -125,7 +125,7 @@ export const BlogIndexPage: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-            Rigorous, step-by-step documentation detailing the exact mathematical models, unit economics formulas, and industry benchmarks powering our interactive calculation tools.
+            Step-by-step guides showing the formulas, worked examples, and assumptions behind our calculators.
           </p>
         </header>
 

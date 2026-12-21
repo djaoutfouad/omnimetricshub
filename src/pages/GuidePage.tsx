@@ -6,7 +6,7 @@ import { SeoHead } from '../components/SeoHead';
 import { AdSlot } from '../components/AdSlot';
 import { ContentWithRails } from '../components/ContentWithRails';
 import { SITE_URL, getAbsoluteUrl, SITE_CONFIG } from '../config/site';
-import { getRouteMetadata, ARTICLE_ALIAS_MAP } from '../utils/routeMetadata';
+import { getRouteMetadata, ARTICLE_ALIAS_MAP, toIsoDate } from '../utils/routeMetadata';
 import { copyTextToClipboard } from '../utils/clipboard';
 import {
   ChevronRight,
@@ -128,10 +128,10 @@ export const GuidePage: React.FC = () => {
   };
 
   if (article.publishedDate) {
-    articleSchema.datePublished = article.publishedDate;
+    articleSchema.datePublished = toIsoDate(article.publishedDate);
   }
   if (article.lastReviewedDate) {
-    articleSchema.dateModified = article.lastReviewedDate;
+    articleSchema.dateModified = toIsoDate(article.lastReviewedDate);
   }
 
   const schemaGraph: Record<string, unknown>[] = [articleSchema];

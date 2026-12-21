@@ -96,7 +96,7 @@ export const MethodologyPage: React.FC = () => {
           </h1>
 
           <p className="text-base text-slate-600 max-w-3xl leading-relaxed">
-            Every calculator on OmniMetrics Hub is built upon transparent, published mathematical formulas, executed entirely client-side, and verified against standard financial accounting conventions.
+            Every calculator on OmniMetrics Hub is built upon transparent, published mathematical formulas, executed in your browser, with assumptions and sources stated where rates or rules are involved.
           </p>
         </header>
 
@@ -109,9 +109,9 @@ export const MethodologyPage: React.FC = () => {
             <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
               <Code2 className="w-5 h-5" />
             </div>
-            <h3 className="font-extrabold text-base text-slate-900">100% Client-Side</h3>
+            <h3 className="font-extrabold text-base text-slate-900">Runs in Your Browser</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Calculations occur locally in your browser’s JavaScript engine. Zero financial figures or user inputs are transmitted to external servers.
+              Calculations occur locally in your browser’s JavaScript engine. Calculator inputs are not sent to our servers. Shareable links you copy do contain the inputs, so treat them like the numbers themselves.
             </p>
           </div>
 
@@ -121,7 +121,7 @@ export const MethodologyPage: React.FC = () => {
             </div>
             <h3 className="font-extrabold text-base text-slate-900">Deterministic Math</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Every formula produces repeatable, verified outputs consistent with GAAP conventions, standard loan amortization schedules, and merchant fee schedules.
+              Every formula is stated on its calculator page, with a worked example you can recompute by hand.
             </p>
           </div>
 
@@ -129,9 +129,9 @@ export const MethodologyPage: React.FC = () => {
             <div className="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
               <Lock className="w-5 h-5" />
             </div>
-            <h3 className="font-extrabold text-base text-slate-900">Zero Data Harvesting</h3>
+            <h3 className="font-extrabold text-base text-slate-900">No Calculation Tracking</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              We do not track, store, or sell user calculations. Your financial model, profit figures, and personal rates remain strictly confidential.
+              We do not store or sell your calculations. Advertising and hosting services process standard connection data as described in the Privacy Policy.
             </p>
           </div>
         </section>
@@ -144,10 +144,10 @@ export const MethodologyPage: React.FC = () => {
 
           <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
             <p>
-              To maintain accuracy across currency conversions and multi-step equations (such as compound interest and loan amortization), internal calculation pipelines retain full 64-bit floating-point precision throughout intermediate operations.
+              To maintain accuracy across currency conversions and multi-step equations (such as compound interest and loan amortization), calculations use standard double-precision arithmetic. Some currency components (for example a fee or a duty amount) are rounded to the nearest cent before later steps, matching how those amounts would be charged.
             </p>
             <p>
-              Final user-facing values are rounded strictly at display-time to 2 decimal places (or integer units where applicable) following standard half-up arithmetic rounding rules.
+              Displayed currency values are rounded to 2 decimal places (half-up), percentages to 1 or 2 decimal places, and whole-unit targets are rounded up.
             </p>
 
             <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3 my-4">
@@ -157,7 +157,7 @@ export const MethodologyPage: React.FC = () => {
               <ul className="space-y-2 text-xs text-slate-600">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Intermediate variables are never truncated before compound calculations complete.</span>
+                  <span>Compound and amortization calculations use unrounded intermediate values; totals reconcile with the schedules shown.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -215,7 +215,7 @@ export const MethodologyPage: React.FC = () => {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            We publish complete formula breakdowns and educational step-by-step guides for every single calculator in our Knowledge Base. If you notice any discrepancy or wish to propose an updated merchant rate schedule, contact the Fouad D., Founder & Editor.
+            We publish complete formula breakdowns and educational step-by-step guides for every single calculator in our Knowledge Base. If you notice any discrepancy or wish to propose an updated merchant rate schedule, contact Fouad D., Founder & Editor.
           </p>
         </section>
 
@@ -226,7 +226,7 @@ export const MethodologyPage: React.FC = () => {
               Ready to calculate?
             </h2>
             <p className="text-xs text-slate-500">
-              Explore all 15 precision tools built on these computational standards.
+              Explore all 15 tools built on these conventions.
             </p>
           </div>
           <Link

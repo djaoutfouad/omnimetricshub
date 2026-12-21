@@ -40,13 +40,14 @@ const MODEL_SPECS: Record<CalculatorModelId, ModelSpec> = {
     references: [
       { label: 'Stripe Processing Fee Schedule', url: 'https://stripe.com/pricing' },
       { label: 'PayPal US Merchant Fees Table', url: 'https://www.paypal.com/us/webapps/mpp/merchant-fees' },
+      { label: 'Square Official Fees (US)', url: 'https://squareup.com/us/en/payments/our-fees' },
     ],
   },
   'profit-margin': {
-    methodologyLabel: 'GAAP / IFRS Gross Profit & Retail Markup Convention',
+    methodologyLabel: 'Gross Profit & Retail Markup Definitions',
     assumptions: [
       'Computes Gross Profit Margin relative to selling price ((Price − Cost) / Price) and Markup relative to unit cost ((Price − Cost) / Cost).',
-      'Target Margin solver computes required selling price via Cost / (1 − Target Margin %) and reports realized margin after 2-decimal currency rounding.',
+      'Target Margin solver computes required selling price via Cost / (1 − Target Margin as a decimal) and reports realized margin after 2-decimal currency rounding.',
       'Measures unit gross profit prior to unallocated operating overhead, payment processing fees, or sales tax/VAT.',
     ],
   },
@@ -61,7 +62,7 @@ const MODEL_SPECS: Record<CalculatorModelId, ModelSpec> = {
   'roas-calculator': {
     methodologyLabel: 'Performance Marketing & Unit Contribution Standard',
     assumptions: [
-      'Computes Return on Ad Spend as Attributed Revenue / Total Ad Spend and Break-Even ROAS as 1 / Pre-Ad Gross Margin %.',
+      'Computes Return on Ad Spend as Attributed Revenue / Total Ad Spend and Break-Even ROAS as 1 / Pre-Ad Gross Margin (as a decimal).',
       'True Net Profit deducts both direct product Cost of Goods Sold (COGS) and total advertising spend from attributed revenue.',
       'Evaluates campaign-level attributed revenue prior to multi-channel attribution adjustments or post-purchase return allowances.',
     ],
@@ -122,7 +123,7 @@ const MODEL_SPECS: Record<CalculatorModelId, ModelSpec> = {
     methodologyLabel: 'Subscription & Cohort Retention Unit Economics Standard',
     assumptions: [
       'Uses a linear steady-state cohort retention model where implied customer lifespan in months equals 1 / Monthly Churn Rate.',
-      'Evaluates LTV:CAC health ratios and CAC payback periods using Gross Profit LTV (ARPU × Gross Margin % × Lifespan).',
+      'Evaluates LTV:CAC health ratios and CAC payback periods using Gross Profit LTV (ARPU × Gross Margin as a decimal × Lifespan).',
       'Recommended Maximum CAC is benchmarked against a 3:1 Gross Profit LTV-to-CAC sustainability target without cash-flow discounting.',
     ],
   },
@@ -134,14 +135,14 @@ const MODEL_SPECS: Record<CalculatorModelId, ModelSpec> = {
       'Distributes annual net take-home pay across Weekly (52/yr), Bi-Weekly (26/yr), Semi-Monthly (24/yr), and Monthly (12/yr) pay periods.',
     ],
     references: [
-      { label: 'US IRS Tax Withholding & Rates', url: 'https://www.irs.gov/' },
+      { label: 'US IRS Tax Withholding', url: 'https://www.irs.gov/individuals/employees/tax-withholding' },
       { label: 'UK GOV.UK Income Tax Rates', url: 'https://www.gov.uk/income-tax-rates' },
     ],
   },
   'discount-calculator': {
     methodologyLabel: 'Percentage Discount & Sale Price Standard',
     assumptions: [
-      'Computes Savings as Original Price × Discount % and Sale Price as Original Price × (1 − Discount %).',
+      'Computes Savings as Original Price × Discount Rate and Sale Price as Original Price × (1 − Discount Rate), with the rate as a decimal.',
       'Sales tax, when entered, is calculated on the discounted sale price; set it to 0 if tax is included or does not apply.',
       'Stacked discounts multiply rather than add: 20% off then 10% off equals 28% off in total.',
     ],
@@ -154,7 +155,7 @@ const MODEL_SPECS: Record<CalculatorModelId, ModelSpec> = {
       'Excludes taxes, fees, inflation, dividends, and any cash added or withdrawn during the period.',
     ],
     references: [
-      { label: 'Investor.gov (SEC)', url: 'https://www.investor.gov/' },
+      { label: 'Investor.gov Compound Interest Calculator (SEC)', url: 'https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator' },
     ],
   },
   'sales-tax-vat-calculator': {
@@ -190,7 +191,7 @@ export const AssumptionsSourcesBox: React.FC<Props> = ({ calculatorId }) => {
         </span>
         <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">
           <CalendarCheck className="w-3 h-3 text-emerald-600" />
-          Benchmarks Reviewed: 2026
+          Reviewed: 21 December 2026
         </span>
       </div>
 

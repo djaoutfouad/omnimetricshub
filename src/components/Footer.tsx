@@ -179,7 +179,7 @@ export const Footer: React.FC<Props> = ({
         <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-2 border-t border-slate-800/60">
           <p>© 2026 OmniMetrics Hub. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
-            <span>Client-side mathematical modeling • Zero server data tracking.</span>
+            <span>Calculations run in your browser • Formulas shown on every tool</span>
           </p>
         </div>
       </div>

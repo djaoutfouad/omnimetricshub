@@ -190,8 +190,9 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
         description: tool.metaDescription,
         url: getAbsoluteUrl(`/tools/${tool.slug}`),
         author: {
-          '@type': 'Organization',
-          name: 'Fouad D., Founder & Editor',
+          '@type': 'Person',
+          name: 'Fouad D.',
+          jobTitle: 'Founder & Editor',
           url: getAbsoluteUrl('/about/'),
         },
       },
@@ -300,16 +301,16 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-y border-slate-200/80 py-2.5">
             <div>
-              <span className="font-medium text-slate-400">Review Desk: </span>
+              <span className="font-medium text-slate-400">Edited by: </span>
               <span className="font-semibold text-slate-700">Fouad D., Founder & Editor</span>
             </div>
             <div>
-              <span className="font-medium text-slate-400">Standards: </span>
-              <span className="font-semibold text-slate-700">International Accounting & Financial Benchmarks</span>
+              <span className="font-medium text-slate-400">Method: </span>
+              <span className="font-semibold text-slate-700">Formula, assumptions and sources on this page</span>
             </div>
             <div>
-              <span className="font-medium text-slate-400">Last Audited: </span>
-              <span className="font-semibold text-emerald-700">October 2026</span>
+              <span className="font-medium text-slate-400">Last Reviewed: </span>
+              <span className="font-semibold text-emerald-700">21 December 2026</span>
             </div>
           </div>
         </header>
@@ -323,10 +324,10 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
             </div>
             <div>
               <h2 id="interactive-calc-heading" className="font-extrabold text-base text-slate-900">
-                Interactive Calculation Engine
+                Calculator
               </h2>
               <p className="text-xs text-slate-400">
-                Client-side processing • Instant real-time calculation • 100% Private
+                Runs in your browser • Formula and worked example below
               </p>
             </div>
           </div>

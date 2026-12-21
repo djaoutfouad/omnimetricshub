@@ -40,7 +40,7 @@ export const AboutPage: React.FC = () => {
     <ContentWithRails maxWidthClass="max-w-4xl 2xl:max-w-5xl">
       <SeoHead
         title="About Our Financial Tools Mission | OmniMetrics"
-        description="OmniMetrics Hub provides free, high-precision, client-side financial and business calculation tools for founders, digital creators, and freelancers."
+        description="OmniMetrics Hub provides free, client-side financial and business calculation tools for founders, digital creators, and freelancers."
         canonicalPath="/about/"
         schemaData={schemaData}
       />
@@ -69,10 +69,10 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-            Empowering Founders with Transparent Mathematical Precision
+            Business Calculators With the Formulas Shown
           </h1>
           <p className="text-base text-slate-600 leading-relaxed max-w-3xl">
-            OmniMetrics Hub provides clean, client-side financial, e-commerce, marketing, and freelance calculation utilities. We eliminate guesswork by turning complex mathematical formulas into intuitive, real-time decision tools.
+            OmniMetrics Hub provides clean, client-side financial, e-commerce, marketing, and freelance calculation utilities. Each tool shows its formula and a worked example, so you can check the result instead of trusting a black box.
           </p>
         </header>
 
@@ -86,10 +86,10 @@ export const AboutPage: React.FC = () => {
               <Lock className="w-5 h-5" />
             </div>
             <h2 id="core-values-heading" className="text-base font-extrabold text-slate-900">
-              100% Client-Side Privacy
+              Calculations Run in Your Browser
             </h2>
             <p className="text-xs text-slate-600 leading-relaxed">
-              All arithmetic, revenue models, and salary inputs are computed exclusively inside your browser runtime. No financial figures or sensitive data are ever stored or transmitted to external servers.
+              All arithmetic, revenue models, and salary inputs are computed exclusively inside your browser runtime. Calculator inputs are not sent to our servers; if you copy a shareable link, the inputs in that link go wherever you send it.
             </p>
           </div>
 
@@ -98,7 +98,7 @@ export const AboutPage: React.FC = () => {
               <Zap className="w-5 h-5" />
             </div>
             <h2 className="text-base font-extrabold text-slate-900">
-              Zero Guesswork Math
+              Formulas Shown
             </h2>
             <p className="text-xs text-slate-600 leading-relaxed">
               Every calculator is accompanied by transparent, verifiable mathematical formulas, variable definitions, and step-by-step worked examples so you understand the exact mechanics behind your numbers.
@@ -139,7 +139,7 @@ export const AboutPage: React.FC = () => {
                 OmniMetrics Hub was founded and is edited by Fouad D., an independent web publisher who builds free online calculators for business owners, freelancers, and marketers.
               </p>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Fouad built OmniMetrics Hub to answer the money questions small sellers, freelancers and marketers face every week — what a payment really costs, what price protects a margin, and whether an ad campaign is actually profitable — with free tools that show their formulas instead of hiding them. Articles are written and reviewed by Fouad D. himself: each formula is checked against its published definition, worked examples are recalculated by hand, and fee rates are checked against the providers official pricing pages with the date noted on the article. If you find an error, contact us and it will be corrected.
+                Fouad built OmniMetrics Hub to answer the money questions small sellers, freelancers and marketers face every week — what a payment really costs, what price protects a margin, and whether an ad campaign is actually profitable — with free tools that show their formulas instead of hiding them. Articles are written and reviewed by Fouad D. himself: each formula is checked against its published definition, worked examples are recalculated by hand, and fee rates are checked against the providers' official pricing pages with the date noted on the article. If you find an error, contact us and it will be corrected.
               </p>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Contact:{' '}
@@ -161,7 +161,7 @@ export const AboutPage: React.FC = () => {
               Running a modern business requires constant numerical decisions: quoting hourly rates that cover self-employment tax, calculating invoice gross-up amounts to avoid merchant fee erosion, understanding true landed costs when importing overseas inventory, and measuring break-even ROAS on paid ad channels.
             </p>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Too many online tools are either clunky, ad-cluttered, or hide their formulas behind opaque black-box interfaces. OmniMetrics Hub was built to provide a clean, fast, transparent alternative where every calculation is open, documented, and verified against standard financial accounting standards.
+              Too many online tools are either clunky, ad-cluttered, or hide their formulas behind opaque black-box interfaces. OmniMetrics Hub was built to provide a clean, fast, transparent alternative where every calculation is open and documented, with formulas stated on the page.
             </p>
           </section>
 
@@ -204,7 +204,7 @@ export const AboutPage: React.FC = () => {
               Transparent Formulas & Full Tool Directory
             </h3>
             <p className="text-xs text-slate-300">
-              Read our verified methodology or explore all 15 interactive financial tools.
+              Read our methodology or explore all 15 interactive financial tools.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
