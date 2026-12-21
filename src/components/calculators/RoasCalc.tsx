@@ -284,7 +284,7 @@ export const RoasCalc: React.FC<Props> = ({ currency }) => {
           <div className="flex justify-between items-baseline">
             <div>
               <div className="text-xs font-bold text-slate-300">ROAS Multiplier:</div>
-              <div className="text-[11px] text-slate-400">Attributed return per {currency}1.00 ad spend</div>
+              <div className="text-[11px] text-slate-400">Attributed return per {formatLatinCurrency(1, currency)} ad spend</div>
             </div>
             <span className="font-black text-rose-400 text-2xl tracking-tight">
               {roasMultiplier !== null ? (

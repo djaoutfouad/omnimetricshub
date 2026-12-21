@@ -2332,6 +2332,1164 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       { heading: 'Using turnover well', content: 'Compare turnover with your own history and with similar products, not with unrelated industries — fresh food and furniture live in different worlds. Rising days of stock alongside flat sales is an early warning of dead stock that will eventually need discounting. Pair turnover with margin: fast-selling low-margin stock and slow high-margin stock need different strategies, which the profit margin calculator at /tools/profit-margin/ helps separate.', bulletPoints: ['Use COGS at cost, never revenue, in the formula.', 'Average inventory over the period; one snapshot misleads.', 'Watch days of stock for dead-stock warnings.'] },
     ],
   },
+  {
+    "id": "article-42",
+    "slug": "stripe-fee-on-250",
+    "title": "Stripe Fee on $250: You Keep $242.45",
+    "category": "PAYMENTS",
+    "readTime": "",
+    "snippet": "At the standard US Stripe rate of 2.9% + $0.30, the fee on a $250 payment is $7.55 and you receive $242.45 — an effective rate of 3.02%.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.PAYMENTS,
+    "relatedToolIds": [
+      "calc-fees",
+      "calc-margin"
+    ],
+    "relatedArticleSlugs": [
+      "stripe-fee-on-1000",
+      "charge-to-receive-500-after-stripe-fees"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      },
+      {
+        "label": "Stripe official pricing (US)",
+        "url": "https://stripe.com/pricing"
+      }
+    ],
+    "disclaimer": "Worked example in USD at Stripe's standard published US domestic online rate (2.9% + $0.30). Your account's rate may differ.",
+    "faqs": [
+      {
+        "q": "How much does Stripe take from $250?",
+        "a": "Stripe takes $7.55 at the standard US rate of 2.9% + $0.30: $250 x 0.029 = $7.25, plus $0.30. You keep $242.45."
+      },
+      {
+        "q": "Why is the effective rate above 2.9%?",
+        "a": "Because of the fixed $0.30. On $250 the total fee of $7.55 is 3.02% of the payment; the fixed part matters less as the amount grows."
+      },
+      {
+        "q": "Is 2.9% + $0.30 the rate everywhere?",
+        "a": "No. That is the standard published US domestic online card rate. International cards, currency conversion, and other countries have different pricing — check Stripe's official pricing page for your account."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "On a $250 payment at Stripe's standard US domestic online rate of 2.9% + $0.30, the fee is $7.55 and $242.45 settles to you. The percentage part is $250 x 0.029 = $7.25, and the fixed part adds $0.30. Because the fixed fee is spread over a mid-sized payment, your effective rate is $7.55 / $250 = 3.02%, slightly above the headline 2.9%. Run your own amount through the payment gateway fees calculator at /tools/payment-gateway-fees/."
+      },
+      {
+        "heading": "The formula",
+        "content": "Stripe's standard pricing has two parts: a percentage of the amount charged and a small fixed fee per successful transaction. The fee is always calculated on the full amount the customer pays, never on what you hope to receive.",
+        "formula": "Stripe Fee = (Amount x 2.9%) + $0.30\nYou Receive = Amount - Stripe Fee",
+        "table": {
+          "headers": [
+            "Payment",
+            "Fee (2.9% + $0.30)",
+            "You receive",
+            "Effective rate"
+          ],
+          "rows": [
+            [
+              "$100",
+              "$3.20",
+              "$96.80",
+              "3.20%"
+            ],
+            [
+              "$250",
+              "$7.55",
+              "$242.45",
+              "3.02%"
+            ],
+            [
+              "$500",
+              "$14.80",
+              "$485.20",
+              "2.96%"
+            ],
+            [
+              "$1,000",
+              "$29.30",
+              "$970.70",
+              "2.93%"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A consultant invoices $250 for a half-day session and the client pays by card through Stripe. Percentage fee: $250 x 0.029 = $7.25. Fixed fee: $0.30. Total fee: $7.55. Payout: $250 - $7.55 = $242.45. If she sells twenty such sessions a month, fees total 20 x $7.55 = $151.00 on $5,000 of billings — worth knowing before she decides whether card payment is a convenience she absorbs or a cost she prices in."
+      },
+      {
+        "heading": "Pricing the fee in",
+        "content": "If $250 is the amount you need in hand rather than the amount you charge, do not simply add 2.9% — the fee would then apply to the larger total and leave you short. Use the gross-up method instead, which our companion example works through for a $500 target. The profit margin calculator at /tools/profit-margin/ shows how a 3.02% payment cost changes the margin on the underlying sale.",
+        "bulletPoints": [
+          "Fee on $250 at 2.9% + $0.30 is $7.55; you keep $242.45.",
+          "Effective rate is 3.02% because of the fixed $0.30.",
+          "Rates differ by country and card type; verify on Stripe's pricing page."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-43",
+    "slug": "charge-to-receive-500-after-stripe-fees",
+    "title": "Charge $515.24 to Receive $500 After Stripe Fees",
+    "category": "PAYMENTS",
+    "readTime": "",
+    "snippet": "To net exactly $500 after Stripe's 2.9% + $0.30 fee, charge $515.24. Adding 2.9% to $500 leaves you $0.72 short — here is the gross-up math.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.PAYMENTS,
+    "relatedToolIds": [
+      "calc-fees",
+      "calc-freelance"
+    ],
+    "relatedArticleSlugs": [
+      "stripe-fee-on-250",
+      "payment-gateway-fees-breakdown"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      },
+      {
+        "label": "Stripe official pricing (US)",
+        "url": "https://stripe.com/pricing"
+      }
+    ],
+    "disclaimer": "Worked example in USD at Stripe's standard published US domestic online rate (2.9% + $0.30). Surcharging rules vary by region and card network.",
+    "faqs": [
+      {
+        "q": "How much should I charge to receive $500 after Stripe fees?",
+        "a": "Charge $515.24. The fee on $515.24 is $515.24 x 0.029 + $0.30 = $15.24, leaving exactly $500.00."
+      },
+      {
+        "q": "Why does adding 2.9% not work?",
+        "a": "Adding 2.9% to $500 gives $514.50, but Stripe charges 2.9% on the full $514.50 plus $0.30, a fee of $15.22, so you receive $499.28 — $0.72 short."
+      },
+      {
+        "q": "Can I pass the fee to my customer?",
+        "a": "That depends on card network rules and local law; surcharging is restricted in some regions. Many businesses instead build the cost into their prices. Check the rules that apply to you."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "To receive exactly $500.00 after Stripe's standard US fee of 2.9% + $0.30, charge $515.24. Check: $515.24 x 0.029 = $14.94 (rounded), plus the $0.30 fixed fee gives a $15.24 fee, and $515.24 - $15.24 = $500.00. This reverse calculation is called grossing up, and the payment gateway fees calculator at /tools/payment-gateway-fees/ does it for any target amount."
+      },
+      {
+        "heading": "The formula",
+        "content": "Because the percentage fee applies to the whole amount charged — including the part you added to cover the fee — you divide by (1 - rate) instead of multiplying by (1 + rate). The fixed fee goes in the numerator so it is covered too.",
+        "formula": "Charge = (Target Net + Fixed Fee) / (1 - Percentage Rate)\nCharge = ($500 + $0.30) / (1 - 0.029) = $500.30 / 0.971 = $515.24",
+        "table": {
+          "headers": [
+            "Target net",
+            "Charge this",
+            "Stripe fee",
+            "You receive"
+          ],
+          "rows": [
+            [
+              "$100",
+              "$103.30",
+              "$3.30",
+              "$100.00"
+            ],
+            [
+              "$250",
+              "$257.78",
+              "$7.78",
+              "$250.00"
+            ],
+            [
+              "$500",
+              "$515.24",
+              "$15.24",
+              "$500.00"
+            ],
+            [
+              "$1,000",
+              "$1,030.18",
+              "$30.18",
+              "$1,000.00"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A designer agrees a $500 fee for a logo package, payable by card, and wants $500 in hand. Step 1: add the fixed fee: $500 + $0.30 = $500.30. Step 2: divide by 0.971: $500.30 / 0.971 = $515.24 (rounded to the cent). Step 3: verify — fee = $515.24 x 0.029 + $0.30 = $14.94 + $0.30 = $15.24; payout = $515.24 - $15.24 = $500.00. Had she simply charged $500 x 1.029 = $514.50, the fee would be $15.22 and she would receive $499.28."
+      },
+      {
+        "heading": "Using gross-up well",
+        "content": "Grossing up suits invoices where the net amount was agreed first — consulting, deposits, and balance payments. Agree in writing who bears payment costs before invoicing, and check whether surcharging rules in your region allow passing fees on at all. The freelance rate calculator at /tools/freelance-rate/ helps you build payment costs into your rate instead, which many clients prefer to a visible surcharge.",
+        "bulletPoints": [
+          "Charge $515.24 to net $500 at 2.9% + $0.30.",
+          "Divide by (1 - rate); never just add the percentage.",
+          "Confirm surcharging is permitted where you operate."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-44",
+    "slug": "margin-cost-80-sell-120",
+    "title": "Margin on $80 Cost Sold at $120: 33.3%, Not 50%",
+    "category": "PRICING",
+    "readTime": "",
+    "snippet": "Buy at $80, sell at $120: profit is $40, markup is 50%, but gross margin is 33.3%. The two percentages use different baselines — here is the proof.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.PRICING,
+    "relatedToolIds": [
+      "calc-margin",
+      "calc-breakeven"
+    ],
+    "relatedArticleSlugs": [
+      "margin-vs-markup-guide",
+      "how-to-price-a-product"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD. Gross margin here excludes payment fees, shipping, and overhead unless they are included in the $80 cost.",
+    "faqs": [
+      {
+        "q": "What is the margin if cost is $80 and price is $120?",
+        "a": "Profit is $40. Margin = $40 / $120 = 33.3% of the selling price. Markup = $40 / $80 = 50% on cost."
+      },
+      {
+        "q": "What price gives a 50% margin on $80 cost?",
+        "a": "$160. At $160 the $80 profit is exactly half the selling price. That is a 100% markup, also called keystone pricing."
+      },
+      {
+        "q": "Which one should I use for pricing?",
+        "a": "Use margin when you think in shares of revenue — it is what your profit-and-loss statement shows. Use markup when you think in additions to cost. Just never mix the two in one calculation."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "A product that costs $80 and sells for $120 makes $40 of gross profit. As a margin that is $40 / $120 = 33.3% of the selling price. As a markup it is $40 / $80 = 50% on cost. Both numbers describe the same $40; they differ only in the baseline. Confusing them is one of the most expensive small-business pricing errors, and the profit margin calculator at /tools/profit-margin/ keeps them separate for you."
+      },
+      {
+        "heading": "The formula",
+        "content": "Margin divides profit by the selling price; markup divides the same profit by cost. Because the price is always larger than cost on a profitable sale, the margin percentage is always smaller than the markup percentage.",
+        "formula": "Gross Margin % = (Price - Cost) / Price x 100\nMarkup % = (Price - Cost) / Cost x 100\nPrice for Target Margin = Cost / (1 - Target Margin)",
+        "table": {
+          "headers": [
+            "Selling price ($80 cost)",
+            "Profit",
+            "Margin",
+            "Markup"
+          ],
+          "rows": [
+            [
+              "$100",
+              "$20",
+              "20.0%",
+              "25.0%"
+            ],
+            [
+              "$120",
+              "$40",
+              "33.3%",
+              "50.0%"
+            ],
+            [
+              "$160",
+              "$80",
+              "50.0%",
+              "100.0%"
+            ],
+            [
+              "$200",
+              "$120",
+              "60.0%",
+              "150.0%"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A shop owner wants a 50% margin on a jacket that costs $80, so she adds 50% and prices it at $120. She expects $60 of profit per jacket — half the price — but actually makes $40. Across 200 jackets she is $4,000 short of plan: 200 x $20. To truly earn a 50% margin she must price at $80 / (1 - 0.50) = $160, where the $80 profit really is half the selling price."
+      },
+      {
+        "heading": "Applying it",
+        "content": "Whenever a supplier, marketplace, or ad platform quotes you a percentage, ask: percentage of what? Rent, wages, and ad spend are usually budgeted as shares of revenue, so they must be compared against margin, not markup. The break-even calculator at /tools/break-even/ then tells you how many units at that true margin cover your fixed costs.",
+        "bulletPoints": [
+          "$80 cost, $120 price: $40 profit, 33.3% margin, 50% markup.",
+          "A true 50% margin on $80 cost needs a $160 price.",
+          "Compare revenue-based costs against margin, never markup."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-45",
+    "slug": "break-even-3000-fixed-costs",
+    "title": "Break-Even With $3,000 Fixed Costs: 150 Units",
+    "category": "FINANCE",
+    "readTime": "",
+    "snippet": "With $3,000 of monthly fixed costs, a $50 price and $30 variable cost, break-even is 150 units and $7,500 of revenue. Here is the contribution math.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
+    "relatedToolIds": [
+      "calc-breakeven",
+      "calc-margin"
+    ],
+    "relatedArticleSlugs": [
+      "how-to-calculate-break-even",
+      "margin-cost-80-sell-120"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD per month. Break-even here is before tax and assumes price and variable cost stay constant per unit.",
+    "faqs": [
+      {
+        "q": "How do I calculate break-even units?",
+        "a": "Divide fixed costs by contribution per unit (price minus variable cost). Here: $3,000 / ($50 - $30) = $3,000 / $20 = 150 units."
+      },
+      {
+        "q": "What revenue is break-even here?",
+        "a": "150 units x $50 = $7,500 of monthly revenue. At that point contribution exactly covers the $3,000 of fixed costs and profit is zero."
+      },
+      {
+        "q": "What if variable cost rises?",
+        "a": "Contribution shrinks and break-even units rise. At $35 variable cost, contribution is $15 and break-even becomes $3,000 / $15 = 200 units."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "A business with $3,000 of monthly fixed costs selling a product at $50 with $30 of variable cost per unit breaks even at 150 units a month, or $7,500 of revenue. Each unit contributes $50 - $30 = $20 toward fixed costs, and $3,000 / $20 = 150. Sell 149 units and you lose $20; sell 151 and you make $20. The break-even calculator at /tools/break-even/ runs the same math for your numbers."
+      },
+      {
+        "heading": "The formula",
+        "content": "Fixed costs are the bills that arrive whether you sell or not — rent, salaries, software, insurance. Variable costs rise with each unit — materials, packaging, payment fees, shipping. Only the contribution left after variable costs can pay the fixed bills.",
+        "formula": "Contribution per Unit = Price - Variable Cost per Unit\nBreak-Even Units = Fixed Costs / Contribution per Unit\nBreak-Even Revenue = Break-Even Units x Price",
+        "table": {
+          "headers": [
+            "Monthly fixed costs",
+            "Break-even units ($20 contribution)",
+            "Break-even revenue ($50 price)"
+          ],
+          "rows": [
+            [
+              "$1,500",
+              "75 units",
+              "$3,750"
+            ],
+            [
+              "$3,000",
+              "150 units",
+              "$7,500"
+            ],
+            [
+              "$4,500",
+              "225 units",
+              "$11,250"
+            ],
+            [
+              "$6,000",
+              "300 units",
+              "$15,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A small studio pays $1,800 rent, $900 for a part-time assistant, and $300 in software and insurance: $3,000 fixed. Its product sells for $50; materials, packaging, and card fees cost $30, leaving $20 contribution. Break-even is $3,000 / $20 = 150 units, about 5 units a day over a 30-day month. If the owner negotiates materials down by $5, contribution rises to $25 and break-even falls to $3,000 / $25 = 120 units — a $5 cost saving does the same work as a $5 price rise."
+      },
+      {
+        "heading": "Using break-even well",
+        "content": "Break-even is a floor, not a target: it includes no profit, no tax, and no pay for the owner unless those are inside fixed costs. Add a safety cushion — planning for 25% above break-even here means 188 units — and recheck whenever rent or material prices move. The profit margin calculator at /tools/profit-margin/ verifies the margin behind your contribution figure.",
+        "bulletPoints": [
+          "$3,000 fixed / $20 contribution = 150 units, $7,500 revenue.",
+          "Every unit past 150 adds $20 of profit before tax.",
+          "Include owner pay in fixed costs or break-even flatters you."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-46",
+    "slug": "roas-needed-40-percent-margin",
+    "title": "ROAS Needed at 40% Margin: 2.5x to Break Even",
+    "category": "MARKETING",
+    "readTime": "",
+    "snippet": "At a 40% gross margin you need a 2.5x ROAS just to cover ad spend. Below that, ads lose money even when revenue looks healthy.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+    "relatedToolIds": [
+      "calc-roas",
+      "calc-margin"
+    ],
+    "relatedArticleSlugs": [
+      "break-even-roas-calculator-guide",
+      "what-is-a-good-roas"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD. Break-even ROAS here covers ad spend only, before rent, salaries, and other overheads.",
+    "faqs": [
+      {
+        "q": "What ROAS do I need with a 40% margin?",
+        "a": "Break-even ROAS = 1 / 0.40 = 2.5x. Every $1 of ad spend must return $2.50 of revenue, whose 40% gross profit is $1.00 — exactly covering the ad cost."
+      },
+      {
+        "q": "Is 2.5x ROAS profitable?",
+        "a": "No — at 40% margin, 2.5x is exactly break-even before overheads. You need ROAS above 2.5x to make money from the ads."
+      },
+      {
+        "q": "What if my margin is 25%?",
+        "a": "Break-even ROAS = 1 / 0.25 = 4.0x. Thinner margins need much stronger ad returns, which is why margin comes before ad budgets."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "With a 40% gross margin, your break-even ROAS is 2.5x: each $1 of ad spend must generate $2.50 of revenue, because 40% of $2.50 is $1.00 of gross profit — just enough to pay for the ad. Spend $1,000 and you need $2,500 of attributed revenue to break even; anything less loses money no matter how good the revenue headline looks. The ROAS calculator at /tools/roas-calculator/ computes this threshold from your margin."
+      },
+      {
+        "heading": "The formula",
+        "content": "ROAS is revenue divided by ad spend. Gross profit is revenue multiplied by margin. Setting gross profit equal to ad spend and rearranging gives the break-even ROAS directly from margin — no other inputs needed.",
+        "formula": "Break-Even ROAS = 1 / Gross Margin (as a decimal)\nAt 40% margin: 1 / 0.40 = 2.5x",
+        "table": {
+          "headers": [
+            "Gross margin",
+            "Break-even ROAS",
+            "Revenue needed per $1,000 ad spend"
+          ],
+          "rows": [
+            [
+              "20%",
+              "5.00x",
+              "$5,000"
+            ],
+            [
+              "30%",
+              "3.33x",
+              "$3,333"
+            ],
+            [
+              "40%",
+              "2.50x",
+              "$2,500"
+            ],
+            [
+              "50%",
+              "2.00x",
+              "$2,000"
+            ],
+            [
+              "60%",
+              "1.67x",
+              "$1,667"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A store sells a product for $100 with $60 of product and shipping cost, a 40% margin. It spends $1,000 on ads and the platform reports $2,200 of revenue — a 2.2x ROAS that sounds respectable. But gross profit is 40% of $2,200 = $880, which is $120 less than the $1,000 ad spend: the campaign lost $120 before overheads. At $2,500 of revenue (2.5x) gross profit is $1,000 and the campaign exactly pays for itself; at $3,000 (3.0x) it contributes $200."
+      },
+      {
+        "heading": "Applying it",
+        "content": "Judge campaigns against your break-even ROAS, not against platform benchmarks or other stores with different margins. A 2.0x ROAS is excellent at 60% margin and loss-making at 40%. Confirm your true margin first with the profit margin calculator at /tools/profit-margin/, including shipping and payment fees in cost, then set your ROAS floor from the table above.",
+        "bulletPoints": [
+          "40% margin needs 2.5x ROAS to break even on ad spend.",
+          "Below break-even ROAS, more spend means bigger losses.",
+          "Include shipping and fees in cost before trusting the margin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-47",
+    "slug": "freelance-day-rate-from-hourly",
+    "title": "Freelance Day Rate From $60 an Hour: $360, Not $480",
+    "category": "FREELANCE",
+    "readTime": "",
+    "snippet": "At $60 an hour with 6 billable hours in a working day, a realistic day rate is $360. Multiplying by 8 assumes a day with no admin, email, or breaks.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.FREELANCE,
+    "relatedToolIds": [
+      "calc-freelance",
+      "calc-salary"
+    ],
+    "relatedArticleSlugs": [
+      "freelancer-pricing-formula",
+      "salary-to-hourly-and-take-home-pay"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD before tax and business costs. Billable hours per day vary by trade; 6 is an illustration, not a standard.",
+    "faqs": [
+      {
+        "q": "How do I convert an hourly rate to a day rate?",
+        "a": "Multiply by the billable hours you can actually sell in a day, not by 8. At $60 an hour and 6 billable hours, the day rate is $360."
+      },
+      {
+        "q": "Why not just charge 8 x hourly?",
+        "a": "Because almost no freelancer bills 8 hours in an 8-hour day — meetings, email, invoicing, and breaks are unpaid. Quoting $480 and delivering 6 billable hours quietly cuts your rate to $45 an hour if the client expects a full day of output."
+      },
+      {
+        "q": "What does $360 a day add up to?",
+        "a": "Five days a week is $1,800; twenty billable days a month is $7,200 of revenue before tax and business costs."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "A freelancer charging $60 an hour who can bill 6 hours in a typical working day has a realistic day rate of $60 x 6 = $360. The naive conversion, $60 x 8 = $480, assumes every hour of the day is billable, which meetings, email, admin, and breaks make untrue. The freelance rate calculator at /tools/freelance-rate/ builds your rate from target income and realistic billable hours instead."
+      },
+      {
+        "heading": "The formula",
+        "content": "Day rates are hourly rates multiplied by billable hours per day. Most freelancers sustain 5 to 7 billable hours daily; deep-focus work often sits at the lower end. Pick the number you can repeat five days a week, not your best day ever.",
+        "formula": "Day Rate = Hourly Rate x Billable Hours per Day\nAt $60/hour and 6 billable hours: $60 x 6 = $360",
+        "table": {
+          "headers": [
+            "Hourly rate",
+            "Day rate at 6 billable hours",
+            "Naive 8-hour figure"
+          ],
+          "rows": [
+            [
+              "$40",
+              "$240",
+              "$320"
+            ],
+            [
+              "$60",
+              "$360",
+              "$480"
+            ],
+            [
+              "$80",
+              "$480",
+              "$640"
+            ],
+            [
+              "$100",
+              "$600",
+              "$800"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A copywriter at $60 an hour is asked for a day rate. Her tracked weeks show about 6 billable hours a day once calls and admin are counted, so she quotes $360. That is $1,800 for a five-day week and $7,200 across twenty billable days in a month, before tax and costs. If a client insists a day means 8 hours of her time, the honest price for that day is $480 — or, equivalently, reserving the whole day at $360 implies an effective $45 an hour, which she can accept or decline with open eyes."
+      },
+      {
+        "heading": "Quoting day rates well",
+        "content": "State what a day includes: hours on site or on call, revision rounds, and what happens if the work runs long. A day rate sells availability, not just output, so clients who book whole days are also buying your calendar. Compare any offer against employment using the salary calculator at /tools/salary-tax/, remembering the day rate must also cover tax, insurance, holidays, and unpaid marketing time.",
+        "bulletPoints": [
+          "$60/hour x 6 billable hours = $360 realistic day rate.",
+          "8 x hourly overstates what a day can bill.",
+          "Define what your day includes before quoting."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-48",
+    "slug": "compound-interest-monthly-deposits",
+    "title": "Saving $200 a Month at 6%: $32,776 in 10 Years",
+    "category": "INVESTING",
+    "readTime": "",
+    "snippet": "Depositing $200 a month for 10 years at a 6% annual return compounded monthly grows to $32,776 — $24,000 of deposits plus $8,776 of interest.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.INVESTING,
+    "relatedToolIds": [
+      "calc-compound",
+      "calc-roi"
+    ],
+    "relatedArticleSlugs": [
+      "compound-interest-explained",
+      "roi-10000-to-13500"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Illustrative projection in USD assuming a constant 6% annual return compounded monthly, end-of-month deposits, before tax, fees, and inflation.",
+    "faqs": [
+      {
+        "q": "How much is $200 a month for 10 years at 6%?",
+        "a": "About $32,776 with monthly compounding and end-of-month deposits: $24,000 contributed plus $8,776 of compound interest."
+      },
+      {
+        "q": "Does deposit timing matter?",
+        "a": "Yes, slightly. Deposits at the start of each month each earn one extra month of interest, giving about $32,940 instead of $32,776 in this example."
+      },
+      {
+        "q": "Is 6% guaranteed?",
+        "a": "No. Six percent is an illustration, not a promise. Actual returns vary, and inflation and tax reduce what the final sum buys."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "Saving $200 at the end of every month for 10 years at a 6% annual rate compounded monthly grows to $32,776. You deposit $200 x 120 = $24,000, and compound interest adds $8,776. The interest is not a bonus on top of saving; it is what happens when each month's interest itself starts earning interest. The compound interest calculator at /tools/compound-interest/ models your own deposit, rate, and horizon."
+      },
+      {
+        "heading": "The formula",
+        "content": "Regular deposits use the future value of an annuity formula. The monthly rate is the annual rate divided by 12: 6% / 12 = 0.5% per month, applied over 120 monthly deposits.",
+        "formula": "Future Value = Deposit x [((1 + r)^n - 1) / r]\nr = 0.06 / 12 = 0.005, n = 120\nFV = $200 x [((1.005)^120 - 1) / 0.005] = $32,776",
+        "table": {
+          "headers": [
+            "Saving $200/month at 6%",
+            "You deposit",
+            "Interest earned",
+            "Final value"
+          ],
+          "rows": [
+            [
+              "5 years",
+              "$12,000",
+              "$1,954",
+              "$13,954"
+            ],
+            [
+              "10 years",
+              "$24,000",
+              "$8,776",
+              "$32,776"
+            ],
+            [
+              "15 years",
+              "$36,000",
+              "$22,164",
+              "$58,164"
+            ],
+            [
+              "20 years",
+              "$48,000",
+              "$44,408",
+              "$92,408"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "Start at 30 with $200 a month and the 10-year result is $32,776. Keep the same habit to 20 years and deposits double to $48,000 but the final value nearly triples to $92,408, because the second decade's interest is earned on a much larger balance: interest alone contributes $44,408, almost as much as everything deposited. That back-loaded growth is why starting five years earlier usually beats depositing a little more later."
+      },
+      {
+        "heading": "Using the projection honestly",
+        "content": "Treat the result as a planning illustration: real returns arrive unevenly, fees and tax take a share, and inflation shrinks purchasing power. What you control is the deposit and the start date. Compare outcomes across horizons with the ROI calculator at /tools/roi-calculator/ to see the same growth expressed as a percentage return on money paid in.",
+        "bulletPoints": [
+          "$200/month, 6%, 10 years: $32,776 from $24,000 deposited.",
+          "Interest compounds on interest; later years grow fastest.",
+          "6% is an assumption, not a guarantee."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-49",
+    "slug": "loan-extra-payment-effect",
+    "title": "Extra $100 a Month on a $20,000 Loan Saves $1,036",
+    "category": "FINANCE",
+    "readTime": "",
+    "snippet": "On a $20,000 loan at 8% over 5 years, paying an extra $100 a month clears the debt 13 months early and saves $1,036 of interest.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.FINANCE,
+    "relatedToolIds": [
+      "calc-loan-emi",
+      "calc-compound"
+    ],
+    "relatedArticleSlugs": [
+      "understanding-loan-amortization-emi",
+      "compound-interest-monthly-deposits"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD with monthly compounding at a fixed 8% annual rate and extra payments applied to principal. Figures rounded to the nearest dollar.",
+    "faqs": [
+      {
+        "q": "How much does an extra $100 a month save on this loan?",
+        "a": "It shortens a $20,000, 8%, 60-month loan to 47 months and cuts total interest from $4,332 to $3,295 — a saving of $1,036."
+      },
+      {
+        "q": "Why does extra principal save so much?",
+        "a": "Interest is charged on the remaining balance. Every extra dollar of principal removes that dollar from every future month's interest calculation."
+      },
+      {
+        "q": "Should I always overpay my loan?",
+        "a": "Not automatically. Check for prepayment penalties, keep an emergency fund first, and compare the loan rate with what the money could earn elsewhere."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "A $20,000 loan at 8% annual interest over 60 months costs $405.53 a month and $4,332 of interest in total. Paying an extra $100 a month — $505.53 instead of $405.53 — clears the loan in 47 months, 13 months early, and reduces total interest to $3,295. The saving is $1,036, earned simply by shrinking the balance faster. The loan EMI calculator at /tools/loan-emi/ shows the amortization behind these figures."
+      },
+      {
+        "heading": "The formula",
+        "content": "The monthly payment is set by the standard amortization formula using the monthly rate, 8% / 12. Extra payments do not change the required payment; they reduce principal, so each following month charges interest on a smaller balance and more of the payment attacks principal.",
+        "formula": "Monthly Payment = P x r / (1 - (1 + r)^-n)\nP = $20,000, r = 0.08 / 12, n = 60\nPayment = $405.53",
+        "table": {
+          "headers": [
+            "Extra per month",
+            "Loan cleared in",
+            "Total interest",
+            "Interest saved"
+          ],
+          "rows": [
+            [
+              "$0",
+              "60 months",
+              "$4,332",
+              "—"
+            ],
+            [
+              "$50",
+              "53 months",
+              "$3,741",
+              "$590"
+            ],
+            [
+              "$100",
+              "47 months",
+              "$3,295",
+              "$1,036"
+            ],
+            [
+              "$200",
+              "38 months",
+              "$2,666",
+              "$1,666"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "In month one, interest is $20,000 x 0.08 / 12 = $133.33, so of the $405.53 payment only $272.20 reduces principal. Add $100 and principal falls by $372.20 instead; next month's interest is charged on a balance $100 lower, saving $0.67 that month — small, but it repeats and grows every month for the life of the loan. Accumulated over 47 months, those small savings total $1,036 and the final payment arrives over a year early."
+      },
+      {
+        "heading": "Before overpaying",
+        "content": "Confirm your lender applies extra payments to principal immediately and charges no prepayment penalty; some loans restrict overpayments in the early years. Keep emergency savings intact — money paid into a loan cannot be withdrawn in a crisis. The compound interest calculator at /tools/compound-interest/ helps compare overpaying at 8% against investing the same $100 at an assumed return, remembering the loan saving is certain and the investment return is not.",
+        "bulletPoints": [
+          "Extra $100/month: debt-free in 47 instead of 60 months.",
+          "Interest falls from $4,332 to $3,295, saving $1,036.",
+          "Check prepayment terms and keep an emergency fund first."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-50",
+    "slug": "customer-ltv-churn-example",
+    "title": "Customer LTV With 5% Churn: $800 From $50 a Month",
+    "category": "MARKETING",
+    "readTime": "",
+    "snippet": "A customer paying $50 a month at 80% gross margin with 5% monthly churn is worth $800 of gross profit over an expected 20-month lifetime.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.MARKETING,
+    "relatedToolIds": [
+      "calc-ltv",
+      "calc-cr-cpa"
+    ],
+    "relatedArticleSlugs": [
+      "customer-ltv-guide",
+      "conversion-rate-and-cpa-guide"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD assuming constant monthly churn and gross margin. Real cohorts churn unevenly, so treat LTV as an estimate.",
+    "faqs": [
+      {
+        "q": "How is LTV calculated with churn?",
+        "a": "LTV = monthly revenue per customer x gross margin / monthly churn. Here: $50 x 0.80 / 0.05 = $800."
+      },
+      {
+        "q": "What lifetime does 5% churn imply?",
+        "a": "Expected lifetime = 1 / 0.05 = 20 months. Each month 5% of remaining customers leave, so the average customer stays 20 months."
+      },
+      {
+        "q": "How much can I spend to acquire a customer?",
+        "a": "Less than LTV. At $800 LTV and a $300 acquisition cost, the ratio is 2.67x and payback takes $300 / $40 = 7.5 months of gross profit."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "A subscription customer who pays $50 a month, at an 80% gross margin and 5% monthly churn, has a lifetime value of $800 in gross profit. The expected lifetime is 1 / 0.05 = 20 months, monthly gross profit is $50 x 0.80 = $40, and $40 x 20 = $800. That $800 is the ceiling on what acquiring such a customer can cost before the business loses money on them. The customer LTV calculator at /tools/customer-ltv/ runs your own figures."
+      },
+      {
+        "heading": "The formula",
+        "content": "Churn-based LTV assumes a constant monthly churn rate. Dividing by churn converts a monthly figure into a lifetime figure, because 1/churn is the expected number of months a customer stays.",
+        "formula": "Expected Lifetime (months) = 1 / Monthly Churn\nLTV = Monthly Revenue x Gross Margin / Monthly Churn\nLTV = $50 x 0.80 / 0.05 = $800",
+        "table": {
+          "headers": [
+            "Monthly churn",
+            "Expected lifetime",
+            "LTV ($50/month, 80% margin)"
+          ],
+          "rows": [
+            [
+              "2%",
+              "50 months",
+              "$2,000"
+            ],
+            [
+              "5%",
+              "20 months",
+              "$800"
+            ],
+            [
+              "10%",
+              "10 months",
+              "$400"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A software tool charges $50 a month; hosting and support cost $10 per customer, so gross margin is 80% and monthly gross profit is $40. With 5% of customers cancelling each month, LTV is $800. If ads acquire customers for $300 each, the LTV-to-CAC ratio is $800 / $300 = 2.67x and the $300 is recovered after $300 / $40 = 7.5 months. Halving churn to 2.5% would double LTV to $1,600 without finding a single new customer — retention is usually the cheapest growth lever."
+      },
+      {
+        "heading": "Using LTV well",
+        "content": "LTV is only as honest as its churn and margin inputs: use gross profit, not revenue, or you will overpay for customers. Segment by plan or channel, because a blended churn hides the customers who leave in month one. Pair LTV with acquisition cost from the conversion rate and CPA calculator at /tools/conversion-rate-cpa/ before scaling any campaign.",
+        "bulletPoints": [
+          "$50/month, 80% margin, 5% churn: LTV is $800 over 20 months.",
+          "Halving churn doubles LTV; retention beats acquisition.",
+          "Always compute LTV on gross profit, never revenue."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-51",
+    "slug": "discount-then-tax-order",
+    "title": "Discount Then Tax: $200 at 25% Off Plus 8% Tax Is $162",
+    "category": "PRICING",
+    "readTime": "",
+    "snippet": "A $200 item with 25% off and 8% sales tax costs $162 when tax applies to the discounted price. The order matters only when the tax base changes.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.PRICING,
+    "relatedToolIds": [
+      "calc-discount",
+      "calc-vat"
+    ],
+    "relatedArticleSlugs": [
+      "discount-25-percent-off-120",
+      "sales-tax-8-percent-on-250"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD. Whether tax applies before or after a discount depends on jurisdiction and discount type; this example assumes a store discount.",
+    "faqs": [
+      {
+        "q": "Do you apply discount or tax first?",
+        "a": "In most retail settings the discount comes first and tax is charged on the reduced price: $200 x 0.75 = $150, plus 8% tax of $12, total $162."
+      },
+      {
+        "q": "Does the order change the total?",
+        "a": "Not if both percentages apply to the running total: $200 x 1.08 x 0.75 also equals $162, because multiplication commutes. It changes only when tax is charged on the pre-discount price."
+      },
+      {
+        "q": "When is tax charged on the full price?",
+        "a": "Some jurisdictions tax manufacturer coupons or rebates on the pre-discount amount, while store discounts usually reduce the taxable price. Local rules decide."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "A $200 item discounted by 25% and then taxed at 8% costs $162. The discount brings the price to $200 x 0.75 = $150, tax adds $150 x 0.08 = $12, and the total is $162. A common mistake is adding tax on the original $200 ($16) and subtracting the $50 discount, giving $166 — $4 too much when the discount is a store discount that reduces the taxable price. The discount calculator at /tools/discount-calculator/ and the sales tax calculator at /tools/sales-tax-vat-calculator/ handle each step."
+      },
+      {
+        "heading": "The formula",
+        "content": "Sequential percentages multiply. Discount first, then tax on the discounted amount, is the usual retail order; mathematically the same result comes from taxing first and discounting the taxed total, because 0.75 x 1.08 = 1.08 x 0.75 = 0.81.",
+        "formula": "Total = Price x (1 - Discount) x (1 + Tax Rate)\nTotal = $200 x 0.75 x 1.08 = $162",
+        "table": {
+          "headers": [
+            "Original price",
+            "After 25% off",
+            "8% tax on discounted price",
+            "Total"
+          ],
+          "rows": [
+            [
+              "$100",
+              "$75",
+              "$6",
+              "$81"
+            ],
+            [
+              "$200",
+              "$150",
+              "$12",
+              "$162"
+            ],
+            [
+              "$400",
+              "$300",
+              "$24",
+              "$324"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A jacket listed at $200 is on sale at 25% off in a state with 8% sales tax. The register reduces the price to $150, calculates tax on $150 as $12, and charges $162. The shopper saved $50 on the jacket and $4 on tax compared with paying full price ($200 + $16 tax = $216; $216 - $162 = $54 total saved). If the $50 reduction were a manufacturer rebate instead of a store discount, some states would still tax the $200, and the total would be $166 with the rebate claimed separately."
+      },
+      {
+        "heading": "Checking your receipt",
+        "content": "On any receipt, verify the taxable amount equals the discounted price for store sales and promotions. The difference is small per item but systematic across a year of purchases. For VAT-inclusive pricing, where tax is already inside the sticker price, use the sales tax and VAT calculator at /tools/sales-tax-vat-calculator/ to extract the net amount before comparing discounts.",
+        "bulletPoints": [
+          "$200, 25% off, 8% tax on $150: total $162.",
+          "Tax on the pre-discount price would give $166 — check local rules.",
+          "Sequential percentages multiply; order alone changes nothing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-52",
+    "slug": "roi-after-fees-example",
+    "title": "ROI After Fees: $5,000 to $6,500 Is 26.7%, Not 30%",
+    "category": "INVESTING",
+    "readTime": "",
+    "snippet": "Buy for $5,000, sell for $6,500, pay $150 of fees: net gain is $1,350 on $5,050 invested, an ROI of 26.7% — fees quietly take 3.3 points.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.INVESTING,
+    "relatedToolIds": [
+      "calc-roi",
+      "calc-fees"
+    ],
+    "relatedArticleSlugs": [
+      "roi-10000-to-13500",
+      "annualized-roi-vs-total-roi"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD before tax. ROI shown is total return over the holding period, not annualized.",
+    "faqs": [
+      {
+        "q": "How do fees change ROI?",
+        "a": "Fees reduce the gain and increase the cash invested. Here the headline 30% gain becomes $1,350 net on $5,050 total cash in, which is 26.7%."
+      },
+      {
+        "q": "Which fees should I include?",
+        "a": "All of them: buying and selling commissions, platform or payment fees, shipping, and any carrying costs. If it left your pocket because of the investment, it belongs in the calculation."
+      },
+      {
+        "q": "Does ROI account for time?",
+        "a": "No. ROI is total return regardless of duration. A 26.7% gain over three years is about 8.2% a year — use annualized return to compare across timeframes."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "Buying an asset for $5,000 and selling it for $6,500 looks like a 30% return. After a $50 buying fee and a $100 selling fee, the honest figure is 26.7%: total cash invested is $5,050, net proceeds are $6,400, the gain is $1,350, and $1,350 / $5,050 = 26.7%. Fees cost 3.3 percentage points of return. The ROI calculator at /tools/roi-calculator/ includes fees in both the gain and the amount invested."
+      },
+      {
+        "heading": "The formula",
+        "content": "Return on investment divides net gain by total cash committed. Fees enter twice: buying fees raise the denominator, selling fees lower the numerator. Ignoring either flatters the result.",
+        "formula": "ROI = (Net Proceeds - Total Cash Invested) / Total Cash Invested x 100\nROI = ($6,400 - $5,050) / $5,050 x 100 = 26.7%",
+        "table": {
+          "headers": [
+            "Selling price",
+            "Net proceeds (after $100 fee)",
+            "Net gain (on $5,050 in)",
+            "ROI after fees"
+          ],
+          "rows": [
+            [
+              "$5,500",
+              "$5,400",
+              "$350",
+              "6.9%"
+            ],
+            [
+              "$6,000",
+              "$5,900",
+              "$850",
+              "16.8%"
+            ],
+            [
+              "$6,500",
+              "$6,400",
+              "$1,350",
+              "26.7%"
+            ],
+            [
+              "$7,000",
+              "$6,900",
+              "$1,850",
+              "36.6%"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "A reseller buys equipment for $5,000, pays $50 in platform and payment fees to acquire it, and later sells it for $6,500 with a $100 selling fee. Cash out: $5,050. Cash back: $6,400. Gain: $1,350. ROI: 26.7%. The break-even selling price is not $5,000 but $5,150 — the $5,050 invested plus the $100 selling fee — so any sale below $5,150 loses money even though it is above the purchase price."
+      },
+      {
+        "heading": "Comparing investments fairly",
+        "content": "Always compare ROI after fees, and annualize when holding periods differ: 26.7% in one year beats 26.7% in three. Small percentage fees matter most on frequent trades, where they compound against you. If the sale runs through a payment processor, the payment gateway fees calculator at /tools/payment-gateway-fees/ sizes that cost before you commit.",
+        "bulletPoints": [
+          "$5,000 to $6,500 with $150 fees: 26.7% ROI, not 30%.",
+          "Break-even sale price here is $5,150, not $5,000.",
+          "Annualize ROI before comparing different timeframes."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-53",
+    "slug": "biweekly-salary-to-hourly",
+    "title": "Biweekly $2,000 Paycheck to Hourly: $25 an Hour",
+    "category": "PAYROLL",
+    "readTime": "",
+    "snippet": "A $2,000 biweekly paycheck at 40 hours a week equals $25 an hour and $52,000 a year. Here is the conversion, including the 26-paycheck trap.",
+      "tagColorClass": ARTICLE_CATEGORY_BADGE_CLASSES.PAYROLL,
+    "relatedToolIds": [
+      "calc-salary",
+      "calc-freelance"
+    ],
+    "relatedArticleSlugs": [
+      "salary-to-hourly-and-take-home-pay",
+      "freelance-day-rate-from-hourly"
+    ],
+    "publishedDate": "21 December 2026",
+    "lastReviewedDate": "21 December 2026",
+    "sources": [
+      {
+        "label": "OmniMetrics Hub methodology and formula checks",
+        "url": "https://omnimetricshub.com/methodology/"
+      }
+    ],
+    "disclaimer": "Worked example in USD gross pay before tax and deductions, assuming a 40-hour week and 26 biweekly pay periods a year.",
+    "faqs": [
+      {
+        "q": "How do I convert biweekly pay to hourly?",
+        "a": "Divide by the hours in the pay period. At 40 hours a week that is 80 hours: $2,000 / 80 = $25 an hour."
+      },
+      {
+        "q": "What annual salary is $2,000 biweekly?",
+        "a": "$2,000 x 26 paychecks = $52,000 a year. There are 26 biweekly periods in a year, not 24."
+      },
+      {
+        "q": "What is the monthly equivalent?",
+        "a": "$52,000 / 12 = $4,333 a month on average — not $4,000, because two months a year contain three paychecks."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Direct answer",
+        "content": "A $2,000 biweekly paycheck for a 40-hour week is $25 an hour: the pay period contains 80 hours, and $2,000 / 80 = $25. Over a year that is $2,000 x 26 = $52,000, or an average of $4,333 a month. The two classic mistakes are multiplying by 24 (treating biweekly as twice-monthly) and budgeting $4,000 a month, both of which understate the salary by $4,000 a year. The salary calculator at /tools/salary-tax/ converts between hourly, biweekly, monthly, and annual figures."
+      },
+      {
+        "heading": "The formula",
+        "content": "Biweekly means every two weeks: 52 weeks / 2 = 26 paychecks a year. Hourly rate is the paycheck divided by hours worked in the period; annual pay is the paycheck multiplied by 26.",
+        "formula": "Hourly Rate = Biweekly Pay / (Hours per Week x 2)\nAnnual Pay = Biweekly Pay x 26\n$2,000 / 80 = $25/hour; $2,000 x 26 = $52,000/year",
+        "table": {
+          "headers": [
+            "Biweekly paycheck",
+            "Hourly (40 hrs/week)",
+            "Annual (x 26)",
+            "Monthly average"
+          ],
+          "rows": [
+            [
+              "$1,600",
+              "$20",
+              "$41,600",
+              "$3,467"
+            ],
+            [
+              "$2,000",
+              "$25",
+              "$52,000",
+              "$4,333"
+            ],
+            [
+              "$2,400",
+              "$30",
+              "$62,400",
+              "$5,200"
+            ],
+            [
+              "$3,200",
+              "$40",
+              "$83,200",
+              "$6,933"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example",
+        "content": "An offer letter quotes $2,000 every two weeks. That is $1,000 a week, $25 an hour at 40 hours, and $52,000 a year. Budgeting on $4,000 a month leaves two three-paycheck months a year looking like windfalls; budgeting on the $4,333 average smooths them out. If the same $2,000 covered a 37.5-hour week (75 hours per period), the hourly rate would be $2,000 / 75 = $26.67 — always divide by your actual scheduled hours."
+      },
+      {
+        "heading": "Comparing offers",
+        "content": "Convert every offer to the same basis — annual gross — before comparing, and remember these figures are before tax, benefits, and deductions. A $25-an-hour job with paid leave and employer pension contributions is worth more than $25 an hour of freelance billing, which must fund those things itself; the freelance rate calculator at /tools/freelance-rate/ shows the rate needed to match a salary.",
+        "bulletPoints": [
+          "$2,000 biweekly = $25/hour at 40 hours a week.",
+          "26 paychecks a year: $52,000 annually, $4,333 monthly average.",
+          "Divide by your real scheduled hours, not an assumed 80."
+        ]
+      }
+    ]
+  },
 ];
 
 const METHODOLOGY_SOURCE = {

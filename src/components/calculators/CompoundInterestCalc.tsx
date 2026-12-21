@@ -227,11 +227,12 @@ export const CompoundInterestCalc: React.FC<Props> = ({ currency }) => {
   }, [isFormValid, yearlySchedule, safePrincipal, finalBalance, totalPrincipalDeposits]);
 
   const formatCompactAxis = (val: number): string => {
+    const compactDecimals = currency === '¥' ? 0 : 1;
     if (!Number.isFinite(val)) return 'N/A';
-    if (val >= 1e15) return `${currency}${val.toExponential(1)}`;
-    if (val >= 1e12) return `${currency}${(val / 1e12).toFixed(1)}T`;
-    if (val >= 1e9) return `${currency}${(val / 1e9).toFixed(1)}B`;
-    if (val >= 1e6) return `${currency}${(val / 1e6).toFixed(1)}M`;
+    if (val >= 1e15) return `${currency}${val.toExponential(compactDecimals)}`;
+    if (val >= 1e12) return `${currency}${(val / 1e12).toFixed(compactDecimals)}T`;
+    if (val >= 1e9) return `${currency}${(val / 1e9).toFixed(compactDecimals)}B`;
+    if (val >= 1e6) return `${currency}${(val / 1e6).toFixed(compactDecimals)}M`;
     if (val >= 1e3) return `${currency}${(val / 1e3).toFixed(0)}k`;
     return `${currency}${val.toFixed(0)}`;
   };

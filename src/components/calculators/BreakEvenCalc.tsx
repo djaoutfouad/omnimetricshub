@@ -249,8 +249,9 @@ export const BreakEvenCalc: React.FC<Props> = ({ currency }) => {
   });
 
   const formatCompactAxis = (val: number): string => {
-    if (val >= 1e9) return `${currency}${(val / 1e9).toFixed(1)}B`;
-    if (val >= 1e6) return `${currency}${(val / 1e6).toFixed(1)}M`;
+    const compactDecimals = currency === '¥' ? 0 : 1;
+    if (val >= 1e9) return `${currency}${(val / 1e9).toFixed(compactDecimals)}B`;
+    if (val >= 1e6) return `${currency}${(val / 1e6).toFixed(compactDecimals)}M`;
     if (val >= 1e3) return `${currency}${(val / 1e3).toFixed(0)}k`;
     return `${currency}${val.toFixed(0)}`;
   };

@@ -312,10 +312,11 @@ export const LoanEmiCalc: React.FC<Props> = ({ currency }) => {
   });
 
   const formatCompactAxis = (val: number): string => {
+    const compactDecimals = currency === '¥' ? 0 : 1;
     if (!Number.isFinite(val)) return 'N/A';
-    if (val >= 1e12) return `${currency}${(val / 1e12).toFixed(1)}T`;
-    if (val >= 1e9) return `${currency}${(val / 1e9).toFixed(1)}B`;
-    if (val >= 1e6) return `${currency}${(val / 1e6).toFixed(1)}M`;
+    if (val >= 1e12) return `${currency}${(val / 1e12).toFixed(compactDecimals)}T`;
+    if (val >= 1e9) return `${currency}${(val / 1e9).toFixed(compactDecimals)}B`;
+    if (val >= 1e6) return `${currency}${(val / 1e6).toFixed(compactDecimals)}M`;
     if (val >= 1e3) return `${currency}${(val / 1e3).toFixed(0)}k`;
     return `${currency}${val.toFixed(0)}`;
   };
@@ -482,14 +483,14 @@ export const LoanEmiCalc: React.FC<Props> = ({ currency }) => {
           <div className="flex items-center justify-between text-[11px]">
             <span className="font-bold text-slate-800">Remaining Principal Paydown Curve</span>
             <span className="text-indigo-700 font-semibold text-[10.5px]">
-              {formatLatinCurrency(safePrincipal, currency)} → {currency}0.00
+              {formatLatinCurrency(safePrincipal, currency)} → {formatLatinCurrency(0, currency)}
             </span>
           </div>
 
           <svg
             viewBox={`0 0 ${chartGeometry.width} ${chartGeometry.height}`}
             role="img"
-            aria-label={`Loan principal paydown chart over ${annualSchedule.length} years starting at ${formatLatinCurrency(safePrincipal, currency)} and amortizing to ${currency}0.00`}
+            aria-label={`Loan principal paydown chart over ${annualSchedule.length} years starting at ${formatLatinCurrency(safePrincipal, currency)} and amortizing to ${formatLatinCurrency(0, currency)}`}
             className="w-full h-auto overflow-visible"
           >
             {[0, 0.5, 1].map((ratio) => {

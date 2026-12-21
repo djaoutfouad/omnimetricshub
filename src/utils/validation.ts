@@ -222,14 +222,16 @@ export function formatLatinCurrency(
   if (val === null || val === undefined || !Number.isFinite(val) || isNaN(val)) {
     return 'N/A';
   }
-  const rounded = roundToDecimals(val, decimals);
+  // JPY (¥) is a zero-decimal currency: never show fractional yen.
+  const effectiveDecimals = currencySymbol === '¥' ? 0 : decimals;
+  const rounded = roundToDecimals(val, effectiveDecimals);
   if (!Number.isFinite(rounded) || isNaN(rounded)) {
     return 'N/A';
   }
   const isNegative = rounded < 0;
   const formatted = Math.abs(rounded).toLocaleString('en-US', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
+    minimumFractionDigits: effectiveDecimals,
+    maximumFractionDigits: effectiveDecimals,
   });
   return isNegative ? `-${currencySymbol}${formatted}` : `${currencySymbol}${formatted}`;
 }

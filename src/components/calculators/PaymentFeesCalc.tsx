@@ -321,7 +321,7 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
               >
                 <div className="truncate">{p.name}</div>
                 <div className="text-[10px] text-slate-500">
-                  {p.percentRate}% + {currency}{p.fixedFee.toFixed(2)}
+                  {p.percentRate}% + {formatLatinCurrency(p.fixedFee, currency)}
                 </div>
               </button>
             );
@@ -450,7 +450,7 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
 
         {/* Baseline Rate Assumption Notice */}
         <p className="text-[11px] text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-          <span className="font-bold text-slate-800">US Domestic Standard Benchmarks (Editable):</span> Default presets reflect standard US domestic baseline rates (e.g., Stripe 2.9% + {currency}0.30, PayPal standard 3.49% + {currency}0.49 merchant fees). International cards, currency conversion (FX), and EEA/UK domestic rates differ. Users can manually adjust percentage and fixed fee rates for international or customized regional transactions.
+          <span className="font-bold text-slate-800">US Domestic Standard Benchmarks (Editable):</span> Default presets reflect standard US domestic baseline rates (e.g., Stripe 2.9% + {formatLatinCurrency(0.3, currency)}, PayPal standard 3.49% + {formatLatinCurrency(0.49, currency)} merchant fees). International cards, currency conversion (FX), and EEA/UK domestic rates differ. Users can manually adjust percentage and fixed fee rates for international or customized regional transactions.
         </p>
       </div>
 
@@ -459,7 +459,7 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
         <div id="fee-exceed-warning" role="alert" className="p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2 text-xs text-amber-900">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <span>
-            <strong>Fee Deficit:</strong> Gateway processing fees ({formatLatinCurrency(forwardCut, currency)}) equal or exceed the invoice amount ({formatLatinCurrency(safeAmount, currency)}), resulting in a net payout of {currency}0.00.
+            <strong>Fee Deficit:</strong> Gateway processing fees ({formatLatinCurrency(forwardCut, currency)}) equal or exceed the invoice amount ({formatLatinCurrency(safeAmount, currency)}), resulting in a net payout of {formatLatinCurrency(0, currency)}.
           </span>
         </div>
       )}
