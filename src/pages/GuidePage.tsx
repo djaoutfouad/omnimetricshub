@@ -52,6 +52,7 @@ export const GuidePage: React.FC = () => {
           title="Guide Not Found | OmniMetrics"
           description="The financial guide or article you are looking for could not be found."
           canonicalPath="/blog/"
+          noIndex
         />
         <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 space-y-4">
           <BookOpen className="w-12 h-12 text-slate-300 mx-auto" />

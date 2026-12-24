@@ -77,6 +77,12 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
   if (!tool) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-20 text-center">
+        <SeoHead
+          title="Calculator Not Found | OmniMetrics"
+          description="The requested financial calculator could not be found on OmniMetrics Hub."
+          canonicalPath="/calculators/"
+          noIndex
+        />
         <h1 className="text-2xl font-black text-slate-900 mb-2">Calculator Not Found</h1>
         <p className="text-sm text-slate-500 mb-6">
           The requested financial tool does not exist or has been relocated.
@@ -332,7 +338,7 @@ export const CalculatorPage: React.FC<Props> = ({ currency }) => {
             </div>
           </div>
           <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
-            Active Currency: {currency}
+            Currency symbol: {currency} (amounts not converted)
           </span>
         </div>
 

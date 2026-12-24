@@ -268,8 +268,8 @@ export const Header: React.FC<Props> = ({
             value={currency}
             onChange={(e) => onCurrencyChange(e.target.value as CurrencySymbol)}
             className="bg-slate-100 hover:bg-slate-200/90 rounded-lg sm:rounded-xl py-1 sm:py-1.5 px-1.5 sm:px-2.5 border border-slate-200/60 cursor-pointer outline-none font-bold text-slate-800 text-[11px] sm:text-xs transition shrink-0"
-            title="Select Currency"
-            aria-label="Select Currency"
+            title="Select currency symbol (amounts are not converted)"
+            aria-label="Select currency symbol (amounts are not converted)"
           >
             <option value="$">$ USD</option>
             <option value="€">€ EUR</option>

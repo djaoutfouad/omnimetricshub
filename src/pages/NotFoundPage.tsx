@@ -10,6 +10,7 @@ export const NotFoundPage: React.FC = () => {
         title="Requested Page Not Found (Error 404) | OmniMetrics"
         description="The requested financial calculator or guide page could not be found on OmniMetrics Hub. Return to the homepage or search our free tool directory."
         canonicalPath="/404/"
+        noIndex
       />
       <div className="w-16 h-16 rounded-3xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-black">
         404

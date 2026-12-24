@@ -329,7 +329,7 @@ export const ContactPage: React.FC = () => {
             <div className="pt-2 flex items-center justify-between gap-4">
               <span className="text-[11px] text-slate-400 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
-                <span>Protected by EmailJS service</span>
+                <span>Delivered via EmailJS</span>
               </span>
 
               <button
@@ -415,10 +415,10 @@ export const ContactPage: React.FC = () => {
           <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-1.5">
             <div className="flex items-center gap-2 font-bold text-slate-900">
               <ShieldCheck className="w-4 h-4 text-blue-600" />
-              <span>Privacy Guarantee</span>
+              <span>How We Handle Your Details</span>
             </div>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              We never sell or share your contact information. Messages are processed securely and used exclusively to answer inquiries.
+              We do not sell your contact information. Messages are delivered via EmailJS to our inbox and used to answer your inquiry.
             </p>
           </div>
         </div>

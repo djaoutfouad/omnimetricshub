@@ -81,7 +81,7 @@ export const LegalModal: React.FC<Props> = ({ initialTab, onClose }) => {
           <div className="space-y-4 text-xs text-slate-600 leading-relaxed">
             <div>
               <h3 className="text-lg font-black text-slate-900">Privacy Policy</h3>
-              <p className="text-slate-500 text-[11px]">Effective Date: February 1, 2026 • Reviewed: October 2026</p>
+              <p className="text-slate-500 text-[11px]">Last Reviewed: 21 December 2026</p>
             </div>
             
             <div className="p-3.5 bg-emerald-50 border border-emerald-200/80 rounded-2xl text-emerald-950 space-y-1">
@@ -90,7 +90,7 @@ export const LegalModal: React.FC<Props> = ({ initialTab, onClose }) => {
                 <span>100% Client-Side Calculations</span>
               </div>
               <p className="text-[11px] text-emerald-900">
-                All numbers, pricing variables, salaries, and interest figures input into our calculators run strictly in your web browser. No calculation inputs or financial figures are ever collected, recorded, or sent to external servers. Standard HTTP headers are only sent to load web fonts, remaining editorial images, or voluntary contact messages as detailed below.
+                All numbers, pricing variables, salaries, and interest figures input into our calculators run strictly in your web browser. Calculation inputs are not sent to our servers. Two exceptions are under your control: a shareable calculator link contains the inputs in its URL, so opening or sending that link exposes those inputs to the hosting service and to whoever receives the link; and the Contact form sends your message through EmailJS. Standard connection data (IP address and browser user-agent) is also processed by our hosting CDN, Google Fonts, Unsplash for selected editorial images, and Google AdSense where advertising is shown, as detailed below.
               </p>
             </div>
 
@@ -101,7 +101,7 @@ export const LegalModal: React.FC<Props> = ({ initialTab, onClose }) => {
 
             <h4 className="font-bold text-slate-900 text-xs mt-3">2. Local Storage & Client Cache</h4>
             <p>
-              We use <code>localStorage</code> on your device for essential interface preferences: remembering your consent status via <code>omni_privacy_consent</code> and preferred currency via <code>omni_preferred_currency_v2</code>. Advertising cookies are used only as described in Section 4 and subject to the visitor&apos;s consent choices.
+              We use <code>localStorage</code> on your device for essential interface preferences: remembering your consent status via <code>omni_privacy_consent</code> and preferred currency via <code>omni_preferred_currency_v2</code>. The same consent value is also kept in <code>sessionStorage</code> and in a first-party cookie of the same name so the notice does not reappear. The notice records your choice but is not by itself a consent-management platform; advertising cookies are described in Section 4, with opt-out links there.
             </p>
 
             <h4 className="font-bold text-slate-900 text-xs mt-3">3. External Content Delivery Networks (CDNs)</h4>

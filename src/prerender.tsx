@@ -214,7 +214,7 @@ async function prerender() {
     const headMetaTags = `
     <title>${escapeHtml(meta.title)}</title>
     <meta name="description" content="${escapeAttr(meta.description)}">
-    <link rel="canonical" href="${canonicalUrl}">
+    <link rel="canonical" href="${canonicalUrl}">${route === '/404' ? '\n    <meta name="robots" content="noindex, follow">' : ''}
     <!-- OpenGraph Tags -->
     <meta property="og:site_name" content="OmniMetrics Hub">
     <meta property="og:title" content="${escapeAttr(meta.title)}">

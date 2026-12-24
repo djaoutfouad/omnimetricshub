@@ -193,7 +193,12 @@ export function validateNumericInput(
 export function roundToDecimals(val: number, decimals: number = 2): number {
   if (!Number.isFinite(val) || isNaN(val)) return NaN;
   const factor = Math.pow(10, decimals);
-  return Math.round((val + Number.EPSILON) * factor) / factor;
+  // Round the magnitude so negative halves round away from zero, matching
+  // positive values: -1.005 -> -1.01, not -1.00 (Math.round alone rounds
+  // negative halves toward +Infinity).
+  const sign = val < 0 ? -1 : 1;
+  const rounded = (sign * Math.round((Math.abs(val) + Number.EPSILON) * factor)) / factor;
+  return rounded === 0 ? 0 : rounded;
 }
 
 /**

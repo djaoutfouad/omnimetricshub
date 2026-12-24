@@ -20,7 +20,7 @@ export const LegalPage: React.FC = () => {
           title: 'Privacy Policy & Data Protection | OmniMetrics',
           heading: 'Privacy Policy & Data Protection',
           breadcrumb: 'Privacy Policy',
-          description: 'Read our privacy policy: 100% private client-side calculations, zero financial data tracking, local preference cache, and secure email delivery.',
+          description: 'Read our privacy policy: client-side calculations, what contact-form, hosting, font, image and advertising services process, and your choices.',
           canonical: '/privacy/',
         };
       case 'terms':
@@ -208,7 +208,7 @@ export const LegalPage: React.FC = () => {
                   <div className="font-bold text-slate-800">Local Storage Keys Used (Client-Side Only):</div>
                   <ul className="list-disc pl-5 space-y-1 text-slate-600">
                     <li>
-                      <code>omni_privacy_consent</code>: Remembers your interaction with our transparency notice (stores <code>'accepted'</code> or <code>'essential_only'</code>).
+                      <code>omni_privacy_consent</code>: Remembers your interaction with our transparency notice (stores <code>'accepted'</code> or <code>'essential_only'</code>). The same value is also kept in <code>sessionStorage</code> and in a first-party cookie of the same name (path <code>/</code>, one-year expiry, <code>SameSite=Lax</code>) so the notice does not reappear on every visit.
                     </li>
                     <li>
                       <code>omni_preferred_currency_v2</code>: Remembers your active currency symbol preference across all 15 calculators (e.g., $, €, £, C$, A$, ¥, ₹).
@@ -243,7 +243,7 @@ export const LegalPage: React.FC = () => {
                   >
                     www.aboutads.info
                   </a>
-                  . When third-party advertising such as Google AdSense is active on this site, it will operate only under this disclosure and the cookie consent controls described in this policy.
+                  . The Google AdSense script is loaded on this site for advertising and site verification. The transparency notice on this site records your choice, but it is not by itself a consent-management platform: use Google Ads Settings or www.aboutads.info above to control personalized advertising, and your browser settings to block or delete advertising cookies.
                 </p>
               </section>
 

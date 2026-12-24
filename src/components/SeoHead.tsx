@@ -7,6 +7,7 @@ interface SeoProps {
   keywords?: string[];
   canonicalPath?: string;
   schemaData?: Record<string, unknown> | null;
+  noIndex?: boolean;
 }
 
 export const SeoHead = ({
@@ -14,6 +15,7 @@ export const SeoHead = ({
   description,
   canonicalPath = '',
   schemaData,
+  noIndex = false,
 }: SeoProps) => {
   useEffect(() => {
     // Document Title (kept concise under 58 chars)
@@ -40,6 +42,14 @@ export const SeoHead = ({
 
     // Meta Description
     setMetaTag('name', 'description', description);
+
+    // Robots: only not-found states opt out of indexing; normal pages must
+    // not inherit a stale noindex from a previous client-side route.
+    if (noIndex) {
+      setMetaTag('name', 'robots', 'noindex, follow');
+    } else {
+      document.querySelectorAll('meta[name="robots"]').forEach((el) => el.remove());
+    }
 
     // Meta Keywords: strictly remove from DOM per modern search engine guidelines
     const existingKeywords = document.querySelectorAll('meta[name="keywords"]');
@@ -110,7 +120,7 @@ export const SeoHead = ({
         ],
       });
     }
-  }, [title, description, canonicalPath, schemaData]);
+  }, [title, description, canonicalPath, schemaData, noIndex]);
 
   return null;
 };
