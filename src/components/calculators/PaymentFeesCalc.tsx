@@ -321,7 +321,10 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
               >
                 <div className="truncate">{p.name}</div>
                 <div className="text-[10px] text-slate-500">
-                  {p.percentRate}% + {formatLatinCurrency(p.fixedFee, currency)}
+                  {/* Presets are US domestic benchmarks: their fixed fee is
+                      denominated in USD, so always show $ (never ¥0/€0.30).
+                      The editable Fixed Fee input below uses the selected currency. */}
+                  {p.percentRate}% + {formatLatinCurrency(p.fixedFee, '$')} USD
                 </div>
               </button>
             );
@@ -450,7 +453,7 @@ export const PaymentFeesCalc: React.FC<Props> = ({ currency }) => {
 
         {/* Baseline Rate Assumption Notice */}
         <p className="text-[11px] text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-          <span className="font-bold text-slate-800">US Domestic Standard Benchmarks (Editable):</span> Default presets reflect standard US domestic baseline rates (e.g., Stripe 2.9% + {formatLatinCurrency(0.3, currency)}, PayPal standard 3.49% + {formatLatinCurrency(0.49, currency)} merchant fees). International cards, currency conversion (FX), and EEA/UK domestic rates differ. Users can manually adjust percentage and fixed fee rates for international or customized regional transactions.
+          <span className="font-bold text-slate-800">US Domestic Standard Benchmarks (Editable):</span> Default presets reflect standard US domestic baseline rates (e.g., Stripe 2.9% + {formatLatinCurrency(0.3, '$')} USD, PayPal standard 3.49% + {formatLatinCurrency(0.49, '$')} USD merchant fees). International cards, currency conversion (FX), and EEA/UK domestic rates differ. Users can manually adjust percentage and fixed fee rates for international or customized regional transactions; the editable Fixed Fee field above is in your selected currency ({currency}).
         </p>
       </div>
 

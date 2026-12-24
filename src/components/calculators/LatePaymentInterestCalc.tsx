@@ -261,7 +261,7 @@ export const LatePaymentInterestCalc: React.FC<Props> = ({ currency }) => {
           min={0}
           max={50000}
           step="any"
-          helperText="Editable statutory or contract fee"
+          helperText={`Editable fee in selected currency (${currency}); UK tiers below are GBP £ only`}
         />
 
         <div className="space-y-1">

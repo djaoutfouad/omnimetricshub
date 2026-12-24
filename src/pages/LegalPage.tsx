@@ -211,7 +211,7 @@ export const LegalPage: React.FC = () => {
                       <code>omni_privacy_consent</code>: Remembers your interaction with our transparency notice (stores <code>'accepted'</code> or <code>'essential_only'</code>).
                     </li>
                     <li>
-                      <code>omni_preferred_currency</code>: Remembers your active currency symbol preference across all 15 calculators (e.g., $, €, £, C$, A$, ¥, ₹).
+                      <code>omni_preferred_currency_v2</code>: Remembers your active currency symbol preference across all 15 calculators (e.g., $, €, £, C$, A$, ¥, ₹).
                     </li>
                   </ul>
                   <p className="text-slate-500 text-[11px]">

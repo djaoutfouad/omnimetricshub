@@ -101,7 +101,7 @@ export const LegalModal: React.FC<Props> = ({ initialTab, onClose }) => {
 
             <h4 className="font-bold text-slate-900 text-xs mt-3">2. Local Storage & Client Cache</h4>
             <p>
-              We use <code>localStorage</code> on your device for essential interface preferences: remembering your consent status via <code>omni_privacy_consent</code> and preferred currency via <code>omni_preferred_currency</code>. Advertising cookies are used only as described in Section 4 and subject to the visitor&apos;s consent choices.
+              We use <code>localStorage</code> on your device for essential interface preferences: remembering your consent status via <code>omni_privacy_consent</code> and preferred currency via <code>omni_preferred_currency_v2</code>. Advertising cookies are used only as described in Section 4 and subject to the visitor&apos;s consent choices.
             </p>
 
             <h4 className="font-bold text-slate-900 text-xs mt-3">3. External Content Delivery Networks (CDNs)</h4>

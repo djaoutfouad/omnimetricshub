@@ -22,24 +22,30 @@ import { CalculatorDisclaimer, DisclaimerDomain } from '../CalculatorDisclaimer'
 interface Props {
   tool: ToolItem | null;
   currency: CurrencySymbol;
+  onCurrencyChange: (c: CurrencySymbol) => void;
   onClose: () => void;
 }
 
-export const CalculatorModal: React.FC<Props> = ({ tool, currency, onClose }) => {
+export const CalculatorModal: React.FC<Props> = ({ tool, currency, onCurrencyChange, onClose }) => {
   const location = useLocation();
-  const initialLocationRef = useRef(`${location.pathname}${location.search}`);
+  const initialPathnameRef = useRef(location.pathname);
 
   useEffect(() => {
     if (tool) {
-      initialLocationRef.current = `${location.pathname}${location.search}`;
+      initialPathnameRef.current = location.pathname;
     }
+    // Only the tool identity resets the baseline; currency/search changes must not.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tool]);
 
   useEffect(() => {
-    if (tool && `${location.pathname}${location.search}` !== initialLocationRef.current) {
+    // Close only on real navigation to another page. A currency change (which
+    // may also be reflected in the query string, e.g. ?currency=EUR) must
+    // never close the open calculator modal.
+    if (tool && location.pathname !== initialPathnameRef.current) {
       onClose();
     }
-  }, [location.pathname, location.search, tool, onClose]);
+  }, [location.pathname, tool, onClose]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -150,6 +156,31 @@ export const CalculatorModal: React.FC<Props> = ({ tool, currency, onClose }) =>
           <p className="text-xs text-slate-500 mt-1 leading-relaxed">
             {tool.description}
           </p>
+          {/* Currency selector inside the modal: the header selector sits
+              behind the modal backdrop, so changing currency there closed
+              the modal. Changing it here updates the calculator in place. */}
+          <div className="mt-3 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+            <label htmlFor="modal-currency-select" className="text-[11px] font-bold text-slate-600">
+              Currency
+            </label>
+            <select
+              id="modal-currency-select"
+              value={currency}
+              onChange={(e) => onCurrencyChange(e.target.value as CurrencySymbol)}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-slate-100 hover:bg-slate-200/90 rounded-lg py-1 px-2 border border-slate-200/60 cursor-pointer outline-none font-bold text-slate-800 text-[11px] transition"
+              title="Select Currency"
+              aria-label="Select Currency"
+            >
+              <option value="$">$ USD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+              <option value="C$">C$ CAD</option>
+              <option value="A$">A$ AUD</option>
+              <option value="¥">¥ JPY</option>
+              <option value="₹">₹ INR</option>
+            </select>
+          </div>
         </div>
 
         {/* Calculator Body */}

@@ -41,6 +41,11 @@ const LegalModal = React.lazy(() =>
   import('./components/modals/LegalModal').then((m) => ({ default: m.LegalModal }))
 );
 
+// Versioned key: a stale preference saved under the old key (e.g. ¥ JPY from
+// earlier testing) must not override the USD default on load. Only a currency
+// explicitly chosen after this change is remembered under the new key.
+const CURRENCY_STORAGE_KEY = 'omni_preferred_currency_v2';
+
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -51,7 +56,8 @@ export default function App() {
     }
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('omni_preferred_currency') as CurrencySymbol;
+        localStorage.removeItem('omni_preferred_currency');
+        const saved = localStorage.getItem(CURRENCY_STORAGE_KEY) as CurrencySymbol;
         if (saved && ['$', '€', '£', 'C$', 'A$', '¥', '₹'].includes(saved)) {
           return saved;
         }
@@ -59,6 +65,7 @@ export default function App() {
         // ignore
       }
     }
+    // Default currency is USD ($), never JPY.
     return '$';
   });
 
@@ -76,7 +83,7 @@ export default function App() {
     setCurrency(c);
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem('omni_preferred_currency', c);
+        localStorage.setItem(CURRENCY_STORAGE_KEY, c);
       } catch {
         // ignore
       }
@@ -211,6 +218,7 @@ export default function App() {
           <CalculatorModal
             tool={activeTool}
             currency={currency}
+            onCurrencyChange={handleCurrencyChange}
             onClose={() => setActiveTool(null)}
           />
         </Suspense>
