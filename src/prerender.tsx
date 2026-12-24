@@ -182,6 +182,7 @@ async function prerender() {
       )
     );
     const appHtml = rawAppHtml.replace(/<link\s+[^>]*rel=["']preload["'][^>]*\/?>/gi, '');
+    const protectedAppHtml = appHtml.replace(/<a\b[^>]*href=["']mailto:[^"']*["'][^>]*>[\s\S]*?<\/a>/gi, (m) => `<!--email_off-->${m}<!--/email_off-->`);
 
     // 2. Prepare structured data
     const schemaData =
@@ -239,7 +240,7 @@ async function prerender() {
     // Inject prerendered React HTML into root div
     html = html.replace(
       /<div id=["']root["']>[\s\S]*?<\/div>/,
-      `<div id="root">${appHtml}</div>`
+      `<div id="root">${protectedAppHtml}</div>`
     );
 
     // 5. Determine target file path

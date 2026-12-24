@@ -30,12 +30,12 @@ export const Footer: React.FC<Props> = ({
           <div className="pt-2 flex items-center gap-2 text-slate-300 text-[11px]">
             <Mail className="w-3.5 h-3.5 text-emerald-400" />
             <span>Official Inquiries: </span>
-            <Link
-              to="/contact/"
+            <a
+              href="mailto:omnimetricshub@gmail.com"
               className="text-emerald-400 hover:underline font-semibold"
             >
               omnimetricshub@gmail.com
-            </Link>
+            </a>
           </div>
         </div>
 
