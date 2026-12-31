@@ -1631,79 +1631,114 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "how-to-price-a-product"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "31 December 2026",
+  "sources": [
+    {
+        "label": "U.S. Customs and Border Protection: Classification and valuation",
+        "url": "https://www.cbp.gov/trade/basic-import-export/what-difference-between-classification-and-valuation"
+    },
+    {
+        "label": "International Trade Administration: Incoterms overview",
+        "url": "https://beta.trade.gov/article?id=Incoterms-Overview"
+    },
+    {
+        "label": "International Trade Administration: Customs Info Database guide",
+        "url": "https://beta.trade.gov/article?id=Customs-Info-Database-a-Global-Tariff-Lookup-Tool-User-Guide"
+    }
+],
   "disclaimer": "Example rates only; confirm duty and freight for your shipment.",
   "faqs": [
     {
-      "q": "What is landed cost?",
-      "a": "The full cost of getting one unit ready to sell: product, freight, duty, insurance and packaging."
+        "q": "What is landed cost?",
+        "a": "It is the full cost of one sellable unit once it reaches you: product price plus freight, duty, insurance, packaging and any shipment fees allocated per unit."
     },
     {
-      "q": "How much above factory price is typical?",
-      "a": "In this example 38.7% above; it varies by lane, duty rate and order size."
+        "q": "How much above the $12 factory price is this example?",
+        "a": "The $16.64 landed cost is $4.64, or 38.7%, above the factory price. Your percentage will differ with the freight lane, duty classification, order size and packaging."
     },
     {
-      "q": "Why does order size matter?",
-      "a": "Fixed shipment costs spread over more units lower the per-unit freight and fees."
+        "q": "Should duty always be calculated on the factory price?",
+        "a": "No. Duty depends on the tariff classification and the customs value rules of the destination country. In this simplified example 10% is applied to $12; confirm the dutiable base for your shipment before pricing."
+    },
+    {
+        "q": "Why can a cheaper factory quote produce a higher landed cost?",
+        "a": "A low unit price can be offset by expensive freight, a higher duty rate, minimum-order fees, poor packaging or a higher defect rate. Compare suppliers on cost per sellable unit, not on the invoice line alone."
     }
-  ],
+],
   "sections": [
     {
-      "heading": "Direct answer",
-      "content": "A product quoted at $12 from the factory rarely costs $12 by the time it sits in your stockroom. Add freight of $2.40 per unit, import duty of $1.20 (10% of the $12 value in this example), insurance of $0.24 and packaging of $0.80, and the true landed cost is $16.64 per unit. Pricing from $12 instead of $16.64 overstates your margin by $4.64 on every sale. Our landed cost calculator at /tools/landed-cost/ builds this up line by line."
+        "heading": "Direct answer: price from $16.64, not $12",
+        "content": "A product quoted at $12 from the factory rarely costs $12 by the time it reaches your stockroom. In this example, freight adds $2.40 per unit, import duty adds $1.20, insurance adds $0.24 and packaging adds $0.80. The landed cost is therefore $16.64 per unit. That extra $4.64 is 38.7% on top of the factory price, and it is real money: if you set your selling price as though the product cost $12, you overstate profit by $4.64 on every unit sold. Landed cost is the correct starting point for margin, break-even and reorder decisions because it measures what one unit must recover before the business earns anything."
     },
     {
-      "heading": "The build-up",
-      "content": "Duty rates and freight quotes are specific to product, origin and destination; the percentages here are an example, so confirm your own with your carrier and customs authority.",
-      "formula": "Landed Cost = Product + Freight + Duty + Insurance + Packaging",
-      "table": {
-        "headers": [
-          "Cost line",
-          "Per unit"
-        ],
-        "rows": [
-          [
-            "Factory price",
-            "$12.00"
-          ],
-          [
-            "Freight",
-            "$2.40"
-          ],
-          [
-            "Import duty (10% example)",
-            "$1.20"
-          ],
-          [
-            "Insurance",
-            "$0.24"
-          ],
-          [
-            "Packaging",
-            "$0.80"
-          ],
-          [
-            "Total landed cost",
-            "$16.64"
-          ]
+        "heading": "What each cost line is really telling you",
+        "content": "The factory price is only the supplier's charge for the goods. Freight is the cost of moving them, and it should be quoted at your actual order size because a partly empty shipment can make a small order far more expensive per unit than the catalogue suggests. Duty is a tax set by classification and customs value, not by what the supplier calls the product; two visually similar products can fall under different tariff headings. Insurance protects the shipment against loss or damage, while packaging may be charged by the supplier or added later for retail presentation and protection. Brokerage, port handling, warehousing-in and domestic delivery can also belong in landed cost when they are necessary to make the unit sellable. The rule is simple: if the cost is required to get a good unit into stock, allocate it to that unit."
+    },
+    {
+        "heading": "The build-up formula",
+        "content": "Add every per-unit line, converting shipment-level charges by dividing them by the number of units in the shipment. The example below keeps the arithmetic deliberately transparent so you can replace each assumption with your own quote. Duty is shown as 10% of the $12 product value for illustration only; in practice the rate and dutiable base must be confirmed for the product, origin and destination.",
+        "formula": "Landed Cost per Unit = Product + Freight + Duty + Insurance + Packaging + Allocated Shipment Fees",
+        "table": {
+            "headers": [
+                "Cost line",
+                "Per unit",
+                "Share of landed cost"
+            ],
+            "rows": [
+                [
+                    "Factory price",
+                    "$12.00",
+                    "72.1%"
+                ],
+                [
+                    "Freight",
+                    "$2.40",
+                    "14.4%"
+                ],
+                [
+                    "Import duty (10% example)",
+                    "$1.20",
+                    "7.2%"
+                ],
+                [
+                    "Insurance",
+                    "$0.24",
+                    "1.4%"
+                ],
+                [
+                    "Packaging",
+                    "$0.80",
+                    "4.8%"
+                ],
+                [
+                    "Total landed cost",
+                    "$16.64",
+                    "100%"
+                ]
+            ]
+        }
+    },
+    {
+        "heading": "Worked example: 500 units and the margin trap",
+        "content": "Order 500 units and the factory invoice is $6,000, but total landed spend is 500 x $16.64 = $8,320. The missing $2,320 is the cash you must actually fund before sales begin. Now suppose you want a 50% gross margin. Margin is calculated on selling price, so the required price is $16.64 / (1 - 0.50) = $33.28. If you mistakenly use the $12 factory price, you charge $24.00 and believe the margin is 50%. The real margin is ($24.00 - $16.64) / $24.00 = 30.7%. Nothing about the product changed; only the honesty of the cost base did. This is how a store can look busy, generate revenue and still fail to cover advertising, returns and overhead."
+    },
+    {
+        "heading": "Sensitivity: small assumption changes move the answer",
+        "content": "Landed cost should be stress-tested before you commit to a price. If freight rises 20%, from $2.40 to $2.88, landed cost becomes $17.12. If the applicable duty were 25% of the $12 value instead of 10%, duty would be $3.00 and landed cost would rise to $18.44. A fixed $250 brokerage and handling bill spread over 500 units adds another $0.50 per unit. Quality matters too: if 3% of units arrive unsellable, the cost per sellable unit is $16.64 / 0.97 = $17.15, because the good units must carry the cost of the bad ones. A price that only works under the friendliest assumptions is not yet a safe price."
+    },
+    {
+        "heading": "Mistakes that make landed cost misleading",
+        "content": "The first mistake is comparing suppliers by factory price while ignoring freight terms: a quote that excludes delivery is not cheaper than one that includes it. The second is copying a duty percentage from a marketplace listing or another seller instead of confirming classification and origin. The third is forgetting fixed shipment fees on small orders, where they can dominate the per-unit result. The fourth is treating packaging, inspection and defect losses as overhead that will somehow be covered later. Finally, do not confuse landed cost with total cost of selling: payment fees, marketplace commissions, advertising, returns and storage still sit below landed cost and must be covered by the margin you choose.",
+        "bulletPoints": [
+            "Quote freight at the real quantity, weight and destination.",
+            "Confirm tariff classification, origin and dutiable value before shipping.",
+            "Allocate fixed shipment fees and expected defects per sellable unit.",
+            "Reprice when freight, duty or exchange rates move materially."
         ]
-      }
-    },
-    {
-      "heading": "Worked example",
-      "content": "Order 500 units. Total landed spend is 500 x $16.64 = $8,320, against a factory invoice of $6,000. If you price for a 50% margin from the true cost, price is $16.64 / 0.50 = $33.28. If you mistakenly price for 50% margin from $12, you charge $24.00 and your real margin is ($24.00 - $16.64) / $24.00 = 30.7%. The product did not change; only the honesty of the cost base did."
-    },
-    {
-      "heading": "Reducing landed cost",
-      "content": "Larger orders spread fixed fees, slower freight usually costs less per unit, and correct tariff classification avoids overpaying duty. Each saving drops straight into margin if price stays put.",
-      "bulletPoints": [
-        "Get freight quotes per unit at your real order size.",
-        "Confirm duty classification before shipping.",
-        "Reprice when freight rates move."
-      ]
     }
-  ]
-},
+]
+
+}
 {
   "id": "article-26",
   "slug": "late-payment-interest-2000-invoice",
@@ -1889,71 +1924,103 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "understanding-loan-amortization-emi"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "31 December 2026",
+  "sources": [
+    {
+        "label": "Consumer Financial Protection Bureau: Interest rate versus APR",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/"
+    },
+    {
+        "label": "Consumer Financial Protection Bureau: Auto loan key terms",
+        "url": "https://www.consumerfinance.gov/consumer-tools/auto-loans/answers/key-terms/"
+    },
+    {
+        "label": "Consumer Financial Protection Bureau: Truth-in-Lending disclosure",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-truth-in-lending-disclosure-for-an-auto-loan-en-787/"
+    }
+],
   "disclaimer": "Illustrative figures; your lender quote governs.",
   "faqs": [
     {
-      "q": "What is the payment on $20,000 at 6% for 5 years?",
-      "a": "$386.66 per month over 60 payments."
+        "q": "What is the monthly payment on $20,000 at 6% for 5 years?",
+        "a": "With monthly payments and a fixed 6% annual rate, the payment is $386.66 for 60 months, before any fees or insurance added by the lender."
     },
     {
-      "q": "How much interest in total?",
-      "a": "About $3,199.36 over the life of the loan."
+        "q": "How much interest is paid in total?",
+        "a": "Total payments are about $23,199.36, so interest is about $3,199.36 over the five-year term."
     },
     {
-      "q": "Does a longer term help?",
-      "a": "It lowers the payment but raises total interest; compare both numbers."
+        "q": "Is a longer term cheaper?",
+        "a": "It is cheaper each month but usually more expensive overall. Extending this loan to seven years lowers the payment to $292.17 while raising total interest to about $4,542.37."
+    },
+    {
+        "q": "Does the 6% rate include every borrowing cost?",
+        "a": "Not necessarily. The interest rate and APR are different: APR also reflects certain lender fees. Compare APR, total repayable amount and prepayment terms, not the headline rate alone."
     }
-  ],
+],
   "sections": [
     {
-      "heading": "Direct answer",
-      "content": "A $20,000 loan at 6% annual interest repaid over 5 years costs $386.66 a month. Over 60 payments you hand back $23,199.36, meaning interest totals $3,199.36. The monthly payment is the number lenders advertise; the total interest is the number that tells you what borrowing actually cost. Our loan EMI calculator at /tools/loan-emi/ shows both for any amount, rate and term."
+        "heading": "Direct answer",
+        "content": "Borrow $20,000 at a fixed 6% annual interest rate, repay monthly over five years, and the payment is $386.66. Sixty payments total about $23,199.36, which means the interest cost is about $3,199.36. Both numbers matter. The monthly payment tells you whether the loan fits your cash flow; total interest tells you what the borrowing actually costs. A lender can make almost any loan look gentle by stretching the term, but the extra months are not free. The honest comparison is payment, term, APR, fees and total repayable amount together."
     },
     {
-      "heading": "How the payment is set",
-      "content": "Each payment covers that month's interest on the remaining balance plus a slice of principal. Early payments are interest-heavy; later payments mostly repay principal.",
-      "formula": "EMI = P x r x (1+r)^n / ((1+r)^n - 1)",
-      "table": {
-        "headers": [
-          "Term at 6% on $20,000",
-          "Monthly payment",
-          "Total interest"
-        ],
-        "rows": [
-          [
-            "3 years",
-            "$608.44",
-            "About $1,903.79"
-          ],
-          [
-            "5 years",
-            "$386.66",
-            "About $3,199.36"
-          ],
-          [
-            "7 years",
-            "$292.17",
-            "About $4,542.37"
-          ]
+        "heading": "Why the balance falls slowly at first",
+        "content": "An amortizing loan charges interest each month on the balance still owed. In the first month, interest is $20,000 x 6% / 12 = $100.00. From the $386.66 payment, only about $286.66 reduces principal, leaving roughly $19,713.34. As the balance falls, the interest slice shrinks and the principal slice grows, even though the payment stays the same. After twelve payments you have paid about $4,639.87, yet the balance is still about $16,463.94: roughly $3,536.06 of principal has been repaid and about $1,103.81 has gone to interest. That front-loaded interest pattern is normal amortization, not a lender trick, but it explains why early overpayments are so powerful."
+    },
+    {
+        "heading": "The payment formula and term comparison",
+        "content": "For a fixed-rate loan with monthly payments, convert the annual rate to a monthly rate and count the payments. Here r = 0.06 / 12 = 0.005 and n = 60. The same formula shows why term choice is a trade-off rather than a saving.",
+        "formula": "Monthly Payment = P x r x (1 + r)^n / ((1 + r)^n - 1)",
+        "table": {
+            "headers": [
+                "Term at 6% on $20,000",
+                "Monthly payment",
+                "Total interest",
+                "Total repaid"
+            ],
+            "rows": [
+                [
+                    "3 years",
+                    "$608.44",
+                    "$1,903.79",
+                    "$21,903.79"
+                ],
+                [
+                    "5 years",
+                    "$386.66",
+                    "$3,199.36",
+                    "$23,199.36"
+                ],
+                [
+                    "7 years",
+                    "$292.17",
+                    "$4,542.37",
+                    "$24,542.37"
+                ]
+            ]
+        }
+    },
+    {
+        "heading": "Worked example: what an extra $50 a month does",
+        "content": "Suppose the contract allows penalty-free overpayment and you pay $436.66 instead of $386.66, adding $50 to principal every month. The loan clears in about 53 months instead of 60, and total interest falls to roughly $2,770.33. You save about $429.03 and finish seven months early. The saving comes from timing: every extra dollar paid early removes balance that would otherwise generate interest in every remaining month. Before relying on this, confirm that extra money is applied to principal immediately and that there is no prepayment penalty, annual overpayment cap or fee that eats the benefit."
+    },
+    {
+        "heading": "Where the headline payment misleads",
+        "content": "A low payment can hide a long term, a large final balloon payment, variable-rate risk or fees financed into the balance. The interest rate is the cost of borrowing the principal; APR is broader because it includes certain fees charged to obtain the loan, so two loans with the same rate can have different APRs. Arrangement fees, credit insurance, late fees and early-repayment charges may sit outside the neat $386.66 figure. Also check whether the quoted rate is fixed for the whole term: if it can rise, the payment in this example is only the starting payment, not a promise. Ask for the total amount payable in writing and compare that figure across lenders."
+    },
+    {
+        "heading": "Choosing the term without fooling yourself",
+        "content": "The shortest term is not automatically the wisest. A $608.44 payment that leaves no emergency buffer can push a borrower toward credit cards or missed payments, which may cost far more than the interest saved. Equally, choosing seven years only because $292.17 feels comfortable costs about $1,343.01 more interest than the five-year loan. A practical approach is to pick a payment you can sustain in a bad month, then overpay in good months if the contract allows it. That keeps flexibility while still attacking the balance early, when overpayments do the most work.",
+        "bulletPoints": [
+            "Compare APR and total repayable, not only the monthly payment.",
+            "Check fixed versus variable rate, fees and prepayment rules.",
+            "Keep a cash buffer; do not buy a shorter term with fragility.",
+            "Direct overpayments to principal and confirm they are applied at once."
         ]
-      }
-    },
-    {
-      "heading": "Worked example",
-      "content": "Stretching the same loan from 5 years to 7 years drops the payment by about $94 a month, which can feel like relief. But total interest rises from about $3,199 to about $4,542, an extra $1,343 for the same $20,000. Shortening to 3 years raises the payment to $608.44 and cuts interest to about $1,904. Neither choice is automatically right; the question is whether the lower payment protects your cash flow enough to justify the extra interest. Compare total cost, not only the monthly figure, and check for arrangement fees and early-repayment charges that sit outside the interest rate."
-    },
-    {
-      "heading": "Before you sign",
-      "content": "Confirm the APR, total repayable amount, fees and early-repayment terms in writing. If you can overpay without penalty, even small extra payments early in the term cut interest disproportionately, because they reduce the balance on which every later month's interest is charged.",
-      "bulletPoints": [
-        "Compare total repayable, not just monthly payment.",
-        "Check fees and early-repayment penalties.",
-        "Overpay early if the contract allows it free."
-      ]
     }
-  ]
-},
+]
+
+}
 {
   "id": "article-29",
   "slug": "conversion-rate-cpa-example",
@@ -2139,76 +2206,104 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "freelance-75-hour-salary"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "31 December 2026",
+  "sources": [
+    {
+        "label": "U.S. Bureau of Labor Statistics: Employer Costs for Employee Compensation",
+        "url": "https://www.bls.gov/news.release/ecec.htm"
+    },
+    {
+        "label": "U.S. Bureau of Labor Statistics: Compensation percentiles",
+        "url": "https://www.bls.gov/ecec/factsheets/compensation-percentile-estimates.htm"
+    },
+    {
+        "label": "Internal Revenue Service: Self-employment tax",
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    }
+],
   "disclaimer": "Illustrative figures; tax depends on country and circumstances.",
   "faqs": [
     {
-      "q": "What is $60,000 a year hourly?",
-      "a": "$60,000 / 2,080 = $28.85 per hour before tax."
+        "q": "What is $60,000 a year per hour?",
+        "a": "At 40 hours a week for 52 weeks, $60,000 / 2,080 hours = $28.85 per hour before tax and deductions."
     },
     {
-      "q": "What is take-home at 20% effective tax?",
-      "a": "$48,000 a year, about $23.08 per working hour."
+        "q": "What is the take-home hourly rate at a 20% effective deduction rate?",
+        "a": "Net pay would be $48,000 a year. Spread over 2,080 paid hours, that is about $23.08 per hour."
     },
     {
-      "q": "Why 2,080 hours?",
-      "a": "40 hours a week for 52 weeks, the standard full-time year."
+        "q": "Why do some conversions use 2,000 or 1,920 hours instead of 2,080?",
+        "a": "They exclude holidays or paid leave and measure pay per hour actually worked. The salary is the same; the denominator changes, so the hourly figure rises."
+    },
+    {
+        "q": "Can a freelancer simply charge $28.85 an hour to match this salary?",
+        "a": "Usually not. A freelancer must also fund unpaid time, benefits, business costs and self-employment taxes, and can bill only part of the working year."
     }
-  ],
+],
   "sections": [
     {
-      "heading": "Direct answer",
-      "content": "Divide annual salary by working hours. A full-time year at 40 hours a week for 52 weeks is 2,080 hours, so $60,000 a year is $60,000 / 2,080 = $28.85 an hour before tax. Take-home is lower: at an effective tax and deductions rate of 20%, net pay is $48,000 a year, or about $23.08 per working hour. Our net salary calculator at /tools/salary-tax/ applies your own effective rate."
+        "heading": "Direct answer",
+        "content": "A $60,000 annual salary equals $28.85 an hour before tax when spread over the standard full-time year of 2,080 paid hours: 40 hours a week multiplied by 52 weeks. The calculation is $60,000 / 2,080 = $28.846, rounded to $28.85. That is a gross conversion, not take-home pay. If income tax and employee deductions together take an effective 20% of gross pay, net salary is $48,000, or about $23.08 for each of the 2,080 paid hours. State which figure you mean whenever you quote an hourly equivalent, because gross, net, paid-hour and worked-hour rates answer different questions."
     },
     {
-      "heading": "The conversion",
-      "content": "Effective rate means total deductions divided by gross pay; it is usually lower than your top marginal tax band because lower bands are taxed less or not at all.",
-      "formula": "Hourly Rate = Annual Salary / 2,080",
-      "table": {
-        "headers": [
-          "Annual salary",
-          "Gross per hour",
-          "Net at 20% effective rate"
-        ],
-        "rows": [
-          [
-            "$40,000",
-            "$19.23",
-            "$32,000 a year"
-          ],
-          [
-            "$60,000",
-            "$28.85",
-            "$48,000 a year"
-          ],
-          [
-            "$80,000",
-            "$38.46",
-            "$64,000 a year"
-          ],
-          [
-            "$100,000",
-            "$48.08",
-            "$80,000 a year"
-          ]
+        "heading": "The denominator is a choice, not a law of nature",
+        "content": "The 2,080-hour year includes paid holidays and paid leave. It is the right denominator for comparing salaried job offers on a like-for-like basis. But if you want pay per hour actually worked, remove paid time off. With 2,000 worked hours the same salary is $30.00 an hour; with 1,920 hours it is $31.25; with 1,880 hours it is $31.91. None of these is more true than the others. They measure different things. Problems start when someone compares a salary converted over 2,080 hours with a contractor rate that must cover only billable hours, or when unpaid overtime quietly expands the real working year while the salary stays fixed.",
+        "formula": "Hourly Equivalent = Annual Salary / Hours in the Year",
+        "table": {
+            "headers": [
+                "Hours used",
+                "Meaning",
+                "$60,000 per hour"
+            ],
+            "rows": [
+                [
+                    "2,080",
+                    "40 hours x 52 weeks, including paid leave",
+                    "$28.85"
+                ],
+                [
+                    "2,000",
+                    "Paid year minus 80 hours of leave",
+                    "$30.00"
+                ],
+                [
+                    "1,920",
+                    "Paid year minus 160 hours of leave",
+                    "$31.25"
+                ],
+                [
+                    "1,880",
+                    "Paid year minus 200 hours of leave",
+                    "$31.91"
+                ]
+            ]
+        }
+    },
+    {
+        "heading": "The same salary in paycheck language",
+        "content": "Annual figures can feel abstract, so it helps to translate them into the rhythm of actual pay. A $60,000 salary is $5,000 a month before deductions, about $2,307.69 every two weeks across 26 paychecks, $2,500 twice a month across 24 paychecks, or about $1,153.85 a week. Those are gross amounts. At a 20% effective deduction rate, the monthly figure falls to $4,000. Effective rate means total deductions divided by gross pay. It is not the same as your top marginal tax band, because allowances and lower bands usually mean only part of the salary is taxed at the highest rate. For a personal estimate, take a real payslip, divide total deductions by gross pay, and use that percentage."
+    },
+    {
+        "heading": "Worked example: employee salary versus freelance rate",
+        "content": "Suppose a freelancer wants to gross the same $60,000 but can bill only 1,200 hours in a year after holidays, administration, marketing and gaps between clients. The required billing rate is $60,000 / 1,200 = $50.00 an hour, before income tax, self-employment tax, software, insurance, pension contributions and unpaid sick days. Charging the employee equivalent of $28.85 for those 1,200 billable hours would produce only about $34,615 of revenue. This gap is why freelance rates look high beside salaries. The employee figure is paid for all 2,080 hours and usually comes with employer-funded benefits; the freelance rate must recover a year of income from a much smaller number of sold hours."
+    },
+    {
+        "heading": "Benefits are part of the pay packet",
+        "content": "Salary is not the employer's whole cost. U.S. Bureau of Labor Statistics employer-cost data consistently show benefits as a substantial share of total compensation, around three-tenths for private-industry workers in recent releases, including paid leave, insurance, retirement and legally required contributions. That does not mean you should mechanically add 30% to every salary: paid leave is already inside the $60,000, and benefit packages vary widely. It does mean a job comparison that looks only at salary can rank offers wrongly. Pension contributions, health coverage, paid leave, job security and employer payroll taxes have real value, and a self-employed person must replace the parts that matter from their own revenue."
+    },
+    {
+        "heading": "Mistakes that distort the conversion",
+        "content": "The commonest mistake is mixing gross and net figures in the same comparison. The second is using a marginal tax rate as though it applied to every dollar earned. The third is forgetting unpaid overtime: if the job regularly takes 45 hours a week, the paid-hour equivalent over 2,340 hours falls to about $25.64. Bonuses, commissions and equity should be separated from base salary because they may not repeat. Finally, a higher hourly equivalent from fewer contracted hours is only better if total pay, workload and benefits still meet your needs; the conversion is a lens for comparison, not a verdict by itself.",
+        "bulletPoints": [
+            "Use 2,080 hours for standard salary comparisons.",
+            "Use worked hours when measuring pay for time actually spent working.",
+            "Apply your effective deduction rate, not your top tax band.",
+            "Add benefits and unpaid time before comparing with freelance rates."
         ]
-      }
-    },
-    {
-      "heading": "Worked example",
-      "content": "Comparing a job offer with freelance work needs care. The $60,000 employee receives $28.85 an hour for all 2,080 hours including holidays, plus whatever the employer adds in pension, insurance and payroll taxes. A freelancer charging $28.85 an hour but billing only 1,000 hours earns $28,850 of revenue before tax and costs. That gap is why freelance rates look high beside salaries: the rate must cover unpaid time and benefits the employer normally funds. Use the salary figure for job comparisons and the freelance formula for pricing client work; mixing the two understates what self-employment must charge."
-    },
-    {
-      "heading": "Check your own numbers",
-      "content": "Use your contracted hours if they differ from 40 a week, and your real effective deduction rate from a payslip rather than a headline tax band. Overtime, bonuses and benefits change the comparison again.",
-      "bulletPoints": [
-        "2,080 hours is the standard full-time year.",
-        "Effective rate beats marginal band for take-home.",
-        "Benefits are part of employee pay."
-      ]
     }
-  ]
-},
+]
+
+}
   {
     id: 'article-32',
     slug: 'discount-25-percent-off-120',
