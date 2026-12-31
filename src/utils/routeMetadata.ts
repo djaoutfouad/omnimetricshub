@@ -490,7 +490,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
               description: articleSeo.description,
               author: {
                 '@type': 'Person',
-                name: 'Fouad D.',
+                name: 'Fouad Djaout',
                 jobTitle: 'Founder & Editor',
                 url: `${SITE_URL}/about/`,
               },
@@ -571,7 +571,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
     return {
       title: 'Contact OmniMetrics Hub | OmniMetrics',
       description:
-        'Get in touch with Fouad D., who runs OmniMetrics Hub for financial formula feedback, mathematical inquiries, calculator suggestions, or editorial support.',
+        'Get in touch with Fouad Djaout, who runs OmniMetrics Hub for financial formula feedback, mathematical inquiries, calculator suggestions, or editorial support.',
       canonicalPath: '/contact/',
       ogType: 'website',
       schemaData: {
@@ -579,7 +579,7 @@ export function getRouteMetadata(rawPath: string): RouteMeta {
         '@type': 'ContactPage',
         name: 'Contact OmniMetrics Hub',
         description:
-          'Get in touch with Fouad D., who runs OmniMetrics Hub for mathematical feedback, advertising inquiries, or calculation suggestions.',
+          'Get in touch with Fouad Djaout, who runs OmniMetrics Hub for mathematical feedback, advertising inquiries, or calculation suggestions.',
         url: getAbsoluteUrl('/contact/'),
         mainEntity: {
           '@type': 'Organization',
