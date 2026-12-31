@@ -356,6 +356,12 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     heroImageAlt: 'Upward financial market chart illustrating long-term compound interest portfolio growth',
     relatedToolIds: ['calc-compound', 'calc-loan-emi'],
     relatedArticleSlugs: ['understanding-loan-amortization-emi'],
+    lastReviewedDate: '31 December 2026',
+    sources: [
+      { label: 'CFPB: How does compound interest work?', url: 'https://www.consumerfinance.gov/ask-cfpb/how-does-compound-interest-work-en-1683/' },
+      { label: 'Investor.gov (SEC): What is compound interest?', url: 'https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest?campaign=home' },
+      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
+    ],
     faqs: [
       {
         q: 'What is the difference between APR and APY?',
@@ -365,11 +371,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         q: 'Does compound interest factor in inflation?',
         a: 'Standard nominal compound interest projections do not deduct inflation. To estimate real purchasing power growth, subtract your expected annual inflation rate (estimates vary by economy and period) from your nominal return rate.',
       },
+      {
+        q: 'Is an 8% compound return guaranteed if the calculator shows it?',
+        a: 'No. The rate you enter is an assumption for a what-if scenario. Savings accounts may pay a stated APY, but market investments do not promise a fixed return, and fees and taxes reduce what you keep. Run the same plan at a lower rate, for example 5% instead of 8%, to see how sensitive the result is before making decisions.',
+      },
     ],
     sections: [
       {
         heading: '1. The Power of Exponential Compounding',
-        content: 'Compound interest represents interest earned on both the initial principal investment and on all accumulated interest from prior periods. Unlike simple interest, which grows linearly, compound interest produces an exponential growth curve where interest earnings eventually exceed the principal deposits themselves.',
+        content: 'Compound interest is interest earned on your original principal and on the interest that principal has already earned. That second part is what separates it from simple interest: with simple interest, each period pays the same amount on the original deposit, so the balance grows in a straight line. With compounding, each period\'s interest joins the balance and starts earning interest of its own, so growth bends upward over time. The effect looks small in the first years, which is exactly why people underestimate it. In the projection table below, interest is only 22.0% of the balance after five years, but it passes half the balance by year fifteen and reaches 70.5% by year twenty-five, even though the monthly deposit never changes. Time in the formula matters more than most people expect, because every extra year applies the rate to a larger base.',
       },
       {
         heading: '2. The Future Value Annuity Formula',
@@ -398,6 +408,14 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           'Automate recurring monthly contributions on paycheck day to practice disciplined dollar-cost averaging.',
           'Reinvest all dividends and capital distributions to avoid interrupting the compounding engine.',
         ],
+      },
+      {
+        heading: '5. What Waiting Five Years Actually Costs',
+        content: 'Consider saving $300 at the end of every month at an assumed 8% nominal annual rate compounded monthly, with no starting deposit. After 30 years you have deposited $108,000 and the formula gives a balance of about $447,108. Start five years later and save for 25 years instead: you deposit $90,000, only $18,000 less, but the balance is about $285,308. The five missing years cost roughly $161,800 of ending balance, because the earliest deposits are the ones that compound for the longest. This is the honest version of the usual advice to start early: it is not that small deposits are magic, it is that the exponent has more time to work. The same math also runs in reverse on debt, which is why a credit card balance left unpaid grows faster than most borrowers expect.',
+      },
+      {
+        heading: '6. Where Compounding Projections Mislead',
+        content: 'A projection is a scenario, not a promise. The formula assumes the same return every period, yet real investment returns arrive unevenly: a bad year early, when the balance is small, hurts less than the same percentage loss later, and no calculator can know the order in advance. Three quiet drags also sit outside the basic formula. First, fees: a 1% annual fund fee does not just remove 1% once, it lowers the rate that compounds every year. Second, taxes: interest and dividends taxed along the way leave less principal working for you, unless the account is tax-advantaged. Third, inflation: at 3% inflation, money needs to grow about 3% a year just to keep the same purchasing power, so an 8% nominal return is roughly a 5% real gain. Common mistakes follow from ignoring these points: treating an assumed 8% as guaranteed, comparing APR with APY as if they were the same number (8% compounded monthly is an APY of about 8.30%), and stopping contributions during a downturn, which removes deposits exactly when prices are lower. Use the projection to compare plans, then stress-test it with a lower rate before you rely on it.',
       },
     ],
   },
@@ -583,6 +601,12 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     heroImageAlt: 'Personal finance budget and savings imagery illustrating gross salary to net take-home paycheck math',
     relatedToolIds: ['calc-salary', 'calc-freelance', 'calc-compound'],
     relatedArticleSlugs: ['freelancer-pricing-formula', 'compound-interest-explained'],
+    lastReviewedDate: '31 December 2026',
+    sources: [
+      { label: 'IRS: Tax Withholding Estimator FAQs', url: 'https://www.irs.gov/individuals/tax-withholding-estimator-faqs' },
+      { label: 'IRS Topic No. 756: Social Security and Medicare taxes (FICA)', url: 'https://www.irs.gov/taxtopics/tc756' },
+      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
+    ],
     faqs: [
       {
         q: 'What is the difference between marginal tax rate and effective tax rate?',
@@ -592,11 +616,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         q: 'How many work hours are in a standard salaried year?',
         a: 'A standard full-time salaried year is calculated as 40 hours/week × 52 weeks = 2,080 working hours.',
       },
+      {
+        q: 'Why is my take-home pay different from a colleague on the same salary?',
+        a: 'Because net pay depends on more than salary: Form W-4 filing status and adjustments, state and local taxes, health insurance premiums, retirement contributions, and any extra withholding all differ between employees. FICA (7.65% for most employees) is the most predictable line; income tax withholding and benefit deductions are where two paychecks on identical salaries usually diverge.',
+      },
     ],
     sections: [
       {
         heading: '1. Why Gross Salary Does Not Match Take-Home Cash',
-        content: 'When accepting an employment offer or planning a personal budget, evaluating compensation solely on top-line gross salary is misleading. Mandatory payroll withholdings (income taxes, Social Security, Medicare) and pre-tax benefit deductions (health insurance, retirement contributions) significantly reduce the actual cash deposited into your bank account.',
+        content: 'Gross salary is the number in the offer letter; net pay is the number that reaches your bank account, and the gap between them is not one deduction but several different ones stacked together. In the United States, an employee typically sees federal income tax withholding (driven by the Form W-4 they filed), state and sometimes local income tax, and FICA taxes: 6.2% for Social Security up to the annual wage base plus 1.45% for Medicare, a combined 7.65% on covered wages. On top of taxes come benefit deductions such as health insurance premiums and retirement contributions, some taken before tax and some after. That is why two people with the same $85,000 salary can take home noticeably different amounts: filing status, state, benefit choices, and extra withholding all move the result. Budgeting from the gross figure, or comparing a salary offer with a contract rate using gross numbers alone, is the most common planning error this conversion exists to prevent.',
       },
       {
         heading: '2. The Salary Paycheck Conversion Math',
@@ -627,6 +655,14 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           'Review your payroll tax withholdings when major life events occur (marriage, dependents, home purchase) to avoid unexpected tax bills or oversized zero-interest refunds.',
         ],
       },
+      {
+        heading: '5. A Worked Example: Where the $85,000 Goes',
+        content: 'Take the $85,000 salary from the table and split the illustrative 24% total deduction into its parts. FICA alone, at 7.65% of $85,000, is $6,502.50 a year: $5,270.00 of Social Security tax (6.2%) and $1,232.50 of Medicare tax (1.45%), assuming all wages are below the Social Security wage base. That leaves $13,897.50 of the $20,400 total for federal and state income tax and any benefit deductions in this simplified example, giving the $64,600 net figure. Spread over 26 bi-weekly paychecks, that is $2,484.61 deposited each payday, or about $31.06 of take-home pay for each of the 2,080 standard working hours, against a gross rate of $40.87 an hour. If your real paycheck differs, the useful question is which line moved: a new W-4, a state tax change, a higher insurance premium, or a retirement contribution you chose yourself. Only the last of those is money you still own, which is why net pay alone understates the value of a job with a strong retirement match.',
+      },
+      {
+        heading: '6. Salary vs. Contract Rate: Compare Like With Like',
+        content: 'The hourly conversion misleads most when it is used to compare employment with contracting. A contractor quoted $45 an hour for 2,080 hours would invoice $93,600, which looks well ahead of an $85,000 salary. But the contractor pays both halves of FICA through self-employment tax (15.3% applied to 92.35% of net earnings, roughly $13,225 on $93,600 before income tax), buys their own health coverage, funds their own retirement, and is not paid for holidays or sick days. The employee, meanwhile, receives an employer FICA share, often subsidized insurance, and paid leave on top of salary. Neither option is automatically better; the point is that the honest comparison is total compensation and total tax, not gross salary against a headline hourly rate. Two smaller traps deserve mention. First, months are not four weeks: a bi-weekly schedule produces 26 paychecks, so two months a year contain three paydays, and budgeting as if every month held exactly two can leave a shortfall. Second, a large tax refund is not a bonus; it usually means too much was withheld during the year, which the IRS Tax Withholding Estimator can help correct through a new Form W-4.',
+      },
     ],
   },
   {
@@ -641,6 +677,12 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     heroImageAlt: 'Conversion funnel charts and web analytics metrics showing CPA and conversion rate sensitivity',
     relatedToolIds: ['calc-cr-cpa', 'calc-roas', 'calc-ltv'],
     relatedArticleSlugs: ['how-to-calculate-roas', 'customer-ltv-guide'],
+    lastReviewedDate: '31 December 2026',
+    sources: [
+      { label: 'Google Ads Help: Understand your conversion tracking data', url: 'https://support.google.com/google-ads/answer/6270625' },
+      { label: 'Google Ads Help: Getting the data that you need', url: 'https://support.google.com/google-ads/answer/6238815?hl=en-GB' },
+      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
+    ],
     faqs: [
       {
         q: 'How does improving conversion rate directly reduce customer acquisition cost (CPA)?',
@@ -650,11 +692,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         q: 'What is a good conversion rate benchmark for digital commerce and lead generation?',
         a: 'Benchmarks vary widely by industry, product price point, traffic source, and device. As broad indicative ranges, e-commerce purchase conversion rates often fall around 1.5% to 3.5%, while high-intent search landing pages and lead-capture funnels may reach 5.0% to 12.0%+.',
       },
+      {
+        q: 'How much traffic do I need before a conversion rate is trustworthy?',
+        a: 'Enough that a handful of orders cannot swing the percentage. With 40 visitors, one extra order moves the rate by 2.5 percentage points; with 4,000 visitors, one order moves it by 0.025 points. As a practical rule, compare periods with at least a few dozen conversions each, keep the conversion definition unchanged, and segment by device and channel before acting on a change.',
+      },
     ],
     sections: [
       {
         heading: '1. The Core Conversion Mechanics',
-        content: 'Customer acquisition economics depend on two primary drivers: the cost of purchasing visitor traffic (CPC or CPM) and the efficiency with which your landing page converts those visitors into paying customers (Conversion Rate). While lowering CPC often requires competitive bidding sacrifices, lifting your on-site conversion rate permanently reduces acquisition cost across every paid channel.',
+        content: 'Every paid acquisition funnel reduces to two numbers: what a visitor costs you, and what share of those visitors becomes a customer. Conversion rate measures the second number, cost per acquisition (CPA) combines both, and the relationship between them is inverse, which is why small conversion gains have outsized effects. Google Ads defines conversion rate as conversions divided by eligible interactions such as ad clicks, and cost per conversion as total cost divided by conversions; the same definitions apply to any channel once you fix what counts as a conversion and what counts as a visitor. That last point matters more than it sounds. A store counting sessions, a lead generator counting form starts, and an advertiser counting only tracked purchases will report three different conversion rates for identical traffic. Before comparing your rate with any benchmark, write down your numerator and denominator, keep them stable, and judge changes against your own history rather than an industry average built on different definitions.',
       },
       {
         heading: '2. The Fundamental Conversion Formulas',
@@ -683,6 +729,14 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           'Optimize mobile page load speed and checkout usability, and measure the effect on your own store rather than relying on generic benchmarks.',
           'Align ad headline messaging with landing page copy to maintain clear continuity and reduce bounce rates.',
         ],
+      },
+      {
+        heading: '5. A Worked Example From Traffic to CPA',
+        content: 'Suppose a store buys 20,000 visitors for $15,000, an average cost per click of $0.75, and 500 of those visitors place an order. The conversion rate is 500 / 20,000 = 2.5%, and the CPA is $15,000 / 500 = $30 per order, which matches the shortcut CPA = CPC / CR = $0.75 / 0.025 = $30. Now improve the product page so the same traffic converts at 3.0% instead. Orders rise to 600, and CPA falls to $15,000 / 600 = $25, a saving of $5 on every order with no extra media spend. Run the formula backwards to plan traffic: at a 2.5% conversion rate, reaching 1,000 orders requires 1,000 / 0.025 = 40,000 visitors, which at $0.75 a click means a $30,000 budget. Whether that budget makes sense depends on margin, not on the conversion rate alone: a $30 CPA is healthy on a product keeping $60 after costs, and fatal on one keeping $20.',
+      },
+      {
+        heading: '6. When Conversion Rate and CPA Mislead',
+        content: 'Both metrics are averages, and averages hide the decisions that matter. A blended 2.5% conversion rate can conceal 5% on desktop search traffic and 0.8% on mobile social traffic; optimizing the blend without segmenting by device, channel, and landing page wastes effort where the problem is not. CPA has its own blind spots. It says nothing about order value, refunds, or repeat purchases, so a campaign with a higher CPA can still be the more profitable one if it brings customers who buy again, which is why CPA belongs next to customer lifetime value rather than on its own. Small samples are another trap: 2 orders from 40 clicks is a 5% conversion rate and 1 order is 2.5%, so early results swing wildly and should not trigger budget changes. Tracking choices quietly move both numbers too, since counting every purchase versus one per click, or widening the attribution window, changes reported conversions without any customer behaving differently. Finally, chasing conversion rate with heavy discounts can raise the rate while destroying margin. The metric to protect is profit per visitor; conversion rate and CPA are instruments for finding it, not goals in themselves.',
       },
     ],
   },
