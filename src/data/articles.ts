@@ -80,6 +80,12 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     heroImageAlt: 'Financial spreadsheets and calculator illustrating retail profit margin and product markup calculations',
     relatedToolIds: ['calc-margin', 'calc-breakeven', 'calc-landed-cost'],
     relatedArticleSlugs: ['how-to-price-a-product', 'how-to-calculate-break-even'],
+    lastReviewedDate: '31 December 2026',
+    sources: [
+      { label: 'SBA: Break-even point and contribution margin', url: 'https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point' },
+      { label: 'SBA: Glossary of business financial terms (gross profit margin)', url: 'https://www.sba.gov/document/support-glossary-business-financial-terms/' },
+      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
+    ],
     faqs: [
       {
         q: 'Can profit margin ever exceed 100%?',
@@ -89,11 +95,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         q: 'What is keystone pricing in retail?',
         a: 'Keystone pricing is a traditional retail pricing strategy where merchandise is priced at exactly 100% markup over wholesale cost (Cost × 2), resulting in an exact 50% gross profit margin.',
       },
+      {
+        q: 'What markup do I need for a 40% margin?',
+        a: 'Divide the margin by one minus the margin: 0.40 / 0.60 = 0.667, so you need a 66.7% markup. On a $50 cost that means a price of $83.33, leaving $33.33 of gross profit, which is 40% of the price.',
+      },
     ],
     sections: [
       {
         heading: '1. The Fundamental Mathematical Difference',
-        content: 'While profit margin and markup utilize the exact same absolute dollar profit figure, they evaluate that profit against different baselines:\n• Markup is the percentage added on top of your product cost.\n• Margin is the percentage of the final retail selling price retained as gross profit.',
+        content: 'Direct answer: margin and markup describe the same dollar profit, but they divide it by different numbers, so they are never interchangeable. Markup divides profit by your cost, the smaller number, which is why markup percentages always look bigger. Margin divides profit by the selling price, the larger number, and tells you how many cents of each sales dollar remain after direct costs. A product that costs $36 and sells for $72 makes $36 of gross profit: that is a 100% markup and a 50% margin at the same time. Neither figure is wrong; they answer different questions. Use markup when you start from a supplier invoice and need a shelf price quickly. Use margin when you set profit targets, read a profit-and-loss statement, plan a discount, or compare products with different costs, because rent, wages, and ad budgets are all normally measured as a share of revenue, not of cost.',
       },
       {
         heading: '2. The Core Mathematical Formulas',
@@ -124,6 +134,14 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           'Factor in variable selling costs such as payment gateway fees (often around 2.9%–3.5%) and return allowances (which vary by category) on top of baseline product costs.',
         ],
       },
+      {
+        heading: '5. Discounts and Fees Eat Margin Faster Than You Expect',
+        content: 'Margin is fragile because a discount cuts the price while your cost stays fixed. Take the $72 candle above with its healthy 50% margin. A 20% promotion drops the price to $57.60, profit falls to $21.60, and margin falls to 37.5%, not 40%. The discount removed 20% of the price but 40% of the profit. Payment fees work the same quiet way: at 2.9% plus $0.30, the fee on $72 is $2.39, so profit after the fee is $33.61 and the effective margin is 46.7%. If you truly need 50% left after that fee, the price must rise to about $77.07, from (cost + fixed fee) / (1 - target margin - fee rate). The lesson is to price from the margin you need after discounts, fees, shipping subsidies, and returns, not from the margin on the undiscounted list price. Sellers who plan promotions from markup alone routinely discover the sale was profitable on paper and a loss in the bank account.',
+      },
+      {
+        heading: '6. Where Margin Numbers Mislead',
+        content: 'Three traps catch careful people. First, gross margin ignores everything below direct cost: a 60% gross margin product can still lose money once advertising, rent, software, and your own time are counted, so margin is a starting point, not net profit. Second, cost itself is often understated. Freight, duties, packaging, damaged stock, and payment fees belong in unit cost; leave them out and every margin you calculate is flattered. Third, percentages hide scale. A 70% margin on a $10 item leaves $7, while a 30% margin on a $200 item leaves $60, and the second product may carry the business. Common mistakes follow: quoting markup to a partner who hears margin, setting one markup for products with very different return rates, and forgetting that sales tax collected for the government is not revenue. Check the denominator every time, rebuild unit cost honestly, and look at profit dollars per order alongside the percentage before you decide a price is healthy.',
+      },
     ],
   },
   {
@@ -138,6 +156,12 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     heroImageAlt: 'Digital marketing analytics dashboard showing advertising revenue and Return on Ad Spend metrics',
     relatedToolIds: ['calc-roas', 'calc-cr-cpa', 'calc-ltv'],
     relatedArticleSlugs: ['what-is-a-good-roas', 'customer-ltv-guide'],
+    lastReviewedDate: '31 December 2026',
+    sources: [
+      { label: 'Google Ads Help: About Target ROAS bidding', url: 'https://support.google.com/google-ads/answer/6268637' },
+      { label: 'Google Ads Help: Set up Target ROAS for Shopping campaigns', url: 'https://support.google.com/google-ads/answer/6309035?hl=en-AU' },
+      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
+    ],
     faqs: [
       {
         q: 'Is a 3.0x ROAS always profitable?',
@@ -147,11 +171,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         q: 'What is the difference between ROAS and MER (Marketing Efficiency Ratio)?',
         a: 'ROAS measures platform-attributed ad revenue divided by ad spend on that specific platform. MER (or Blended ROAS) measures total store-wide revenue divided by total paid ad spend across all channels, capturing organic brand lift and cross-channel conversions.',
       },
+      {
+        q: 'How do I find my break-even ROAS?',
+        a: 'Divide 1 by your gross margin as a decimal. At a 40% gross margin, break-even ROAS is 1 / 0.40 = 2.5x. Above 2.5x the campaign covers product cost and ad spend; below it, each sale loses money before other expenses.',
+      },
     ],
     sections: [
       {
         heading: '1. What is ROAS and Why Does it Matter?',
-        content: 'Return on Ad Spend (ROAS) is a primary digital marketing metric that tracks gross revenue generated for every dollar spent on paid advertising campaigns (Meta Ads, Google Ads, TikTok Ads, Amazon PPC). It indicates the top-line conversion efficiency of your creative and targeting assets.',
+        content: 'Direct answer: ROAS is the revenue attributed to your ads divided by what the ads cost. Spend $2,000, get $8,000 of attributed sales, and ROAS is 4.0x, also written 400%. Google Ads reports the same ratio as conversion value divided by cost, and its Target ROAS bidding uses the percentage form. That is all ROAS measures: revenue efficiency. It contains no product cost, shipping, payment fees, refunds, or staff time, so a high ROAS can still lose money and a modest ROAS can be profitable. Whether 4.0x is good depends entirely on your gross margin, which is why the break-even calculation below matters more than any benchmark quoted online. Judge a campaign by profit after costs, and use ROAS as the quick ratio that tells you whether you are above or below your own break-even line.',
       },
       {
         heading: '2. The ROAS Formula & Break-Even ROAS',
@@ -180,6 +208,14 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           'Track blended Marketing Efficiency Ratio (MER = Total Store Revenue / Total Ad Spend) to capture cross-channel organic lift.',
           'Consider customer lifetime value (LTV): brands with high repeat purchase rates can often sustain lower first-order ROAS.',
         ],
+      },
+      {
+        heading: '5. Worked Example: Returns and Fees Change the Answer',
+        content: 'Start with the campaign above: $2,000 of ad spend, $8,000 of attributed revenue, 4.0x ROAS, and product cost at 40% of revenue, or $3,200. Profit before other costs is $8,000 - $2,000 - $3,200 = $2,800. Now suppose 10% of orders are returned and refunded, and the returned goods go back into stock. Real revenue is $7,200, real ROAS is 3.6x, product cost on kept orders is $2,880, and profit falls to $2,320. Nothing about the ads changed; the platform simply never saw the refunds. Add payment fees of roughly 3% on the kept revenue, about $216, and profit is closer to $2,104. This is why experienced advertisers reconcile platform ROAS against actual store revenue and refunds each week. The ratio is a steering signal, not the bank statement, and small leaks between attributed revenue and collected revenue compound at scale.',
+      },
+      {
+        heading: '6. Where ROAS Misleads',
+        content: 'Attribution is the first trap: each platform credits itself for sales it touched, so Meta, Google, and email can each claim the same order and their ROAS figures can sum to more revenue than the store took. The second trap is averaging ratios. A campaign at 6.0x on $100 of spend and another at 2.0x on $1,900 do not average to 4.0x; combined revenue is $4,400 on $2,000, a true ROAS of 2.2x. Always divide total revenue by total spend. Third, chasing a higher ROAS target can shrink profit: raising the target makes bidding systems buy only the easiest conversions, so the ratio improves while total orders and total profit fall. Finally, ROAS ignores repeat purchases. A first order at break-even can be sensible if customers reliably reorder without ads, but that claim needs cohort data, not hope. Watch ROAS beside blended revenue, refund rate, and profit dollars, and it stays an honest tool.',
       },
     ],
   },
@@ -431,6 +467,12 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     heroImageAlt: 'Desk calculator and loan schedule paperwork illustrating monthly EMI amortization math',
     relatedToolIds: ['calc-loan-emi', 'calc-compound'],
     relatedArticleSlugs: ['compound-interest-explained', 'how-to-calculate-break-even'],
+    lastReviewedDate: '31 December 2026',
+    sources: [
+      { label: 'CFPB: How does paying down a mortgage work?', url: 'https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/' },
+      { label: 'CFPB: Principal and interest vs total monthly payment', url: 'https://www.consumerfinance.gov/ask-cfpb/on-a-mortgage-whats-the-difference-between-my-principal-and-interest-payment-and-my-total-monthly-payment-en-1941/' },
+      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
+    ],
     faqs: [
       {
         q: 'Why is early loan amortization heavily weighted toward interest?',
@@ -440,11 +482,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         q: 'How much interest does one extra annual payment save on a 30-year mortgage?',
         a: 'Making one additional monthly payment per year (or paying 1/12th extra toward principal each month) can often shorten a 30-year fixed loan by roughly 4 to 6 years and save tens of thousands in lifetime interest, though exact savings vary with your interest rate, loan size, and prepayment terms.',
       },
+      {
+        q: 'Does the EMI include taxes and insurance?',
+        a: 'No. The EMI formula covers principal and interest only. Mortgage payments often add property taxes, homeowners insurance, and sometimes mortgage insurance through escrow, so the total monthly amount can be much higher than the EMI.',
+      },
     ],
     sections: [
       {
         heading: '1. What is an Amortized Loan?',
-        content: 'An amortized loan is a debt financing arrangement where the borrower repays the obligation through equal periodic installments (Equated Monthly Installments or EMIs). Each fixed payment consists of two components: interest charged on the remaining principal balance, and principal repayment that reduces the outstanding loan balance.',
+        content: 'Direct answer: an amortized loan is repaid in equal monthly installments, often called EMIs, and each installment splits into interest on the balance you still owe plus principal that reduces that balance. The payment stays fixed, but the split changes every month. Early on, the balance is large, so most of the payment is interest and the balance falls slowly. Later, the smaller balance generates less interest, so most of the same payment attacks principal and the balance falls quickly. On the $250,000 loan below at 6.5% over 30 years, the $1,580.17 payment starts as $1,354.17 of interest and only $226.00 of principal. By month 348 the split has flipped to $107.16 of interest and $1,473.01 of principal. Nothing about the lender changed; interest is simply charged each month on whatever balance remains.',
       },
       {
         heading: '2. The Mathematical EMI Formula',
@@ -473,6 +519,14 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
           'Compare total interest costs across loan terms: a 15-year fixed loan often carries a lower interest rate and can reduce total lifetime interest by over 50%–60% compared to a 30-year schedule (exact savings vary by rate).',
           'Always factor in closing costs, lender origination fees, property taxes, and insurance when evaluating true borrowing cost.',
         ],
+      },
+      {
+        heading: '5. What an Extra $200 a Month Actually Does',
+        content: 'Because interest is charged on the remaining balance, extra principal paid early removes interest from every later month. On the same $250,000 loan at 6.5%, paying $1,780.17 instead of $1,580.17, with the extra $200 applied to principal, clears the loan in about 265 months instead of 360, roughly 7 years and 11 months sooner. Total interest falls from about $318,861 to about $221,243, a saving of roughly $97,618. Two conditions decide whether you really get that saving. The extra money must be applied to principal, not treated as an early next payment, so confirm how your servicer applies it. And the comparison assumes no prepayment penalty and that you keep paying the higher amount every month. Even a smaller extra amount helps, but the honest check is total interest paid, not the comforting feeling of a lower balance.',
+      },
+      {
+        heading: '6. Where EMI Figures Mislead',
+        content: 'The EMI is principal and interest only. A mortgage payment usually also carries property taxes, homeowners insurance, and possibly mortgage insurance through escrow, so the amount leaving your account each month can be far above the EMI a calculator shows, and escrow amounts can rise even when the loan payment is fixed. Rate type matters too: the formula assumes a fixed rate for the whole term, while an adjustable-rate loan recalculates the payment when the rate changes. Comparing loans by monthly payment alone is the classic trap, because stretching the term lowers the payment while raising total interest, sometimes by six figures. Also check whether a quoted rate is the interest rate or the APR, which folds in certain fees and is meant for comparing offers, not for building the schedule. Judge a loan by total cost over the time you will actually keep it, including fees, taxes, and insurance, and the EMI becomes a useful number instead of a sales pitch.',
       },
     ],
   },
