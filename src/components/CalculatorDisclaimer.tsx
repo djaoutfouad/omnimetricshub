@@ -129,7 +129,7 @@ export const CalculatorDisclaimer: React.FC<Props> = ({ domain, className = '' }
       <div className="pt-2 border-t border-slate-200/70 text-[10.5px] text-slate-500 leading-normal pl-5 flex items-start gap-1.5">
         <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
         <span>
-          <strong>Owner review:</strong> Formulas and worked examples are checked by the site owner, Fouad D., against the published formula shown on each page. If you spot an error, please contact us so it can be corrected.
+          <strong>Owner review:</strong> Formulas and worked examples are checked by the site owner, Fouad Djaout, against the published formula shown on each page. If you spot an error, please contact us so it can be corrected.
         </span>
       </div>
     </div>

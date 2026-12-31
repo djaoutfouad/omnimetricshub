@@ -31,10 +31,10 @@ export const Footer: React.FC<Props> = ({
             <Mail className="w-3.5 h-3.5 text-emerald-400" />
             <span>Official Inquiries: </span>
             <a
-              href="mailto:omnimetricshub@gmail.com"
+              href="mailto:djaoutfouad19762321@gmail.com"
               className="text-emerald-400 hover:underline font-semibold"
             >
-              omnimetricshub@gmail.com
+              djaoutfouad19762321@gmail.com
             </a>
           </div>
         </div>
