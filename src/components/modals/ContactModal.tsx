@@ -9,7 +9,7 @@ interface Props {
 
 export const ContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const email = 'omnimetricshub@gmail.com';
+  const email = 'djaoutfouad19762321@gmail.com';
   const mailtoLink = `mailto:${email}?subject=OmniMetrics%20Hub%20Inquiry`;
 
   if (!isOpen) return null;
@@ -55,7 +55,7 @@ export const ContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
         <h3 className="font-extrabold text-xl text-slate-900 mb-1">Get in Touch</h3>
         <p className="text-xs text-slate-600 mb-5 leading-relaxed">
-          Questions about a formula, a calculator, or advertising? Email Fouad D., who runs this site.
+          Questions about a formula, a calculator, or advertising? Email Fouad Djaout, who runs this site.
         </p>
 
         <div className="space-y-3 text-xs mb-6">
@@ -83,7 +83,7 @@ export const ContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
             <span className="font-bold text-slate-700 block">Who replies:</span>
             <p className="text-slate-600 text-[11px] leading-relaxed">
-              Fouad D. reads messages himself, so response times can vary.
+              Fouad Djaout reads messages himself, so response times can vary.
             </p>
           </div>
         </div>

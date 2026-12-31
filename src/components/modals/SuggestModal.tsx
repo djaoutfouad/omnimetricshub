@@ -26,7 +26,7 @@ export const SuggestModal: React.FC<Props> = ({ isOpen, onClose }) => {
     e.preventDefault();
     const subject = encodeURIComponent(`Calculator suggestion: ${name}`);
     const body = encodeURIComponent(`Category: ${category}\n\n${description}`);
-    window.location.href = `mailto:omnimetricshub@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:djaoutfouad19762321@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
     setTimeout(() => {
       onClose();
@@ -56,7 +56,7 @@ export const SuggestModal: React.FC<Props> = ({ isOpen, onClose }) => {
         </div>
         <h3 className="font-extrabold text-lg text-slate-900 mb-1">Suggest a Calculator</h3>
         <p className="text-xs text-slate-600 mb-4">
-          Need a specific financial formula or custom industry metric? Send the idea by email to Fouad D.
+          Need a specific financial formula or custom industry metric? Send the idea by email to Fouad Djaout
         </p>
 
         {submitted ? (

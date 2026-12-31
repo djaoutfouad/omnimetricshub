@@ -66,7 +66,7 @@ export const ArticleModal: React.FC<Props> = ({ article, onClose }) => {
           {article.title}
         </h2>
         <p className="text-[11px] text-slate-500 mb-4">
-          By <span className="font-bold text-slate-700">Fouad D., Founder &amp; Editor</span>
+          By <span className="font-bold text-slate-700">Fouad Djaout, Founder &amp; Editor</span>
         </p>
 
         {article.heroImageUrl && (
