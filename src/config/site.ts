@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
   name: 'OmniMetrics Hub',
   siteUrl: SITE_URL,
   logoUrl: `${SITE_URL}/assets/images/logo.png`,
-  contactEmail: 'omnimetricshub@gmail.com',
+  contactEmail: 'djaoutfouad19762321@gmail.com',
   defaultOgImage: `${SITE_URL}/assets/images/og-image.png`,
   emailjs: {
     serviceId: 'service_qfoy2xa',
