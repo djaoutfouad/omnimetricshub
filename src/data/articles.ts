@@ -1736,9 +1736,8 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
             "Reprice when freight, duty or exchange rates move materially."
         ]
     }
-]
-
-}
+  ]
+},
 {
   "id": "article-26",
   "slug": "late-payment-interest-2000-invoice",
@@ -2018,10 +2017,9 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
             "Direct overpayments to principal and confirm they are applied at once."
         ]
     }
-]
-
-}
-{
+  ]
+},
+  {
   "id": "article-29",
   "slug": "conversion-rate-cpa-example",
   "title": "Conversion Rate and CPA: 10,000 Visitors, 250 Sales",
@@ -2302,8 +2300,7 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         ]
     }
 ]
-
-}
+  },
   {
     id: 'article-32',
     slug: 'discount-25-percent-off-120',
