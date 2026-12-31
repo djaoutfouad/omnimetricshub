@@ -118,7 +118,7 @@ export const GuidePage: React.FC = () => {
     },
     author: {
       '@type': 'Person',
-      name: 'Fouad D.',
+      name: 'Fouad Djaout',
       jobTitle: 'Founder & Editor',
       url: `${SITE_URL}/about/`,
     },
@@ -219,7 +219,7 @@ export const GuidePage: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-y border-slate-200/80 py-3">
             <div>
-              <span className="font-bold text-slate-700">By Fouad D., Founder &amp; Editor</span>
+              <span className="font-bold text-slate-700">By Fouad Djaout, Founder &amp; Editor</span>
             </div>
             {article.publishedDate && (
               <div>

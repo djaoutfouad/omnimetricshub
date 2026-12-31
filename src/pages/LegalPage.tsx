@@ -459,7 +459,7 @@ export const LegalPage: React.FC = () => {
               <section className="space-y-3 pt-4 border-t border-slate-100">
                 <h2 className="text-base font-extrabold text-slate-900">4. Editorial & Formula Inquiries</h2>
                 <p>
-                  We are committed to mathematical accuracy and transparency. If you identify a formula edge case, typographical issue, or have a suggestion for improving our documentation, please contact Fouad D. at:{' '}
+                  We are committed to mathematical accuracy and transparency. If you identify a formula edge case, typographical issue, or have a suggestion for improving our documentation, please contact Fouad Djaout at:{' '}
                   <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-emerald-600 font-semibold underline">
                     {SITE_CONFIG.contactEmail}
                   </a>
