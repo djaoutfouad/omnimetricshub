@@ -1091,8 +1091,17 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     relatedToolIds: ['calc-fees', 'calc-margin'],
     relatedArticleSlugs: ['paypal-vs-stripe-fees-on-500', 'payment-gateway-fees-compared'],
     publishedDate: '21 December 2026',
-    lastReviewedDate: '21 December 2026',
-    sources: [{ label: 'Stripe official pricing (US), checked 20 December 2026', url: 'https://stripe.com/pricing' }],
+    lastReviewedDate: '1 January 2027',
+    sources: [
+  {
+    "label": "Stripe official pricing (US), checked 1 January 2027",
+    "url": "https://stripe.com/payments/pricing"
+  },
+  {
+    "label": "OmniMetrics Hub methodology and formula checks",
+    "url": "https://omnimetricshub.com/methodology/"
+  }
+],
     disclaimer: 'Fees checked against Stripe published US pricing on 20 December 2026. This page is general information, not financial advice.',
     faqs: [
       { q: 'How much does Stripe take from $1,000?', a: 'On standard US online domestic card pricing of 2.9% + $0.30, Stripe takes $29.30 and you keep $970.70.' },
@@ -1100,12 +1109,92 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       { q: 'Why is the effective rate higher on small payments?', a: 'The fixed $0.30 is a larger share of a small payment: it makes the effective rate 5.9% on $10 but 2.93% on $1,000.' },
     ],
     sections: [
-      { heading: 'Short answer', content: 'On standard US pricing for an online domestic card payment, Stripe takes $29.30 from a $1,000 payment, and you keep $970.70.\n\nThat is 2.9% of $1,000 ($29.00) plus the fixed $0.30 per successful transaction. Use our Payment Gateway Fees Calculator at /tools/payment-gateway-fees/ to work out your own amount.' },
-      { heading: 'The fee at common amounts', content: 'Notice the fixed $0.30 hurts small payments most: on $10 the effective rate is 5.9%, while on $1,000 it is 2.93%.', table: { headers: ['Customer pays', 'Stripe fee (2.9% + $0.30)', 'You keep'], rows: [['$10','$0.59','$9.41'],['$50','$1.75','$48.25'],['$100','$3.20','$96.80'],['$250','$7.55','$242.45'],['$500','$14.80','$485.20'],['$1,000','$29.30','$970.70'],['$2,500','$72.80','$2,427.20'],['$5,000','$145.30','$4,854.70']] } },
-      { heading: 'Want to receive exactly $1,000?', content: 'Charge $1,030.18. The formula is (amount you want + $0.30) divided by 0.971. For exactly $100 in your account, charge $103.30.\n\nBefore adding the fee on top of your price, check the card-network rules and your local law — surcharging is restricted in some places. Many sellers simply build the fee into their price instead.', formula: 'Charge amount = (Amount you want to keep + $0.30) / 0.971' },
-      { heading: 'When the fee is higher', content: 'The 2.9% + $0.30 rate is Stripe standard US pricing for online payments with a domestic card. It goes up when the card is international (+1.5%), currency conversion is needed (+1%), or the card number is entered manually (+0.5%). Rates differ by country and by payment method, so check your own Stripe pricing page before quoting a client.', bulletPoints: ['International card: +1.5%', 'Currency conversion: +1%', 'Manually entered card: +0.5%'] },
-      { heading: 'Work out your own amount', content: 'Use the free Payment Gateway Fees Calculator on OmniMetrics Hub: enter the amount, pick the gateway, and see the fee and what you actually keep — including the amount to charge if you want an exact payout. No sign-up.' },
-    ],
+  {
+    "heading": "Short answer: $29.30 taken, $970.70 kept",
+    "content": "On standard US pricing for an online payment made with a domestic card, Stripe takes $29.30 from a $1,000 payment and you keep $970.70. The fee has two parts that behave very differently. The percentage part is 2.9% of $1,000, which is $29.00, and it grows in proportion to the payment. The fixed part is $0.30 for the successful transaction, whether the customer pays $10 or $10,000. Add them together and the total fee is $29.30, an effective rate of 2.93% on this amount. That word \"effective\" matters, because the headline 2.9% is never quite what you pay: the fixed $0.30 always pushes the real rate a little above it, and on small payments it pushes it a lot. Everything below uses this standard US rate in USD; your country, payment method, and card type can change the numbers, so treat this page as a worked example you can re-run with your own rate in our Payment Gateway Fees Calculator at /tools/payment-gateway-fees/."
+  },
+  {
+    "heading": "Why the same revenue can cost different fees",
+    "content": "Because the $0.30 is charged per transaction, how you split revenue into payments changes what you pay. Imagine two sellers who each take $10,000 in a month. The first sells ten items at $1,000: each fee is $29.30, so total fees are $293.00. The second sells forty items at $250: each fee is 2.9% of $250 plus $0.30, which is $7.25 + $0.30 = $7.55, so total fees are 40 x $7.55 = $302.00. Same revenue, same percentage rate, but the second seller pays $9.00 more, purely because the fixed fee was charged forty times instead of ten. Push it further and the effect grows: at $10 per sale the fee is $0.59, an effective rate of 5.9%, so a thousand $10 sales would cost $590 in fees on the same $10,000. This is why low-priced digital products, donations, and pay-per-article models feel payment fees so sharply, and why bundling small items, setting a minimum order, or selling a monthly plan instead of single small charges can be worth more than negotiating the percentage.",
+    "table": {
+      "headers": [
+        "Customer pays",
+        "Stripe fee (2.9% + $0.30)",
+        "You keep",
+        "Effective rate"
+      ],
+      "rows": [
+        [
+          "$10",
+          "$0.59",
+          "$9.41",
+          "5.90%"
+        ],
+        [
+          "$50",
+          "$1.75",
+          "$48.25",
+          "3.50%"
+        ],
+        [
+          "$100",
+          "$3.20",
+          "$96.80",
+          "3.20%"
+        ],
+        [
+          "$250",
+          "$7.55",
+          "$242.45",
+          "3.02%"
+        ],
+        [
+          "$500",
+          "$14.80",
+          "$485.20",
+          "2.96%"
+        ],
+        [
+          "$1,000",
+          "$29.30",
+          "$970.70",
+          "2.93%"
+        ],
+        [
+          "$2,500",
+          "$72.80",
+          "$2,427.20",
+          "2.91%"
+        ],
+        [
+          "$5,000",
+          "$145.30",
+          "$4,854.70",
+          "2.91%"
+        ]
+      ]
+    }
+  },
+  {
+    "heading": "Charging so exactly $1,000 lands in your account",
+    "content": "Sometimes the question runs backwards: you have agreed a $1,000 fee and want $1,000 to arrive, not $970.70. Adding 2.9% on top does not work, because Stripe then charges 2.9% of the larger amount too. The correct method is the gross-up formula below: add the fixed fee to what you want to keep, then divide by one minus the percentage rate. For $1,000 that is ($1,000 + $0.30) / 0.971 = $1,030.18. Check it forwards: 2.9% of $1,030.18 is $29.88 (rounded), plus $0.30 gives a fee of $30.18, and $1,030.18 - $30.18 = $1,000.00 exactly. The same formula at $100 gives ($100 + $0.30) / 0.971 = $103.30. Before passing fees to a customer this way, check card-network rules and your local law, because surcharging is restricted in some places and for some payment methods. Many sellers avoid the issue by building a fee allowance into their normal prices, which spreads the cost across all orders instead of singling out card payers.",
+    "formula": "Charge amount = (Amount you want to keep + $0.30) / 0.971\nExample: ($1,000 + $0.30) / 0.971 = $1,030.18"
+  },
+  {
+    "heading": "When $1,000 costs more than $29.30",
+    "content": "The $29.30 figure assumes a domestic card paid online. Stripe standard US pricing adds percentage points in three common situations, and they can stack. A manually entered card number adds 0.5%, so the rate becomes 3.4% + $0.30 and the fee on $1,000 rises to $34.30. An international card adds 1.5%, taking the fee to 4.4% + $0.30 = $44.30. If currency conversion is also required, another 1% applies: an international card with conversion is charged 2.9% + 1.5% + 1% = 5.4%, plus $0.30, which is $54.30 on $1,000, leaving you $945.70. That is $25.00 more than the domestic case, so a freelancer with mostly overseas clients should budget on the higher figure, not the headline. Other Stripe products have their own pricing too, including in-person payments and bank debits, which can be cheaper for large invoices. The practical habit is simple: look at your last month of actual fees divided by actual volume, and use that blended rate for pricing decisions instead of the advertised one.",
+    "bulletPoints": [
+      "Domestic card online: 2.9% + $0.30, so $29.30 on $1,000.",
+      "Manually entered card: +0.5%, so $34.30 on $1,000.",
+      "International card: +1.5%, so $44.30 on $1,000.",
+      "International card with currency conversion: +2.5% in total, so $54.30 on $1,000."
+    ]
+  },
+  {
+    "heading": "What to do with this number",
+    "content": "A fee only matters against your margin. If the $1,000 sale carried $400 of gross profit, the $29.30 fee takes 7.3% of that profit; if gross profit was only $100, the same fee takes 29.3% of it, which can turn a thin-margin order into a loss once shipping, returns, or ad spend are added. So quote prices from the amount you keep, not the amount the customer pays: decide the net you need, gross it up with the formula above or with the calculator, and check the result still looks like a price customers will accept. Revisit the arithmetic whenever your average order value changes, because a rate that is painless at $1,000 is heavy at $25, where the fee is $1.03 and the effective rate is 4.1%. Rates also change over time and differ by country, so confirm the current schedule on Stripe official pricing page before you put a fee figure in a contract or a price list."
+  }
+],
   },
   {
     id: 'article-18',
@@ -2172,7 +2261,21 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "conversion-rate-cpa-example"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "1 January 2027",
+    "sources": [
+  {
+    "label": "U.S. SBA Ascent: Marketing 101 \u2014 customer lifetime value and acquisition cost",
+    "url": "http://ascent.sba.gov/73/88/68ba5503452eb8bf33a47647e5ac/marketing-marketing-101-marketing-101-a-guide-to-winning-customers-pdf.pdf"
+  },
+  {
+    "label": "SBA: Glossary of business financial terms (gross profit margin)",
+    "url": "https://www.sba.gov/document/support-glossary-business-financial-terms/"
+  },
+  {
+    "label": "OmniMetrics Hub methodology and formula checks",
+    "url": "https://omnimetricshub.com/methodology/"
+  }
+],
   "disclaimer": "Worked examples in USD.",
   "faqs": [
     {
@@ -2189,53 +2292,68 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     }
   ],
   "sections": [
-    {
-      "heading": "Direct answer",
-      "content": "Customer lifetime value should be measured in gross profit, not revenue. Take a customer who spends $60 per order, orders 4 times a year, stays 3 years, and buys at a 40% gross margin. Lifetime revenue is $60 x 4 x 3 = $720, but lifetime gross profit is $720 x 40% = $288. That $288 is the ceiling on what acquiring this customer can cost before you lose money, and a sensible business stays far below the ceiling. Our customer LTV calculator at /tools/customer-ltv/ runs your own inputs."
-    },
-    {
-      "heading": "The formula",
-      "content": "Each input is an average, so LTV is a planning number, not a promise about any individual customer.",
-      "formula": "LTV (gross profit) = Average Order x Orders per Year x Years x Gross Margin",
-      "table": {
-        "headers": [
-          "Customer type",
-          "Lifetime revenue",
-          "LTV at 40% margin"
+  {
+    "heading": "Direct answer: $720 of revenue, $288 of value",
+    "content": "Customer lifetime value (LTV) should be measured in gross profit, not revenue, because only profit can pay for advertising, wages, and rent. Take a customer who spends $60 per order, orders 4 times a year, stays for 3 years, and buys products with a 40% gross margin. Lifetime revenue is $60 x 4 x 3 = $720. Lifetime gross profit is $720 x 40% = $288. That $288 is the absolute ceiling on what acquiring this customer could cost before the relationship loses money, and a sensible business stays far below the ceiling because overhead still has to be paid from it. The U.S. Small Business Administration teaches the same structure in its Marketing 101 worksheet: amount paid per period multiplied by how long the customer stays, then compared against what it cost to win that customer. Our customer LTV calculator at /tools/customer-ltv/ runs the same arithmetic with your own inputs."
+  },
+  {
+    "heading": "The four inputs, and which one moves the answer most",
+    "content": "LTV here is average order value multiplied by orders per year, multiplied by years retained, multiplied by gross margin. Each input is an average across many customers, so the result is a planning number, not a promise about any individual. The table shows how sensitive the answer is. Halving how often the customer orders and how long they stay cuts LTV from $288 to $96, a two-thirds drop, while raising the average order from $60 to $90 lifts it to $432. Retention is usually the cheapest lever of the four: keeping a customer a fourth year adds another $96 of gross profit ($60 x 4 x 40%) with no new acquisition spend, whereas replacing that customer means paying the full acquisition cost again. Margin matters just as much and is the input people most often overstate, by using revenue in place of profit or by forgetting shipping subsidies, payment fees, and returns inside unit cost.",
+    "formula": "LTV (gross profit) = Average Order x Orders per Year x Years Retained x Gross Margin\nExample: $60 x 4 x 3 x 40% = $288",
+    "table": {
+      "headers": [
+        "Customer pattern",
+        "Lifetime revenue",
+        "LTV at 40% margin"
+      ],
+      "rows": [
+        [
+          "$60 x 4/year x 3 years",
+          "$720",
+          "$288"
         ],
-        "rows": [
-          [
-            "$60 x 4/year x 3 years",
-            "$720",
-            "$288"
-          ],
-          [
-            "$60 x 2/year x 2 years",
-            "$240",
-            "$96"
-          ],
-          [
-            "$90 x 4/year x 3 years",
-            "$1,080",
-            "$432"
-          ]
+        [
+          "$60 x 2/year x 2 years",
+          "$240",
+          "$96"
+        ],
+        [
+          "$60 x 4/year x 4 years",
+          "$960",
+          "$384"
+        ],
+        [
+          "$90 x 4/year x 3 years",
+          "$1,080",
+          "$432"
+        ],
+        [
+          "$60 x 4/year x 3 years at 25% margin",
+          "$720",
+          "$180"
         ]
-      }
-    },
-    {
-      "heading": "Worked example",
-      "content": "Suppose acquiring a customer costs $50 in ads. Against an LTV of $288, the ratio is 5.76 to 1, leaving room for overhead and profit. If acquisition cost rises to $150, the ratio falls to 1.92 to 1 and the same customer barely covers overhead. Notice the levers: raising average order value, order frequency, retention or margin all lift LTV, and retention is often cheapest because existing customers need no acquisition spend. A small improvement in years retained beats a large discount to win new buyers who leave quickly."
-    },
-    {
-      "heading": "Using LTV well",
-      "content": "Segment customers before averaging; a few heavy buyers can hide many one-time purchasers. Revisit LTV as cohorts age, and never spend against revenue-based LTV as if it were profit.",
-      "bulletPoints": [
-        "Measure LTV in gross profit.",
-        "Retention lifts LTV without ad spend.",
-        "Watch cohort behavior, not only averages."
       ]
     }
-  ]
+  },
+  {
+    "heading": "Payback: how long until the customer earns back their cost",
+    "content": "LTV alone does not tell you whether you can afford the wait. This customer produces $60 x 40% = $24 of gross profit per order and $96 per year. If acquiring them cost $50 in advertising, the payback period is $50 / $96 of a year, about 6.3 months, and the LTV-to-acquisition-cost ratio is $288 / $50 = 5.8 to 1, comfortable room for overhead. If acquisition cost rises to $150, payback stretches to $150 / $96 = 1.56 years and the ratio falls to 1.9 to 1; the customer is still profitable over three years, but your cash is tied up far longer and a customer who leaves after year one, having produced only $96, loses you $54. That is why two businesses with the same LTV can face very different risk: the one with faster payback survives churn, the slow one is betting on retention it has not yet proved. A common rule of thumb is to want LTV at least three times acquisition cost, but the right target depends on your cash cycle and how certain the repeat orders are."
+  },
+  {
+    "heading": "The average customer does not exist: segment before you spend",
+    "content": "A single blended LTV hides the mix underneath it. Suppose 80% of your buyers purchase once and never return: each is worth $60 x 40% = $24. The other 20% behave like the loyal customer above and are worth $288. Blended LTV is 0.8 x $24 + 0.2 x $288 = $19.20 + $57.60 = $76.80, nowhere near $288. If you set your advertising bids from the loyal figure, you will happily pay $100 to acquire customers who are worth $76.80 on average and lose money on every campaign while the dashboard still looks healthy. The fix is to calculate LTV by cohort and by channel: customers from search, from a discount promotion, and from referrals often retain very differently. Track each group as it ages, replace assumed years retained with observed repeat rates, and only raise acquisition spending on segments whose measured LTV, not hoped-for LTV, supports it. Early readings are noisy, so judge cohorts on enough customers and enough months before acting."
+  },
+  {
+    "heading": "Common LTV mistakes",
+    "content": "Four errors recur. First, using revenue instead of gross profit, which in this example inflates value from $288 to $720 and justifies acquisition spending that can never be recovered. Second, counting future years at full value with no allowance for churn, refunds, or the time value of money; a dollar of profit in year three is worth less than a dollar today, especially for a small business short of cash. Third, treating LTV as fixed when it is an estimate that should fall or rise as real cohort data arrives. Fourth, spending to the ceiling: LTV is the break-even limit before overhead, not a budget, so acquisition cost must leave room for support, software, premises, and your own pay. Used carefully, LTV answers one question well: how much can we afford to pay, and how long can we afford to wait, to win a customer like this? Answer it by segment, in gross profit, with observed retention, and the number becomes a guardrail instead of a guess.",
+    "bulletPoints": [
+      "Measure LTV in gross profit: $288 here, not $720 of revenue.",
+      "Check payback time, not only the LTV ratio: $50 back in about 6.3 months, $150 in about 1.56 years.",
+      "Segment by cohort and channel; blended LTV in the mix example is $76.80.",
+      "Never spend up to the LTV ceiling; overhead still has to be paid from it."
+    ]
+  }
+]
 },
 {
   "id": "article-31",
@@ -3617,13 +3735,17 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       "annualized-roi-vs-total-roi"
     ],
     "publishedDate": "21 December 2026",
-    "lastReviewedDate": "21 December 2026",
+    "lastReviewedDate": "1 January 2027",
     "sources": [
-      {
-        "label": "OmniMetrics Hub methodology and formula checks",
-        "url": "https://omnimetricshub.com/methodology/"
-      }
-    ],
+  {
+    "label": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "url": "https://www.investor.gov/"
+  },
+  {
+    "label": "OmniMetrics Hub methodology and formula checks",
+    "url": "https://omnimetricshub.com/methodology/"
+  }
+],
     "disclaimer": "Worked example in USD before tax. ROI shown is total return over the holding period, not annualized.",
     "faqs": [
       {
@@ -3640,63 +3762,74 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       }
     ],
     "sections": [
-      {
-        "heading": "Direct answer",
-        "content": "Buying an asset for $5,000 and selling it for $6,500 looks like a 30% return. After a $50 buying fee and a $100 selling fee, the honest figure is 26.7%: total cash invested is $5,050, net proceeds are $6,400, the gain is $1,350, and $1,350 / $5,050 = 26.7%. Fees cost 3.3 percentage points of return. The ROI calculator at /tools/roi-calculator/ includes fees in both the gain and the amount invested."
-      },
-      {
-        "heading": "The formula",
-        "content": "Return on investment divides net gain by total cash committed. Fees enter twice: buying fees raise the denominator, selling fees lower the numerator. Ignoring either flatters the result.",
-        "formula": "ROI = (Net Proceeds - Total Cash Invested) / Total Cash Invested x 100\nROI = ($6,400 - $5,050) / $5,050 x 100 = 26.7%",
-        "table": {
-          "headers": [
-            "Selling price",
-            "Net proceeds (after $100 fee)",
-            "Net gain (on $5,050 in)",
-            "ROI after fees"
-          ],
-          "rows": [
-            [
-              "$5,500",
-              "$5,400",
-              "$350",
-              "6.9%"
-            ],
-            [
-              "$6,000",
-              "$5,900",
-              "$850",
-              "16.8%"
-            ],
-            [
-              "$6,500",
-              "$6,400",
-              "$1,350",
-              "26.7%"
-            ],
-            [
-              "$7,000",
-              "$6,900",
-              "$1,850",
-              "36.6%"
-            ]
-          ]
-        }
-      },
-      {
-        "heading": "Worked example",
-        "content": "A reseller buys equipment for $5,000, pays $50 in platform and payment fees to acquire it, and later sells it for $6,500 with a $100 selling fee. Cash out: $5,050. Cash back: $6,400. Gain: $1,350. ROI: 26.7%. The break-even selling price is not $5,000 but $5,150 — the $5,050 invested plus the $100 selling fee — so any sale below $5,150 loses money even though it is above the purchase price."
-      },
-      {
-        "heading": "Comparing investments fairly",
-        "content": "Always compare ROI after fees, and annualize when holding periods differ: 26.7% in one year beats 26.7% in three. Small percentage fees matter most on frequent trades, where they compound against you. If the sale runs through a payment processor, the payment gateway fees calculator at /tools/payment-gateway-fees/ sizes that cost before you commit.",
-        "bulletPoints": [
-          "$5,000 to $6,500 with $150 fees: 26.7% ROI, not 30%.",
-          "Break-even sale price here is $5,150, not $5,000.",
-          "Annualize ROI before comparing different timeframes."
+  {
+    "heading": "Direct answer: 26.7%, not the headline 30%",
+    "content": "Buying an asset for $5,000 and selling it for $6,500 looks like a 30% return: $1,500 of gain on $5,000. That headline ignores the cost of doing the deal. Add a $50 buying fee and a $100 selling fee, the kind of platform, commission, payment, or shipping charges that attach to real transactions, and the honest figure is 26.7%. Total cash invested is $5,000 + $50 = $5,050. Net proceeds are $6,500 - $100 = $6,400. The gain is $6,400 - $5,050 = $1,350, and $1,350 / $5,050 = 26.7%. Fees have taken 3.3 percentage points of return, about a ninth of the headline gain, on a deal most people would describe as low-fee. This page is a worked example in USD before tax; the ROI calculator at /tools/roi-calculator/ includes fees in both the gain and the amount invested so you can run your own figures."
+  },
+  {
+    "heading": "Where fees enter the formula",
+    "content": "Return on investment divides net gain by total cash committed, and fees enter twice, which is why they are so easy to undercount. Buying fees raise the denominator, because the cash you truly parted with is $5,050, not $5,000. Selling fees lower the numerator, because the cash that comes back is $6,400, not $6,500. Ignore both and you get 30%; include only one side and you still flatter the result, getting $1,400 / $5,050 = 27.7% if you forget the selling fee, or $1,350 / $5,000 = 27.0% if you forget the buying fee in the denominator. Some people define the denominator as purchase price alone, which is a defensible convention for comparing assets, but then the figure must be labelled that way and used consistently. What is not defensible is mixing conventions between deals, because the deal with the bigger fees will always look better than it is. Pick total cash in as the denominator, state it, and apply it everywhere.",
+    "formula": "ROI = (Net Proceeds - Total Cash Invested) / Total Cash Invested x 100\nROI = ($6,400 - $5,050) / $5,050 x 100 = 26.7%"
+  },
+  {
+    "heading": "The break-even sale price is $5,150, not $5,000",
+    "content": "Fees also move your break-even point, the sale price at which you neither gain nor lose. Here it is not the $5,000 purchase price but $5,150: the $5,050 total cash invested plus the $100 selling fee. Sell at $5,100, a price above what you paid, and you still lose $50. The table extends the same deal across sale prices so you can see the fee drag at each level. At a $5,500 sale the headline gain is 10%, but after fees ROI is only 6.9%; the $150 of fees consumes nearly a third of the $500 headline gain. At $7,000 the same $150 is a much smaller share and ROI reaches 36.6% against a 40% headline. The lesson generalises: fixed and percentage fees hurt small gains and small deals most, so the smaller your expected edge, the more precisely you need to know your costs before committing.",
+    "table": {
+      "headers": [
+        "Selling price",
+        "Net proceeds (after $100 fee)",
+        "Net gain (on $5,050 in)",
+        "ROI after fees"
+      ],
+      "rows": [
+        [
+          "$5,150",
+          "$5,050",
+          "$0",
+          "0.0%"
+        ],
+        [
+          "$5,500",
+          "$5,400",
+          "$350",
+          "6.9%"
+        ],
+        [
+          "$6,000",
+          "$5,900",
+          "$850",
+          "16.8%"
+        ],
+        [
+          "$6,500",
+          "$6,400",
+          "$1,350",
+          "26.7%"
+        ],
+        [
+          "$7,000",
+          "$6,900",
+          "$1,850",
+          "36.6%"
         ]
-      }
+      ]
+    }
+  },
+  {
+    "heading": "Time changes what 26.7% means",
+    "content": "ROI says nothing about how long the money was tied up, so the same 26.7% can be excellent or mediocre. Earned in six months, it annualises to (1.267 x 1.267) - 1, about 60.6% a year. Earned over three years, it annualises to the cube root of 1.267 minus one, about 8.2% a year, closer to a steady market return than a triumph. Annualising is not about boasting; it is how you compare a quick resale against leaving money in a savings account or a fund, and how you notice that a slow deal quietly underperformed. It also interacts with fees: frequent trading repeats the fee drag. If each round trip costs about 2% in combined buying and selling fees, twelve round trips in a year leave roughly 0.98 multiplied by itself twelve times, about 78.5% of your capital before any gains, a 21.5% headwind your picks must first overcome. Fewer, larger, well-chosen deals usually beat constant activity once fees are counted honestly."
+  },
+  {
+    "heading": "A fee checklist before you call it profit",
+    "content": "Before recording any ROI, list every cash amount that left your pocket because of the investment: buying and selling commissions, platform or marketplace fees, payment processing charges, shipping in both directions, insurance, storage, repairs or preparation, and interest if you borrowed to buy. If the sale runs through a card processor, size that cost first with the payment gateway fees calculator at /tools/payment-gateway-fees/, because a percentage fee on the full sale price can dwarf a flat commission. Then decide how you will treat tax: this example is before tax, and comparing a pre-tax ROI against an after-tax alternative misleads in the same way as ignoring fees. Finally, record the dates alongside the amounts so annualised return can be computed later from facts rather than memory. An ROI figure with fees, dates, and a stated denominator can be compared across deals, years, and asset types; a headline percentage cannot.",
+    "bulletPoints": [
+      "$5,000 to $6,500 with $150 of fees: 26.7% ROI, not 30%.",
+      "Break-even sale price here is $5,150, not $5,000.",
+      "Annualise before comparing: 26.7% is about 60.6% a year over six months, about 8.2% a year over three years.",
+      "Count every fee on both sides, and state whether the figure is before or after tax."
     ]
+  }
+]
   },
   {
     "id": "article-53",
