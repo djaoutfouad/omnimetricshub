@@ -1457,7 +1457,13 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "50-percent-markup-not-50-percent-margin"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "1 January 2027",
+  "sources": [
+    {"label": "SBA: Break-even point and contribution margin", "url": "https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point"},
+    {"label": "SBA: Glossary of business financial terms", "url": "https://www.sba.gov/document/support-glossary-business-financial-terms/"},
+    {"label": "OmniMetrics Hub methodology and formula checks", "url": "https://omnimetricshub.com/methodology/"},
+  ],
+
   "disclaimer": "Worked examples in USD.",
   "faqs": [
     {
@@ -1529,7 +1535,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         "Round units up; you cannot sell part of a unit.",
         "Fixed costs step up when you hire or expand."
       ]
-    }
+    },
+    {
+      "heading": "What changes the answer fastest",
+      "content": "Contribution is the lever to watch, because small changes there move the unit target a lot. Run a 10% promotion on the $50 product and the price falls to $45 while variable cost stays $30, so contribution drops from $20 to $15 and break-even jumps from 250 to 334 units, a third more sales for the same fixed costs. Returns do similar damage quietly: if 5% of orders come back unsellable, effective contribution per shipped unit falls to about $19 and break-even rises to 264 units. Fixed costs are not perfectly fixed either. Hiring one part-time helper or taking a bigger unit can step monthly fixed costs from $5,000 to $6,500, and at $20 contribution the target becomes 325 units overnight. Before signing a lease or a hire, rerun the division with the new fixed figure and ask whether your realistic monthly volume clears it with room to spare, not exactly."
+    },
+    {
+      "heading": "Break-even is a floor, not a plan",
+      "content": "Covering fixed costs means operating profit of zero, and zero does not pay the owner, build a cash reserve, or absorb a bad month. If you want $2,000 of monthly operating profit on top of the $5,000 fixed costs, the target is ($5,000 + $2,000) / $20 = 350 units, or $17,500 of revenue. Cash timing is separate again: you may buy materials weeks before customers pay, so a month can be profitable on paper and still strain the bank account. Loan principal repayments and tax bills are real cash outflows that break-even does not include. Treat 250 units as the floor below which the business loses money, then set your actual sales target from the profit and cash buffer you need. That is the difference between surviving the month and building a business that can withstand a slow one."
+    },
   ]
 },
 {
@@ -1842,7 +1856,13 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "compound-interest-explained"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "1 January 2027",
+  "sources": [
+    {"label": "CFPB: How does compound interest work?", "url": "https://www.consumerfinance.gov/ask-cfpb/how-does-compound-interest-work-en-1683/"},
+    {"label": "Investor.gov (SEC): What is compound interest?", "url": "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest?campaign=home"},
+    {"label": "OmniMetrics Hub methodology and formula checks", "url": "https://omnimetricshub.com/methodology/"},
+  ],
+
   "disclaimer": "Illustration only, not investment advice; returns are not guaranteed.",
   "faqs": [
     {
@@ -1856,6 +1876,10 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     {
       "q": "Is 8% guaranteed?",
       "a": "No. It is an illustration; real returns vary and can be negative."
+    },
+    {
+      "q": "What if I start with $10,000 but cannot add $500 a month?",
+      "a": "Start with what you can sustain. Adding $250 a month in this example still reaches about $67,933 in ten years, and raising the contribution later is usually easier than restarting after stopping completely."
     }
   ],
   "sections": [
@@ -1904,7 +1928,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         "Automate contributions so they survive busy months.",
         "Keep fees low; they compound too."
       ]
-    }
+    },
+    {
+      "heading": "Five years, ten years, fifteen years",
+      "content": "Time changes this example more than any other input. Keep the same $10,000 start, $500 monthly contribution, and assumed 8% return compounded monthly, and after five years the balance is about $51,637, of which $40,000 was paid in. After ten years it is about $113,669 on $70,000 paid in. Stretch to fifteen years and it reaches about $206,088 on $100,000 paid in, meaning growth of roughly $106,088 has overtaken everything you deposited. Notice the shape: the second five years added about $62,000 and the third about $92,000, even though contributions were $30,000 in each block. That acceleration is compounding doing its work, and it is why starting earlier with a smaller monthly amount often beats starting later with a larger one."
+    },
+    {
+      "heading": "Test the rate before you trust the number",
+      "content": "The 8% assumption deserves as much scrutiny as the contribution. At a 5% return the ten-year result falls to about $94,111; at 11% it rises to about $138,391, with identical deposits. Fees matter the same way: a 1% annual drag that turns 8% into 7% leaves about $106,639 instead of $113,669, roughly $7,000 quietly removed. Inflation then decides what the balance buys. At 3% inflation, $113,669 in ten years has purchasing power of about $84,580 in today's money. None of this makes the projection useless. It makes it a comparison tool: use a range of rates, keep fees low, and judge the habit by whether it survives the pessimistic case, not by the rosiest balance a calculator can print."
+    },
   ]
 },
 {
@@ -2036,7 +2068,13 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "roas-3x-vs-4x-profit"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "1 January 2027",
+  "sources": [
+    {"label": "Google Ads Help: Understand your conversion tracking data", "url": "https://support.google.com/google-ads/answer/6270625"},
+    {"label": "Google Ads Help: Getting the data that you need", "url": "https://support.google.com/google-ads/answer/6238815?hl=en-GB"},
+    {"label": "OmniMetrics Hub methodology and formula checks", "url": "https://omnimetricshub.com/methodology/"},
+  ],
+
   "disclaimer": "Worked examples in USD.",
   "faqs": [
     {
@@ -2050,6 +2088,10 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     {
       "q": "What CPA can I afford?",
       "a": "Less than gross profit per order; at $32 gross profit, a $6 CPA leaves room for overhead."
+    },
+    {
+      "q": "Does a lower CPA always mean better advertising?",
+      "a": "Not always. Very cheap acquisitions can come from discount hunters, low-value orders, or remarketing to people who would have bought anyway. Compare CPA with gross profit, return rate, and repeat purchases before calling a campaign efficient."
     }
   ],
   "sections": [
@@ -2102,7 +2144,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         "Conversion gains multiply existing traffic.",
         "Avoid judging on tiny visitor counts."
       ]
-    }
+    },
+    {
+      "heading": "The click price hiding inside CPA",
+      "content": "CPA is not a separate mystery number; it is the click price divided by the conversion rate. In this example $1,500 bought 10,000 visitors, so each visitor cost $0.15, and $0.15 / 2.5% = $6.00 per sale. That relationship tells you where to intervene. If competition pushes the click price to $0.20 while conversion stays at 2.5%, CPA rises to $8.00 with no change on your website at all. If instead the click price holds at $0.15 and better product pages lift conversion to 3.0%, CPA falls to $5.00. Before raising budgets, work out which side moved: traffic getting more expensive, or visitors converting less often. The fix for expensive clicks is targeting, bids, and ad quality; the fix for weak conversion is the offer, price clarity, delivery terms, and checkout friction."
+    },
+    {
+      "heading": "Where the average misleads",
+      "content": "A single CPA hides at least four traps. First, returns: if 5% of the 250 orders come back, only about 238 sales stick and true CPA per kept order rises to roughly $6.32, before return shipping. Second, attribution: platforms count conversions inside their own windows, so the same sale can be claimed by two channels and blended CPA looks better than reality. Third, customer mix: a $6 CPA for a first order is different from $6 spent remarketing to people who would have bought anyway, and repeat buyers justify paying more than one order's gross profit. Fourth, small samples: with 40 visitors, one sale is a 2.5% rate and two sales is 5%, so early readings swing wildly. Judge CPA on kept orders, over enough volume, against gross profit per order, and split new from returning customers before deciding a campaign works."
+    },
   ]
 },
 {
