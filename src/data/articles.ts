@@ -1460,7 +1460,17 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "how-to-price-a-product"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "2 January 2027",
+  "sources": [
+    {
+      "label": "U.S. Small Business Administration: pricing guidance",
+      "url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances"
+    },
+    {
+      "label": "OmniMetrics Hub methodology and formula checks",
+      "url": "https://omnimetricshub.com/methodology/"
+    }
+  ],
   "disclaimer": "Worked examples in USD.",
   "faqs": [
     {
@@ -1525,6 +1535,19 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         "Markup is measured on cost.",
         "Margin is measured on price.",
         "For a positive profit, margin is the smaller percentage because it uses the larger base (price)."
+      ]
+    },
+    {
+      "heading": "A second example with fees included",
+      "content": "Markup and margin diverge further once selling fees enter the picture. Suppose the $60-cost product sells for $90 after a 50% markup, and the marketplace plus payment fees take 15% of the selling price, which is $13.50. Gross profit before fees was $30; after fees it is $16.50, and the true margin on the $90 price is $16.50 / $90 = 18.3%, not 33.3% and certainly not 50%. If you had priced for a real 50% margin at $120, fees at 15% would take $18, leaving $42 of profit and a 35% margin after fees. The lesson is to decide which margin you are targeting \u2014 before or after channel fees \u2014 and to run the calculator at /tools/profit-margin/ with the fee included, because a percentage quoted without its base and without its cost list is only half a number."
+    },
+    {
+      "heading": "Converting between the two without a calculator",
+      "content": "There is a fixed conversion you can memorize. Margin equals markup divided by one plus markup: a 50% markup gives 0.50 / 1.50 = 33.3% margin, and a 100% markup gives 1.00 / 2.00 = 50% margin. In reverse, markup equals margin divided by one minus margin: a 40% margin needs 0.40 / 0.60 = 66.7% markup, and a 60% margin needs 0.60 / 0.40 = 150% markup. Notice the asymmetry: margin can never reach 100% unless cost is zero, while markup grows without limit. That is why suppliers quoting very large percentages are almost always talking about markup, and why comparing a supplier markup with your own margin target understates the price you need.",
+      "bulletPoints": [
+        "Margin = Markup / (1 + Markup).",
+        "Markup = Margin / (1 - Margin).",
+        "Always name the base: on cost, or on price."
       ]
     }
   ]
@@ -1652,7 +1675,17 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "salary-to-hourly-and-take-home-pay"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "2 January 2027",
+  "sources": [
+    {
+      "label": "U.S. Bureau of Labor Statistics: employer costs for employee compensation",
+      "url": "https://www.bls.gov/news.release/ecec.htm"
+    },
+    {
+      "label": "IRS: self-employment tax",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    }
+  ],
   "disclaimer": "Illustrative figures in USD; tax depends on country and status.",
   "faqs": [
     {
@@ -1713,6 +1746,19 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         "Track billable hours for a month before trusting an estimate.",
         "Price in holidays and sick days yourself; no employer does it.",
         "Review the rate yearly as costs change."
+      ]
+    },
+    {
+      "heading": "What rate matches a $75,000 salary?",
+      "content": "Work the comparison in the other direction. An employee earning $75,000 typically receives paid holidays, sick days, employer payroll contributions and often health cover and a pension match on top of salary. A freelancer who wants the same package must fund all of it from billings. If business costs are $6,000, self-funded benefits and retirement saving come to $9,000, and tax takes an effective 25% of what remains, then reaching $75,000 of salary-equivalent value needs revenue well above $110,000. At 1,000 billable hours that is a rate above $110 an hour, not $75. The exact figures depend on your country and status, which is why the freelance rate calculator at /tools/freelance-rate/ starts from the income you need and adds each layer explicitly instead of guessing a multiplier."
+    },
+    {
+      "heading": "The unpaid-hours trap",
+      "content": "The second trap is utilization: the share of your working time clients actually pay for. If you work 1,800 hours a year and bill 1,000, utilization is 56%, and your effective rate across all working hours is $75,000 / 1,800 = $41.67 an hour before tax and costs. Raising utilization is often easier than raising the rate: productized offers, retainers and fewer bespoke proposals all convert unpaid hours into paid ones. Track your billable hours for one month before changing your rate, because most freelancers who guess overestimate billable time by a wide margin, and a rate built on 1,500 imagined hours collapses when only 900 real hours arrive.",
+      "bulletPoints": [
+        "Count billable hours from timesheets, not from hope.",
+        "Price benefits, holidays and pension into the rate.",
+        "Utilization gains can beat rate rises."
       ]
     }
   ]
@@ -1858,11 +1904,15 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     "net-30-payment-terms-explained"
   ],
   "publishedDate": "21 December 2026",
-  "lastReviewedDate": "21 December 2026",
+  "lastReviewedDate": "2 January 2027",
   "sources": [
     {
       "label": "UK late payment legislation (GOV.UK)",
       "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery"
+    },
+    {
+      "label": "European Commission: late payment rules",
+      "url": "https://single-market-economy.ec.europa.eu/smes/challenges-and-resilience/late-payment_en"
     }
   ],
   "disclaimer": "General information, not legal advice; verify rates and rights locally.",
@@ -1925,6 +1975,19 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
         "Written terms first, invoice second.",
         "Remind before the due date, not only after.",
         "Check statutory rights in your country."
+      ]
+    },
+    {
+      "heading": "What 60 and 90 days really cost the client",
+      "content": "Extend the same invoice and the behavioural point becomes clearer. At 12.75% a year on $2,000, interest is $20.96 at 30 days, $41.92 at 60 days and $62.88 at 90 days, using simple interest on a 365-day year. None of these amounts will rescue a business, and that is not their purpose. Their purpose is to make delay visible and priced, so a client choosing which supplier to pay first sees a cost attached to yours. Pair the clause with a fixed recovery fee where your contract or local law allows one, and with a polite reminder sequence: a note before the due date, a statement on the due date, and a firmer letter at 14 and 30 days overdue quoting the accrued figure from the calculator at /tools/late-payment-interest/."
+    },
+    {
+      "heading": "Simple interest, day count and partial payments",
+      "content": "Three details change the result. First, most late-payment clauses use simple interest, not compound interest, so interest does not itself earn interest unless the contract says so. Second, the day count matters: dividing by 365 versus 360 changes 30 days of interest on $2,000 at 12.75% from $20.96 to $21.25. State the basis in your terms. Third, partial payments reduce the principal from the day they arrive: if the client pays $1,000 halfway through the 30 days, interest is roughly $10.48 on the full amount for 15 days plus $5.24 on the remaining $1,000 for 15 days, about $15.72 in total. Recording payment dates accurately is what makes the final figure defensible if it is ever questioned.",
+      "bulletPoints": [
+        "State simple or compound interest in your terms.",
+        "Name the day-count basis: 365 or 360.",
+        "Partial payments cut interest from their arrival date."
       ]
     }
   ]
@@ -2567,10 +2630,10 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     relatedToolIds: ['calc-discount', 'calc-margin'],
     relatedArticleSlugs: ['discount-25-percent-off-120', 'margin-vs-markup-guide'],
     publishedDate: '21 December 2026',
-    lastReviewedDate: '21 December 2026',
+    lastReviewedDate: '2 January 2027',
     sources: [
-      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
-      { label: 'U.S. Federal Trade Commission', url: 'https://www.ftc.gov/' },
+      { label: "FTC: advertising and marketing basics", url: "https://www.ftc.gov/business-guidance/advertising-marketing" },
+      { label: "OmniMetrics Hub methodology and formula checks", url: "https://omnimetricshub.com/methodology/" },
     ],
     disclaimer: 'Worked example in USD before any sales tax.',
     faqs: [
@@ -2583,6 +2646,8 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       { heading: 'The formula', content: 'Each discount multiplies the price by one minus its rate. Stacked discounts therefore multiply together: 0.80 × 0.90 = 0.72, so you pay 72% of the original price and the combined discount is 28%. In general, combined discount = 1 − (1 − first rate) × (1 − second rate).', formula: 'Final Price = Original × (1 − Discount 1) × (1 − Discount 2)\n$200 × 0.80 × 0.90 = $144', table: { headers: ['Offer on $200', 'You pay', 'You save', 'Total discount'], rows: [['20% off only', '$160', '$40', '20%'], ['20% then extra 10%', '$144', '$56', '28%'], ['Single 30% off', '$140', '$60', '30%'], ['50% then extra 10%', '$90', '$110', '55%']] } },
       { heading: 'Worked example', content: 'A store advertises 20% off, and a loyalty code adds a further 10% at checkout. On a $200 basket: after the sale discount the basket is $160; the code takes 10% of $160, which is $16; you pay $144 before tax. If sales tax of 8% applies to the final price, tax is $144 × 0.08 = $11.52 and the total is $155.52. Sellers planning such promotions should check the margin at $144, not at the $140 a flat 30% would give — the $4 difference per order is real money across hundreds of orders.' },
       { heading: 'Why stores stack discounts', content: 'Stacked offers feel bigger than they are, which is exactly why they are popular in marketing. That is not necessarily dishonest — the final price is what matters — but shoppers comparing a stacked offer against a single percentage elsewhere should compare final prices, not headline percentages. The same multiplication logic applies to price rises followed by discounts: a 10% rise then 10% off does not return to the original price.', bulletPoints: ['Compare final prices, not added percentages.', 'Combined discount = 1 − (1 − a) × (1 − b).', 'Order of stacked discounts does not change the result.'] },
+      { heading: "Three stacked discounts", content: "The multiplication rule extends to any number of offers. Add a third discount of 5% for paying by bank transfer to the 20% sale and 10% code on $200: $200 \u00d7 0.80 = $160, \u00d7 0.90 = $144, \u00d7 0.95 = $136.80. Headline percentages add to 35%, but you actually save $63.20, which is 31.6% off. Each extra discount is worth less than its headline because it applies to a smaller base: the 5% step saved $7.20, not the $10 it would save on the original price. When a store stacks three offers, run them through the discount calculator at /tools/discount-calculator/ in sequence and compare the final price against a competitor single discount before deciding which deal is better." },
+      { heading: "The seller side of stacked offers", content: "Sellers should model stacked promotions on margin, not on revenue. If the $200 item cost $110 landed, the $144 stacked price leaves $34 of gross profit, a 23.6% margin before payment fees and shipping. A flat 30% discount to $140 would leave $30, so stacking protects $4 per order while sounding more generous. That protection is exactly why stacked offers exist. But protection has limits: if a further 10% code leaks to coupon sites, price falls to $129.60 and margin to 15.1%, which may no longer cover acquisition cost. Cap total stacking in your store settings and check the worst-case final price with the profit margin calculator at /tools/profit-margin/ before launching the promotion.", bulletPoints: ["Model promotions on margin, not revenue.", "Cap how many codes can stack.", "Check the worst-case final price first."] },
     ],
   },
   {
@@ -2596,10 +2661,10 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     relatedToolIds: ['calc-roi', 'calc-compound'],
     relatedArticleSlugs: ['roi-10000-to-13500', 'compound-interest-10000-10-years'],
     publishedDate: '21 December 2026',
-    lastReviewedDate: '21 December 2026',
+    lastReviewedDate: '2 January 2027',
     sources: [
-      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
-      { label: 'Investor.gov (U.S. Securities and Exchange Commission)', url: 'https://www.investor.gov/' },
+      { label: "Investor.gov: compound interest calculator and guidance", url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" },
+      { label: "OmniMetrics Hub methodology and formula checks", url: "https://omnimetricshub.com/methodology/" },
     ],
     disclaimer: 'Worked examples before taxes, fees and inflation.',
     faqs: [
@@ -2612,6 +2677,8 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       { heading: 'The formula', content: 'Annualized ROI is the compound yearly rate that reproduces the total return. Dividing total ROI by the number of years is wrong because each year growth applies to a larger balance. For 50% over 5 years, simple division gives 10% a year, but $10,000 growing at 10% for 5 years reaches $16,105, not $15,000 — proof that 10% overstates it. The true rate, 8.45%, lands on $15,000.', formula: 'Annualized ROI = ((Final / Initial) ^ (1 / Years) − 1) × 100', table: { headers: ['50% total ROI over', 'Annualized ROI'], rows: [['1 year', '50.00% per year'], ['2 years', '22.47% per year'], ['5 years', '8.45% per year'], ['10 years', '4.14% per year']] } },
       { heading: 'Worked example', content: 'Two projects each turn $10,000 into $15,000. Project A does it in 2 years: annualized ROI is (1.5 ^ 0.5 − 1) × 100 = 22.47% per year. Project B takes 5 years: (1.5 ^ 0.2 − 1) × 100 = 8.45% per year. The total ROI is 50% for both, yet Project A frees your capital three years earlier to invest again. Time is part of the return, and annualized ROI is how you price it.' },
       { heading: 'Using annualized ROI well', content: 'Compare annualized ROI against annual benchmarks: a savings account rate, a loan APR you could pay off, or inflation. Remember it still excludes risk, taxes and fees, and it assumes a single amount invested at the start with nothing added or withdrawn. For monthly contributions, the compound interest calculator at /tools/compound-interest/ is the right model.', bulletPoints: ['Never compare total ROI across different periods.', 'Do not divide total ROI by years — compound it properly.', 'Benchmark against annual rates, including debt interest.'] },
+      { heading: "Annualizing a loss", content: "Annualized ROI works for losses too, and it softens them in a way worth understanding. If $10,000 falls to $7,000 over 3 years, total ROI is -30%. The annualized figure is (0.70 ^ (1/3) - 1) \u00d7 100 = -11.21% per year. Dividing -30% by 3 would give -10% a year, which understates the yearly damage because each year loss applies to a shrinking balance. Recovery math is harsher still: after a 30% loss, gaining 30% on the remaining $7,000 only reaches $9,100. You need a 42.86% gain to return to $10,000. Annualized figures keep comparisons honest, but always look at the money multiple as well \u2014 0.70x tells you instantly that thirty cents of every dollar is gone." },
+      { heading: "When annualized ROI misleads", content: "A short holding period makes annualized ROI explode. Turning $10,000 into $11,000 in one month is a 10% total ROI, but annualized it is (1.10 ^ 12 - 1) \u00d7 100 = 213.84% per year, a figure no one should expect to repeat twelve times. Annualizing is meaningful for periods of a year or more and for steady investments; for a single lucky month or a one-off project, report the total return and the period instead. The same caution applies in reverse to marketing: a campaign that returns 50% in a week cannot simply be scaled to a yearly rate. Use the ROI calculator at /tools/roi-calculator/ for both figures, then judge which one the situation deserves.", bulletPoints: ["Annualize periods of a year or more.", "Short-period annualizing inflates the rate.", "Report total return and period together."] },
     ],
   },
   {
@@ -2625,9 +2692,10 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
     relatedToolIds: ['calc-vat', 'calc-discount'],
     relatedArticleSlugs: ['vat-20-percent-add-remove', 'discount-25-percent-off-120'],
     publishedDate: '21 December 2026',
-    lastReviewedDate: '21 December 2026',
+    lastReviewedDate: '2 January 2027',
     sources: [
-      { label: 'OmniMetrics Hub methodology and formula checks', url: 'https://omnimetricshub.com/methodology/' },
+      { label: "Tax Foundation: state and local sales tax rates", url: "https://taxfoundation.org/data/all/state/2026-sales-taxes/" },
+      { label: "OmniMetrics Hub methodology and formula checks", url: "https://omnimetricshub.com/methodology/" },
     ],
     disclaimer: '8% is an example rate. Sales tax rates vary by state, county and city; confirm your local combined rate.',
     faqs: [
@@ -2640,6 +2708,8 @@ const RAW_ARTICLES_DATA: ArticleItem[] = [
       { heading: 'The formula', content: 'Adding tax multiplies the net price by one plus the rate. Removing tax divides the gross price by one plus the rate. This works for any rate: replace 1.08 with 1.05 for 5% tax or 1.20 for 20% VAT.', formula: 'Total = Net × 1.08\nNet = Total / 1.08\nTax = Total − Net', table: { headers: ['Net price', '8% tax', 'Total'], rows: [['$50', '$4.00', '$54.00'], ['$100', '$8.00', '$108.00'], ['$250', '$20.00', '$270.00'], ['$1,000', '$80.00', '$1,080.00']] } },
       { heading: 'Worked example', content: 'You buy equipment listed at $250 before tax in an area with an 8% combined sales tax rate. Tax = $250 × 0.08 = $20; total = $270. If instead the equipment is advertised at $270 tax included, your bookkeeping split is $250 of equipment cost and $20 of tax. Recording $21.60 of tax and $248.40 of cost would misstate both lines, and across a year of purchases those small errors add up in expense reports and tax filings.' },
       { heading: 'Practical notes', content: 'Combined US sales tax rates stack state, county and city taxes, so the rate that applies is the one where the sale is taxed, which may differ from your home rate. Discounts usually reduce the taxable amount when they are store discounts. Always confirm the current local rate rather than reusing an old one.', bulletPoints: ['Add 8% tax: multiply by 1.08. Remove it: divide by 1.08.', 'Confirm your combined local rate before invoicing.', 'Keep net, tax and total as separate receipt lines.'] },
+      { heading: "Discount first, then tax: a fuller example", content: "Order matters when a discount and tax meet. Suppose the $250 item is on sale at 20% off and your combined rate is 8%. The discounted price is $250 \u00d7 0.80 = $200. Tax on the discounted price is $200 \u00d7 0.08 = $16, and the total is $216. If you wrongly taxed the original $250 first, tax would be $20 and the total after the same 20% discount would be $216 as well only if the discount also applied to the tax, which it usually does not. In most US states a store discount reduces the taxable amount, while a manufacturer coupon may not, so the receipt split \u2014 net, discount, tax, total \u2014 is worth checking line by line. The calculator at /tools/sales-tax-vat-calculator/ applies the rate to whichever net amount you enter, so enter the discounted net price." },
+      { heading: "Why combined rates surprise people", content: "An 8% combined rate is rarely a single tax. It is typically a state rate plus county and city rates stacked together, and the stack changes across a city boundary or a county line. Two stores a mile apart can legally charge different totals on the same $250 item: at 7.25% the tax is $18.13 and the total $268.13; at 8.875% the tax is $22.19 and the total $272.19. Online sellers face the same stacking based on where the buyer receives the goods. Before quoting a tax-inclusive price to a customer in another area, confirm the combined rate for that destination on an official state source, and keep the rate you used on the invoice so the arithmetic can be audited later.", bulletPoints: ["Combined rate = state + county + city.", "Destination usually decides the rate online.", "Record the rate used on every invoice."] },
     ],
   },
   {
